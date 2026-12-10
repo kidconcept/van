@@ -17,34 +17,51 @@ function groupKey(row) {
   const l=locationText(row.location).toLowerCase(), y=number(row.year), m=number(row.mileage), p=number(row.price);
   return l && p!==null ? JSON.stringify([l,y,m,p]) : JSON.stringify([row.url]);
 }
+// Reviewed aliases preserve each original listing and its reported price.
+function groupIndex(db){
+  const byURL=new Map(), byKey=new Map(), byGroup=new Map();
+  for(const g of db.duplicate_groups??[]){
+    byGroup.set(g.key,g);
+    for(const url of g.urls)byURL.set(url,g.key);
+    for(const key of g.keys)byKey.set(key,g.key);
+  }
+  return {byURL,byKey,byGroup,keyFor:r=>byURL.get(r.url)??byKey.get(groupKey(r))??groupKey(r)};
+}
 function qualifies(row) {
   const y=number(row.year),m=number(row.mileage);
   return [2010,2011,2012,2013].includes(y) && m!==null && Number.isInteger(m) && m<50000 && validURL(row.url);
 }
 function groups(db,folder,dispositions={}){
-  const all=new Map();
+  const all=new Map(), index=groupIndex(db);
   // A group shares its disposition, even if newly imported duplicates are in review.
   for(const bucket of FOLDERS){
     const latest=new Map(db[bucket].map(r=>[r.url,r]));
     for(const row of latest.values()){
       if(!qualifies(row))continue;
-      const key=groupKey(row);
-      if(!all.has(key))all.set(key,{key,folder:bucket,row,urls:[]});
+      const key=index.keyFor(row), explicit=index.byGroup.get(key);
+      if(!all.has(key))all.set(key,{key,folder:bucket,row,urls:[],keys:new Set([key,...(explicit?.keys??[])])});
       const g=all.get(key);
+      g.keys.add(groupKey(row));
+      if(explicit?.urls[0]===row.url)g.row=row;
       if(FOLDERS.indexOf(bucket)>FOLDERS.indexOf(g.folder))g.folder=bucket;
       if(!g.urls.includes(row.url))g.urls.push(row.url);
     }
   }
-  return [...all.values()].map(g=>({...g,folder:dispositions[g.key]??g.folder})).filter(g=>g.folder===folder).sort((a,b)=>number(a.row.mileage)-number(b.row.mileage));
+  return [...all.values()].map(g=>{
+    const keys=[...g.keys], values=keys.map(k=>dispositions[k]).filter(Boolean);
+    const rank=['review','pinned','trash','deleted'];
+    const saved=values.sort((a,b)=>rank.indexOf(b)-rank.indexOf(a))[0];
+    return {...g,keys,folder:saved??g.folder};
+  }).filter(g=>g.folder===folder).sort((a,b)=>number(a.row.mileage)-number(b.row.mileage));
 }
 function moveGroup(db,group,action){
   const target={pin:'pinned',unpin:'review',trash:'trash',delete:null}[action];
   if(target===undefined)throw Error('Unknown action');
   const allowed={review:['pin','trash'],pinned:['unpin','trash'],trash:['delete']};
   if(!allowed[group.folder].includes(action))throw Error('Action is no longer available');
-  const result=Object.fromEntries(FOLDERS.map(f=>[f,[]])), moved=[];
+  const result={...db,...Object.fromEntries(FOLDERS.map(f=>[f,[]]))}, moved=[], index=groupIndex(db);
   for(const f of FOLDERS)for(const r of db[f]){
-    if(qualifies(r)&&groupKey(r)===group.key)moved.push(r);
+    if(qualifies(r)&&index.keyFor(r)===group.key)moved.push(r);
     else result[f].push(r);
   }
   if(!moved.length)throw Error('Listing no longer exists');
@@ -66,7 +83,8 @@ function saveLocalAction(storage,group,action,dispositions=readLocalDispositions
   const target=LOCAL_TARGETS[action];
   const allowed={review:['pin','trash'],pinned:['unpin','trash'],trash:['delete']};
   if(!allowed[group.folder]?.includes(action))throw Error('Action is no longer available');
-  const next={...dispositions,[group.key]:target};
+  const next={...dispositions};
+  for(const key of group.keys??[group.key])next[key]=target;
   try{storage.setItem(LOCAL_ACTIONS_KEY,JSON.stringify(next));}
   catch{throw Error('Unable to save on this device. Check browser storage settings.');}
   return next;
