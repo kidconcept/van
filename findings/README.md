@@ -1,7 +1,5 @@
 # Findings
 
-[Database](database.json) — Review, Pinned and Trash.
+[Database](database.json) — Review, Pinned and Trash, plus reviewed duplicate groups. Each original listing retains its six recorded fields. The web view groups exact matches and reviewed cross-site duplicates into one row with numbered alternate links. Pin, Trash and Delete are browser-local actions; existing saved actions on merged aliases are retained.
 
-The web view renders the five requested columns with numbered duplicate links, Google Maps locations and row actions. It reads the current database and writes changes back to it. [View the web application source](../index.html).
-
-No qualifying vans have been recorded yet. The four previous high-mileage listings were migrated into the database and remain outside the filtered view.
+[View the web application](https://kidconcept.github.io/van/) · [Duplicate review procedure](../trackers/README.md#duplicate-review-required-for-every-search-run)
