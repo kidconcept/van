@@ -1,4 +1,4 @@
-// Repository-backed review state. Individual listing records keep only the six requested fields.
+// Repository-backed findings with browser-local review state. Listing records keep the six requested fields.
 const FOLDERS = ['review', 'pinned', 'trash'];
 const DB_API = 'https://api.github.com/repos/kidconcept/van/contents/findings/database.json';
 const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ');
@@ -21,7 +21,7 @@ function qualifies(row) {
   const y=number(row.year),m=number(row.mileage);
   return [2010,2011,2012,2013].includes(y) && m!==null && Number.isInteger(m) && m<50000 && validURL(row.url);
 }
-function groups(db,folder){
+function groups(db,folder,dispositions={}){
   const all=new Map();
   // A group shares its disposition, even if newly imported duplicates are in review.
   for(const bucket of FOLDERS){
@@ -35,7 +35,7 @@ function groups(db,folder){
       if(!g.urls.includes(row.url))g.urls.push(row.url);
     }
   }
-  return [...all.values()].filter(g=>g.folder===folder).sort((a,b)=>number(a.row.mileage)-number(b.row.mileage));
+  return [...all.values()].map(g=>({...g,folder:dispositions[g.key]??g.folder})).filter(g=>g.folder===folder).sort((a,b)=>number(a.row.mileage)-number(b.row.mileage));
 }
 function moveGroup(db,group,action){
   const target={pin:'pinned',unpin:'review',trash:'trash',delete:null}[action];
@@ -52,22 +52,30 @@ function moveGroup(db,group,action){
   return result;
 }
 function decode64(value){return new TextDecoder().decode(Uint8Array.from(atob(value.replace(/\s/g,'')),c=>c.charCodeAt(0)));}
-function encode64(s){const bytes=new TextEncoder().encode(s);let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(bin);}
+const LOCAL_ACTIONS_KEY='kidconcept/van:dispositions:v1';
+const LOCAL_TARGETS={pin:'pinned',unpin:'review',trash:'trash',delete:'deleted'};
+function readLocalDispositions(storage){
+  const raw=storage.getItem(LOCAL_ACTIONS_KEY);
+  if(raw===null)return {};
+  let data;
+  try{data=JSON.parse(raw);}catch{throw Error('Saved local actions could not be read.');}
+  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid saved local actions.');
+  return Object.fromEntries(Object.entries(data).filter(([key,value])=>key.startsWith('[')&&[...FOLDERS,'deleted'].includes(value)));
+}
+function saveLocalAction(storage,group,action,dispositions=readLocalDispositions(storage)){
+  const target=LOCAL_TARGETS[action];
+  const allowed={review:['pin','trash'],pinned:['unpin','trash'],trash:['delete']};
+  if(!allowed[group.folder]?.includes(action))throw Error('Action is no longer available');
+  const next={...dispositions,[group.key]:target};
+  try{storage.setItem(LOCAL_ACTIONS_KEY,JSON.stringify(next));}
+  catch{throw Error('Unable to save on this device. Check browser storage settings.');}
+  return next;
+}
 function validateDB(db){if(!db||FOLDERS.some(f=>!Array.isArray(db[f])))throw Error('Invalid database');return db;}
-let githubToken='';
-async function getRemote(token=''){
-  const headers={'Accept':'application/vnd.github+json'};
-  if(token)headers.Authorization='Bearer '+token;
-  const res=await fetch(DB_API+'?ref=main',{headers,cache:'no-store'});
-  if(!res.ok)throw Error(res.status===401||res.status===403?'GitHub authorization failed.':'Could not read the database ('+res.status+').');
+async function getRemote(){
+  const res=await fetch(DB_API+'?ref=main',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+  if(!res.ok)throw Error('Could not read the database ('+res.status+').');
   const data=await res.json();
   return {db:validateDB(JSON.parse(decode64(data.content))),sha:data.sha};
 }
-async function saveRemote(db,sha,token,action){
-  const res=await fetch(DB_API,{method:'PUT',headers:{
-    Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'Content-Type':'application/json'
-  },body:JSON.stringify({message:'Vans: '+action,content:encode64(JSON.stringify(db,null,2)+'\n'),sha,branch:'main'})});
-  if(!res.ok)throw Error(res.status===409?'Database changed. Refresh and retry.':
-    res.status===401||res.status===403?'GitHub authorization failed.':'Could not save the database ('+res.status+').');
-}
-if(typeof module!=='undefined')module.exports={groups,groupKey,moveGroup,qualifies};
+if(typeof module!=='undefined')module.exports={groups,groupKey,moveGroup,qualifies,readLocalDispositions,saveLocalAction,LOCAL_ACTIONS_KEY};
