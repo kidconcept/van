@@ -2,6 +2,7 @@
 
 The [official directory](https://www.craigslist.org/about/sites) listed 420 US links, resolving to 416 distinct regional marketplace URLs (south Florida aliases share one marketplace). The registry covers all 50 states, DC and the listed US territories.
 
+- [Clickable filtered regional searches](craigslist.html)
 - [Regional tracker registry](craigslist_regions.csv)
 - [Craigslist terms](https://www.craigslist.org/about/terms): direct automated searches and collection require separate permission. This implementation does not scrape Craigslist or bypass its access controls.
 - [Offline query planner](../scripts/craigslist_tracker.py): produces one query per regional market for an authorized general web search service; it does not contact Craigslist.

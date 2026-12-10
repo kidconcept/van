@@ -39,6 +39,8 @@
     .duplicate{margin-left:7px;font-weight:600;white-space:nowrap;}
     .empty{color:var(--muted);padding:24px 14px;text-align:center;}
     #trackers-table td:first-child{overflow-wrap:anywhere;}
+    #trackers-table th button{font:inherit;color:inherit;padding:0;border:0;background:transparent;cursor:pointer;text-align:left;white-space:nowrap;}
+    #trackers-table th button:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
     @media(max-width:480px){main{padding:18px 12px 36px;}th,td{padding:11px 10px;}}
   </style>
 </head>
@@ -66,7 +68,7 @@
   <section id="trackers" role="tabpanel" aria-labelledby="trackers-tab" hidden>
     <div class="table-wrap">
       <table id="trackers-table">
-        <thead><tr><th>Tracker URL</th><th>Last checked</th></tr></thead>
+        <thead><tr><th aria-sort="none"><button type="button" data-tracker-sort="homepage">Tracker URL <span aria-hidden="true">↕</span></button></th><th aria-sort="ascending"><button type="button" data-tracker-sort="last_checked">Last checked <span aria-hidden="true">↑</span></button></th></tr></thead>
         <tbody><tr><td colspan="2" class="empty">Loading…</td></tr></tbody>
       </table>
     </div>
@@ -198,15 +200,49 @@
     const header=rows.shift() || [];
     return rows.map(values=>Object.fromEntries(header.map((key,i)=>[key,values[i] ?? ''])));
   }
+  let trackerRows = [], trackerSort = 'last_checked', trackerAscending = true;
+  function trackerLabel(tracker) {
+    if (tracker.homepage.startsWith('https://www.google.com/search?')) return tracker.name + ' — indexed search';
+    if (tracker.id === 'craigslist') return 'Craigslist — regional filtered searches';
+    return tracker.homepage;
+  }
   function renderTrackers(trackers) {
+    trackerRows = trackers;
+    const sorted = [...trackers].sort((a,b) => {
+      const av = trackerSort === 'homepage' ? trackerLabel(a) : (a.last_checked || '');
+      const bv = trackerSort === 'homepage' ? trackerLabel(b) : (b.last_checked || '');
+      return (trackerAscending ? 1 : -1) * av.localeCompare(bv);
+    });
+    for (const btn of document.querySelectorAll('[data-tracker-sort]')) {
+      const active = btn.dataset.trackerSort === trackerSort;
+      btn.closest('th').setAttribute('aria-sort', active ? (trackerAscending ? 'ascending' : 'descending') : 'none');
+      btn.querySelector('span').textContent = active ? (trackerAscending ? '↑' : '↓') : '↕';
+    }
     const body=document.querySelector('#trackers-table tbody');
     body.replaceChildren();
     if(!trackers.length)return message(body,2,'No trackers recorded.');
-    for(const tracker of trackers){
+    for(const tracker of sorted){
       const row=body.insertRow();
-      cell(row,link(tracker.homepage,tracker.homepage));
+      const url = tracker.homepage;
+      const trackerLink = link(url, url);
+      if (url.startsWith('https://www.google.com/search?')) {
+        trackerLink.textContent = tracker.name + ' — indexed search';
+        trackerLink.title = url;
+      } else if (tracker.id === 'craigslist') {
+        trackerLink.textContent = 'Craigslist — regional filtered searches';
+        trackerLink.title = url;
+      }
+      cell(row,trackerLink);
       cell(row,tracker.last_checked || '—','date');
     }
+  }
+  for (const btn of document.querySelectorAll('[data-tracker-sort]')) {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.trackerSort;
+      trackerAscending = key === trackerSort ? !trackerAscending : true;
+      trackerSort = key;
+      renderTrackers(trackerRows);
+    });
   }
   async function load(path, kind, render, table, columns) {
     try {
