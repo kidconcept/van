@@ -5,6 +5,6 @@
 
 No qualifying listings recorded yet.
 
-[Merged data (JSON)](merged.json) · [Raw listing observations (CSV)](listings.csv) · [Unverified leads](leads.md)
+[Merged data (JSON)](merged.json) · [Raw listing observations (CSV)](listings.csv)
 
 Listing availability and prices are not independently confirmed.
