@@ -53,7 +53,7 @@
 - [ ] Implement enabled adapters using documented APIs, feeds, exports or other authorized access.
 - [ ] Test model/year/mileage filtering (strictly under 50,000 miles) and pagination, including Craigslist region coverage.
 - [ ] Record last successful run, last error, listings matched and source status.
-- [ ] Deduplicate by VIN when present, otherwise source listing ID/canonical URL; preserve all listing URLs.
+- [x] Merge findings using exact normalized location (city/state), year, mileage and USD price; preserve all listing links. See [findings workflow](../README.md#findings-storage-and-refresh).
 - [ ] Never treat failed/partial runs as proof that a vehicle was removed.
 
 Do not commit credentials or seller contact information. No automated trackers are running yet.
