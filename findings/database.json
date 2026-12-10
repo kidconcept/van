@@ -303,6 +303,78 @@
       "mileage": 41708,
       "location": "San Antonio, TX",
       "price": null
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/4a05d5e9-1668-44e8-a8f9-7383bedde634/",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": 11394
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/5932cb5e-4135-4e46-a6d4-f2175f071be9/",
+      "year": 2011,
+      "mileage": 35311,
+      "location": "Columbia, PA",
+      "price": 15345
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/95315cb4-5cb8-4d63-8c8f-31596abd7c20/",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.cars.com/vehicledetail/e82e1fb5-ba6c-4760-ad12-42840f5bb047/",
+      "year": 2013,
+      "mileage": 20949,
+      "location": "Sacramento, CA",
+      "price": 18116
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT Premium",
+      "url": "https://www.cars.com/vehicledetail/c6b90a9f-f743-41e1-988a-c676d944af09/",
+      "year": 2013,
+      "mileage": 46544,
+      "location": "Kansas City, MO",
+      "price": 12995
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/c47e66e2-a3a8-404a-a81b-72b7a2e09969/",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/f03fd0d7-687f-435d-a1ec-ceccd7975c2f/",
+      "year": 2013,
+      "mileage": 44095,
+      "location": "Webster, TX",
+      "price": 14224
+    },
+    {
+      "title": "2010 Ford Transit Connect XL",
+      "url": "https://www.cars.com/vehicledetail/e08f9fe0-79f0-45be-99be-f3827092e75f/",
+      "year": 2010,
+      "mileage": 24967,
+      "location": "Cleveland, OH",
+      "price": 10990
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/04baf746-c425-48a0-81fc-e05ac31ee4f6/",
+      "year": 2012,
+      "mileage": 48355,
+      "location": "Fitchburg, WI",
+      "price": 8830
     }
   ],
   "pinned": [],

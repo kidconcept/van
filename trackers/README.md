@@ -33,7 +33,7 @@
 |---|---|
 | [AutoTrader](https://www.autotrader.com/cars-for-sale/ford/transit-connect?startYear=2010&endYear=2013&maxMileage=49999) | Native URL encodes model, year and mileage; verify applied filters and nationwide coverage before counting a check. |
 | [CarGurus](https://www.cargurus.com/search?zip=11377&sortType=BEST_MATCH&sortDirection=ASC&distance=50000&makeModelTrimPaths=m2%2Cm2%2Fd2037&startYear=2010&endYear=2013&isDeliveryEnabled=true&maxMileage=49999&srpVariation=DEFAULT_SEARCH) | Native nationwide search verified in UI with exact year and mileage filters; reference ZIP is for distance/delivery display, not a local radius. |
-| [Cars.com](https://www.cars.com/shopping/results/?makes%5B%5D=ford&models%5B%5D=ford-transit_connect&year_min=2010&year_max=2013&mileage_max=49999&maximum_distance=all&stock_type=used) | Native URL encodes model, year and mileage with all-distance search; verify applied filters before counting a check. |
+| [Cars.com](https://www.cars.com/shopping/results/?makes%5B%5D=ford&models%5B%5D=ford-transit_connect&year_min=2010&year_max=2013&mileage_max=49999&maximum_distance=all&stock_type=used) | Native year/mileage filters and all-mile nationwide search verified; 11 results reviewed, 2 one-mile readings excluded pending verification. |
 | [CarsForSale](https://www.carsforsale.com/ford-transit-connect-for-sale-C137274) | Native model inventory; open Filters and set years and mileage, then inspect remaining listings. |
 | [CARFAX](https://www.carfax.com/Used-Ford-Transit-Connect_w250) | Native model inventory; Year and Mileage controls observed; set 2010–2013 and maximum 49,999; clear location radius where offered. |
 | [TrueCar](https://www.truecar.com/used-cars-for-sale/listings/ford/transit-connect-van/) | Native model inventory; adjust Year and Mileage in filters, remove location restrictions or cover each market; also check wagon model if separately classified. |
@@ -41,7 +41,7 @@
 | [Kelley Blue Book](https://www.kbb.com/cars-for-sale/all/ford/transit-connect?searchRadius=0) | Native model results; nationwide search link observed; apply years and mileage using Filters. |
 | [CarSoup](https://www.carsoup.com/) | Native site entry; access not confirmed in this audit. Use vehicle search by model, year and mileage if available. |
 | [AutoNation](https://www.autonation.com/used-cars/ford/transit_connect) | Native model inventory; apply year and mileage controls and include all available stores. |
-| [CarMax](https://www.carmax.com/cars/ford/transit-connect?year=2010-2013&mileage=49999) | Native URL encodes year and mileage; verify applied filters and nationwide shipping inventory before counting a check. |
+| [CarMax](https://www.carmax.com/cars/ford/transit-connect?year=2010-2013&mileage=49999) | Native exact year and mileage filters and nationwide distance verified; no matches. |
 | [Carvana](https://www.carvana.com/cars/ford-transit-connect) | Native model inventory; Year & Mileage filter observed; set exact years and maximum mileage (or nearest available bucket, then verify exact mileage). |
 | [AutosToday](https://www.autostoday.com/cars-for-sale/used-cars/ford/transit-connect) | Native model inventory; apply years and mileage in site's filters and clear any default additional restrictions. |
 
