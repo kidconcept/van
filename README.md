@@ -12,7 +12,7 @@ The web view is in [index.html](index.html). It reads the repository data direct
 
 ## Findings database
 
-[findings/database.json](findings/database.json) is the source of truth. Its three arrays are Review, Pinned and Trash. Each underlying listing has only `title, url, year, mileage, location, price`. The web view groups listing URLs using only exact location, year, mileage and price; the title links to the primary source and other URLs are numbered. Year and mileage are the only filters on findings supplied by Ford Transit Connect trackers.
+[findings/database.json](findings/database.json) is the source of truth. Its three arrays are Review, Pinned and Trash. Each underlying listing has only `title, url, year, mileage, location, price`. The web view groups listing URLs by exact location, year, mileage and price, plus manually reviewed aliases in the optional top-level `duplicate_groups` array. Each alias group keeps its stable key, primary URL, contributing URLs and original exact keys. The title links to the primary source and other URLs are numbered; source-specific facts remain unchanged. Year and mileage are the only filters on findings supplied by Ford Transit Connect trackers.
 
 The web view applies Pin, Unpin, Trash and Delete to every matching listing locally. Only the group key and its disposition are saved in browser localStorage; the repository database is read-only in the web view. New tracker findings are loaded from the repository and matching duplicate groups inherit the locally saved disposition. Delete hides the group in this browser, including matching future listings, without removing it from the repository.
 
@@ -24,7 +24,7 @@ Import new listings using the same six-column CSV schema:
 python scripts/merge_findings.py --ingest new-listings.csv
 ```
 
-Existing pinned and trashed dispositions are preserved when matching listings are imported. Commit the updated database after imports. Run tests with `python -m unittest discover -s tests -v`.
+Existing pinned and trashed dispositions are preserved when matching listings are imported. Follow the [duplicate review procedure](trackers/README.md#duplicate-review-required-for-every-search-run) before committing findings. Commit the updated database after imports. Run tests with `python -m unittest discover -s tests -v`.
 
 ## Tracker sources
 
