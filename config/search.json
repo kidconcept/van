@@ -1,0 +1,38 @@
+{
+  "make": "Ford",
+  "model": "Transit Connect",
+  "model_years": [
+    2010,
+    2011,
+    2012,
+    2013
+  ],
+  "country": "US",
+  "preferred_states": [
+    "CA",
+    "OR",
+    "NV"
+  ],
+  "include_other_states": true,
+  "max_asking_price_usd": 15000,
+  "preferences": {
+    "body_style": "cargo",
+    "glass": "side_and_rear",
+    "mileage_at_or_below": 40000,
+    "title": "clean",
+    "seller_type": "private"
+  },
+  "rules": {
+    "unknown_price": "flag_for_review",
+    "unknown_configuration": "flag_for_review",
+    "nonpreferred_attributes": "retain_and_flag",
+    "exclude_other_models": true
+  },
+  "phase": 1,
+  "enabled_categories": [
+    "Private-party",
+    "Traditional used-car",
+    "Commercial vehicle"
+  ],
+  "automation_enabled": false
+}
