@@ -32,7 +32,7 @@
 | Tracker | Native search procedure |
 |---|---|
 | [AutoTrader](https://www.autotrader.com/cars-for-sale/ford/transit-connect?startYear=2010&endYear=2013&maxMileage=49999) | Native URL encodes model, year and mileage; verify applied filters and nationwide coverage before counting a check. |
-| [CarGurus](https://www.cargurus.com/Cars/l-Used-Ford-Transit-Connect-d2037?startYear=2010&endYear=2013&maxMileage=49999) | Native URL encodes model, year and mileage; verify applied filters and nationwide coverage before counting a check. |
+| [CarGurus](https://www.cargurus.com/search?zip=11377&sortType=BEST_MATCH&sortDirection=ASC&distance=50000&makeModelTrimPaths=m2%2Cm2%2Fd2037&startYear=2010&endYear=2013&isDeliveryEnabled=true&maxMileage=49999&srpVariation=DEFAULT_SEARCH) | Native nationwide search verified in UI with exact year and mileage filters; reference ZIP is for distance/delivery display, not a local radius. |
 | [Cars.com](https://www.cars.com/shopping/results/?makes%5B%5D=ford&models%5B%5D=ford-transit_connect&year_min=2010&year_max=2013&mileage_max=49999&maximum_distance=all&stock_type=used) | Native URL encodes model, year and mileage with all-distance search; verify applied filters before counting a check. |
 | [CarsForSale](https://www.carsforsale.com/ford-transit-connect-for-sale-C137274) | Native model inventory; open Filters and set years and mileage, then inspect remaining listings. |
 | [CARFAX](https://www.carfax.com/Used-Ford-Transit-Connect_w250) | Native model inventory; Year and Mileage controls observed; set 2010–2013 and maximum 49,999; clear location radius where offered. |
@@ -99,7 +99,7 @@
 
 | Tracker | Native search procedure |
 |---|---|
-| [AutoTempest](https://www.autotempest.com/results?make=ford&model=transitconnect&minyear=2010&maxyear=2013&maxmiles=49999) | Native URL encodes model, year and mileage; verify selected filters and nationwide coverage before counting a check. |
+| [AutoTempest](https://www.autotempest.com/results?make=ford&model=transitconnect&minyear=2010&maxyear=2013&maxmiles=49999) | Native filtered result page verified; direct result cards reviewed; external comparison links are not a substitute for separate source checks. |
 | [AutoList](https://www.autolist.com/) | Native site entry; access not confirmed; select Ford Transit Connect, years and mileage using site interface. |
 | [iSeeCars](https://www.iseecars.com/) | Native make/model selectors observed; select Ford Transit Connect, apply years and mileage, inspect full inventory. |
 | [CarStory](https://www.carstory.com/) | Native site entry; access and consumer inventory not confirmed; do not count a check until valid native inventory is visible. |
