@@ -1,6 +1,6 @@
 # Transit Connect Finder
 
-A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect vans.
+A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect vans with fewer than 50,000 miles. No other listing filters apply (price, geography, title, body, glass and seller type are unrestricted).
 
 ## Review
 
