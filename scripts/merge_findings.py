@@ -140,15 +140,30 @@ def merge_key(row):
     return (clean(row.get("url")),)
 
 
+def key_string(row):
+    key = merge_key(row)
+    values = [float(v) if isinstance(v, Decimal) and v != v.to_integral_value()
+              else int(v) if isinstance(v, Decimal) else v for v in key]
+    return json.dumps(values, ensure_ascii=False, separators=(",", ":"))
+
+
+def reviewed_key(database, row):
+    key = key_string(row)
+    for group in database.get("duplicate_groups", []):
+        if row.get("url") in group["urls"] or key in group["keys"]:
+            return group["key"]
+    return key
+
+
 def ingest(database, rows):
     folders = ("review", "pinned", "trash")
     for row in rows:
         url = clean(row.get("url"))
-        key = merge_key(row)
+        key = reviewed_key(database, row)
         bucket = "review"
         # Retain existing disposition for the listing itself or an exact duplicate.
         for folder in folders:
-            if any(r["url"] == url or merge_key(r) == key for r in database[folder]):
+            if any(r["url"] == url or reviewed_key(database, r) == key for r in database[folder]):
                 bucket = folder
         for folder in folders:
             database[folder] = [r for r in database[folder] if r["url"] != url]
@@ -169,8 +184,10 @@ def main():
             parser.error("Every incoming observation needs a valid http(s) url.")
         ingest(database, rows)
         path.write_text(json.dumps(database, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    for folder, rows in database.items():
-        print(f"{folder}: {len(merge(rows, config))} qualifying groups; {len(rows)} stored listings")
+    for folder in ("review", "pinned", "trash"):
+        rows = database[folder]
+        count = len({reviewed_key(database, row) for row in rows if eligible(row, config)})
+        print(f"{folder}: {count} qualifying groups; {len(rows)} stored listings")
 
 
 if __name__ == "__main__":
