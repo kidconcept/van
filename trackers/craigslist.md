@@ -1,6 +1,6 @@
 # Craigslist regional search
 
-The [official directory](https://www.craigslist.org/about/sites) listed 420 US links, resolving to 416 distinct regional marketplaces across all 50 states, DC and listed territories.
+The [official directory](https://www.craigslist.org/about/sites) listed 420 US links, resolving to 416 distinct regional marketplaces across all 50 states, DC and listed territories. The active tracker registry retains 412 markets across the contiguous United States, Alaska and DC; Hawaii, Guam/Micronesia, Puerto Rico and the U.S. Virgin Islands are excluded.
 
 - [Native filtered regional searches](craigslist.html)
 - [Regional tracker registry](craigslist_regions.csv)
@@ -22,7 +22,7 @@ Record only the registry URL strings of regions whose live inventory was fully i
 python scripts/craigslist_tracker.py --record-run checked-regions.json --date YYYY-MM-DD
 ```
 
-The legacy `last_indexed_check` column is retained to preserve the registry schema. As of December 9, 2026, its 416 historical dates reflected indexed-query submissions, not live inventory checks. Future updates must reflect completed native checks. A failed or partial search is not a completed check.
+The legacy `last_indexed_check` column is retained to preserve the registry schema. As of December 9, 2026, the historical dates in the registry reflected indexed-query submissions, not live inventory checks. Future updates must reflect completed native checks. A failed or partial search is not a completed check.
 
 Import verified matching records using the existing findings schema:
 
