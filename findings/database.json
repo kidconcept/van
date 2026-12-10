@@ -415,6 +415,22 @@
       "mileage": 28850,
       "location": "Bartlesville, OK",
       "price": 12295
+    },
+    {
+      "title": "2012 Ford Transit Connect (auction — current bid)",
+      "url": "https://hibid.com/lot/334343376/2012-ford-transit-connect",
+      "year": 2012,
+      "mileage": 48337,
+      "location": "Marysville, WA",
+      "price": 2200
+    },
+    {
+      "title": "2013 Ford Transit Connect (auction — accident damage; current bid)",
+      "url": "https://hibid.com/lot/334365625/2013-ford-transit-connect",
+      "year": 2013,
+      "mileage": 39167,
+      "location": "Marysville, WA",
+      "price": 1350
     }
   ],
   "pinned": [],
