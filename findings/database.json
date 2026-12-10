@@ -855,6 +855,190 @@
       "mileage": 44095,
       "location": "Webster, TX",
       "price": 13999
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7CN9DT142193/?radius=6000",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 10426
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7ANXCT103484/?radius=6000",
+      "year": 2012,
+      "mileage": 42384,
+      "location": "Los Angeles, CA",
+      "price": 12795
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7DN6CT080054/?radius=6000",
+      "year": 2012,
+      "mileage": 48355,
+      "location": "Fitchburg, WI",
+      "price": 8830
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7AN0DT154932/?radius=6000",
+      "year": 2013,
+      "mileage": 20368,
+      "location": "Woodside, NY",
+      "price": 10995
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6BN6DT147489/?radius=6000",
+      "year": 2013,
+      "mileage": 15191,
+      "location": "Winchester, KY",
+      "price": 11900
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7BN3DT171979/?radius=6000",
+      "year": 2013,
+      "mileage": 41053,
+      "location": "Raleigh, NC",
+      "price": 12373
+    },
+    {
+      "title": "2013 Ford Transit Connect Wagon XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0KS9BN4DT127352/?radius=6000",
+      "year": 2013,
+      "mileage": 44095,
+      "location": "Webster, TX",
+      "price": 13999
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7BN4DT136013/?radius=6000",
+      "year": 2013,
+      "mileage": 45282,
+      "location": "Phoenix, AZ",
+      "price": 12999
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7BNXCT114838/?radius=6000",
+      "year": 2012,
+      "mileage": 31273,
+      "location": "Floyd, VA",
+      "price": 10995
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7DN4CT121961/?radius=6000",
+      "year": 2012,
+      "mileage": 41360,
+      "location": "Fraser, MI",
+      "price": 12900
+    },
+    {
+      "title": "2011 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0LS7CN6BT058541/?radius=6000",
+      "year": 2011,
+      "mileage": 15149,
+      "location": "Fitchburg, MA",
+      "price": 13980
+    },
+    {
+      "title": "2013 Ford Transit Connect Wagon XLT Premium",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0KS9CN7DT151059/?radius=6000",
+      "year": 2013,
+      "mileage": 46544,
+      "location": "Kansas City, MO",
+      "price": 12995
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7CN0DT126092/?radius=6000",
+      "year": 2013,
+      "mileage": 20949,
+      "location": "Sacramento, CA",
+      "price": 18116
+    },
+    {
+      "title": "2011 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0LS7DNXBT066348/?radius=6000",
+      "year": 2011,
+      "mileage": 40492,
+      "location": "Saint Louis, MO",
+      "price": 8500
+    },
+    {
+      "title": "2010 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS6AN5AT041287/?radius=6000",
+      "year": 2010,
+      "mileage": 24967,
+      "location": "Cleveland, OH",
+      "price": null
+    },
+    {
+      "title": "2011 Ford Transit Connect Wagon XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0KS9BN1BT051490/?radius=6000",
+      "year": 2011,
+      "mileage": 35311,
+      "location": "Columbia, PA",
+      "price": 14995
+    },
+    {
+      "title": "2010 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS6BN5AT019739/?radius=6000",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": null
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6BN2CT121504/?radius=6000",
+      "year": 2012,
+      "mileage": 24696,
+      "location": "Salisbury, MA",
+      "price": 12995
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6AN6DT153245/?radius=6000",
+      "year": 2013,
+      "mileage": 48991,
+      "location": "Whitman, MA",
+      "price": null
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7AN3DT135758/?radius=6000",
+      "year": 2013,
+      "mileage": 32928,
+      "location": "Alsip, IL",
+      "price": 13300
+    },
+    {
+      "title": "2011 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0LS7AN9BT066300/?radius=6000",
+      "year": 2011,
+      "mileage": 47663,
+      "location": "Alsip, IL",
+      "price": 11100
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7BN7CT084665/?radius=6000",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": null
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6AN9CT114471/?radius=6000",
+      "year": 2012,
+      "mileage": 42604,
+      "location": "Cohasset, MA",
+      "price": null
     }
   ],
   "pinned": [],
