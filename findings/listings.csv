@@ -1,5 +1,5 @@
-title,vin,source_id,year,make,model,trim,body,glass,price_usd,mileage,city,state,seller_type,title_status,dealer,listing_url,observed_on,status,notes
-2011 Ford Transit Connect XLT,NM0LS7DNXBT054328,craigslist,2011,Ford,Transit Connect,XLT,cargo,unknown,9995,108634,Milwaukie,OR,dealer,clean_reported,Delta Auto Sales,https://www.craigslist.org/view/d/portland-2011-ford-transit-connect-xlt/fy9PQk7SY1JFVArSQ8UvZT,2026-12-09,excluded_mileage,Listing dated Nov 13; availability unconfirmed
-2013 Ford Transit Connect XLT,NM0LS6BNXDT162822,autostoday,2013,Ford,Transit Connect,XLT,cargo,side_and_rear,7495,183402,Milwaukie,OR,dealer,unknown,Clear Choice Automotive,https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BNXDT162822/2013-ford-transit-connect-2-0-xlt-cargo-van-side-rear-glass-milwaukie-or,2026-12-09,excluded_mileage,Long time listed; check availability
-2013 Ford Transit Connect XLT,NM0LS7BN9DT167287,carsforsale,2013,Ford,Transit Connect,XLT,cargo,none,7491,182946,Portland,OR,dealer,unknown,Columbia Motors,https://www.carsforsale.com/vehicle/details/129656292,2026-12-09,excluded_mileage,Price and glass from search result; confirm listing
-2013 Ford Transit Connect XLT,NM0LS7DN2DT167726,carsforsale,2013,Ford,Transit Connect,XLT,cargo,rear_only,9750,107196,Murray,UT,dealer,unknown,ZamZam Cars,https://www.carsforsale.com/vehicle/details/129403841,2026-12-09,excluded_mileage,Price and glass from search result
+title,url,year,mileage,location,price
+2011 Ford Transit Connect XLT,https://www.craigslist.org/view/d/portland-2011-ford-transit-connect-xlt/fy9PQk7SY1JFVArSQ8UvZT,2011,108634,"Milwaukie, OR",9995
+2013 Ford Transit Connect XLT,https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BNXDT162822/2013-ford-transit-connect-2-0-xlt-cargo-van-side-rear-glass-milwaukie-or,2013,183402,"Milwaukie, OR",7495
+2013 Ford Transit Connect XLT,https://www.carsforsale.com/vehicle/details/129656292,2013,182946,"Portland, OR",7491
+2013 Ford Transit Connect XLT,https://www.carsforsale.com/vehicle/details/129403841,2013,107196,"Murray, UT",9750
