@@ -65,28 +65,12 @@
       "price": 15199
     },
     {
-      "title": "2012 Ford Transit Connect XL Cargo Van",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7ANXCT103484/2012-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-los-angeles-ca",
-      "year": 2012,
-      "mileage": 42384,
-      "location": "Los Angeles, CA",
-      "price": 12923
-    },
-    {
       "title": "2012 Ford Transit Connect",
       "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma",
       "year": 2012,
       "mileage": 42604,
       "location": "Cohasset, MA",
       "price": null
-    },
-    {
-      "title": "2012 Ford Transit Connect XLT Cargo Van",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DN4CT121961/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-fraser-mi",
-      "year": 2012,
-      "mileage": 41360,
-      "location": "Fraser, MI",
-      "price": 12900
     },
     {
       "title": "2013 Ford Transit Connect CNG",
@@ -249,22 +233,6 @@
       "price": 6400
     },
     {
-      "title": "2011 Ford Transit Connect XL Cargo Van",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7AN9BT066300/2011-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-alsip-il",
-      "year": 2011,
-      "mileage": 47663,
-      "location": "Alsip, IL",
-      "price": 11100
-    },
-    {
-      "title": "2013 Ford Transit Connect XLT Cargo Van",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN4DT136013/2013-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-phoenix-az",
-      "year": 2013,
-      "mileage": 45282,
-      "location": "Phoenix, AZ",
-      "price": 12999
-    },
-    {
       "title": "2013 Ford Transit Connect XLT Wagon Premium",
       "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN7DT151059/2013-ford-transit-connect-xlt-wagon-premium-kansas-city-mo",
       "year": 2013,
@@ -279,14 +247,6 @@
       "mileage": 28850,
       "location": "Bartlesville, OK",
       "price": 12295
-    },
-    {
-      "title": "2010 Ford Transit Connect Electric XLT",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": null
     },
     {
       "title": "2011 Ford Transit Connect XLT",
@@ -591,18 +551,210 @@
       "mileage": 44095,
       "location": "Webster, TX",
       "price": 15219
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN4DT136013/2013-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-phoenix-az",
+      "year": 2013,
+      "mileage": 45282,
+      "location": "Phoenix, AZ",
+      "price": 12999
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DN6CT080054/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-fitchburg-wi",
+      "year": 2012,
+      "mileage": 48355,
+      "location": "Fitchburg, WI",
+      "price": 8830
+    },
+    {
+      "title": "2013 Ford Transit Connect XL Van",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN6DT153245/2013-ford-transit-connect-xl-van-whitman-ma",
+      "year": 2013,
+      "mileage": 48991,
+      "location": "Whitman, MA",
+      "price": null
+    },
+    {
+      "title": "2012 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7ANXCT103484/2012-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-los-angeles-ca",
+      "year": 2012,
+      "mileage": 42384,
+      "location": "Los Angeles, CA",
+      "price": 12923
+    },
+    {
+      "title": "2013 Ford Transit Connect 2.0 XLT Cargo Van side/rear glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN8DT129253/2013-ford-transit-connect-2-0-xlt-cargo-van-side-rear-glass-dallas-tx",
+      "year": 2013,
+      "mileage": 13502,
+      "location": "Dallas, TX",
+      "price": 15000
+    },
+    {
+      "title": "2011 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN6BT058541/2011-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-fitchburg-ma",
+      "year": 2011,
+      "mileage": 15149,
+      "location": "Fitchburg, MA",
+      "price": 13980
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DN4CT121961/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-fraser-mi",
+      "year": 2012,
+      "mileage": 41360,
+      "location": "Fraser, MI",
+      "price": 12900
+    },
+    {
+      "title": "2010 Ford Transit Connect XL",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN5AT041287/2010-ford-transit-connect-xl-cleveland-oh",
+      "year": 2010,
+      "mileage": 24967,
+      "location": "Cleveland, OH",
+      "price": null
+    },
+    {
+      "title": "2012 Ford Transit Connect XL Cargo Van 4D",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN0CT075284/2012-ford-transit-connect-xl-cargo-van-4d-pigeon-forge-tn",
+      "year": 2012,
+      "mileage": 45988,
+      "location": "Pigeon Forge, TN",
+      "price": null
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DNXBT066348/2011-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-breckenridge-hills-mo",
+      "year": 2011,
+      "mileage": 40492,
+      "location": "Breckenridge Hills, MO",
+      "price": 8500
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN3DT171979/2013-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-raleigh-nc",
+      "year": 2013,
+      "mileage": 41053,
+      "location": "Raleigh, NC",
+      "price": 12373
+    },
+    {
+      "title": "2013 Ford Transit Connect 2.0 XLT Cargo Van side/rear glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN6DT147489/2013-ford-transit-connect-2-0-xlt-cargo-van-side-rear-glass-winchester-ky",
+      "year": 2013,
+      "mileage": 15191,
+      "location": "Winchester, KY",
+      "price": 11900
+    },
+    {
+      "title": "2013 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7AN0DT154932/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-queens-ny",
+      "year": 2013,
+      "mileage": 20368,
+      "location": "Queens, NY",
+      "price": 10995
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BNXCT114838/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-floyd-va",
+      "year": 2012,
+      "mileage": 31273,
+      "location": "Floyd, VA",
+      "price": 10995
+    },
+    {
+      "title": "2013 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN9DT142193/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-slatington-pa",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 9999
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Wagon",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9BN1BT051490/2011-ford-transit-connect-xlt-wagon-columbia-pa",
+      "year": 2011,
+      "mileage": 35311,
+      "location": "Columbia, PA",
+      "price": 14995
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT Wagon",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9BN4DT127352/2013-ford-transit-connect-xlt-wagon-webster-tx",
+      "year": 2013,
+      "mileage": 44095,
+      "location": "Webster, TX",
+      "price": 13999
+    },
+    {
+      "title": "2013 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN0DT126092/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-sacramento-ca",
+      "year": 2013,
+      "mileage": 20949,
+      "location": "Sacramento, CA",
+      "price": 18116
+    },
+    {
+      "title": "2012 Ford Transit Connect 2.0 XLT Cargo Van side/rear glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN2CT121504/2012-ford-transit-connect-2-0-xlt-cargo-van-side-rear-glass-salisbury-ma",
+      "year": 2012,
+      "mileage": 24696,
+      "location": "Salisbury, MA",
+      "price": 12995
+    },
+    {
+      "title": "2010 Ford Transit Connect Electric XLT Van/ NO FUEL",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": null
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT Wagon Premium",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN9DT146977/2013-ford-transit-connect-xlt-wagon-premium-albuquerque-nm",
+      "year": 2013,
+      "mileage": 43437,
+      "location": "Albuquerque, NM",
+      "price": 11900
+    },
+    {
+      "title": "2013 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7AN3DT135758/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-alsip-il",
+      "year": 2013,
+      "mileage": 32928,
+      "location": "Alsip, IL",
+      "price": 13300
+    },
+    {
+      "title": "2011 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7AN9BT066300/2011-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-alsip-il",
+      "year": 2011,
+      "mileage": 47663,
+      "location": "Alsip, IL",
+      "price": 11100
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN7DT148166/2013-ford-transit-connect-xl-hoosick-falls-ny",
+      "year": 2013,
+      "mileage": 35317,
+      "location": "Hoosick Falls, NY",
+      "price": 11595
+    },
+    {
+      "title": "2012 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7ANXCT091403/2012-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-milwaukee-wi",
+      "year": 2012,
+      "mileage": 34498,
+      "location": "Milwaukee, WI",
+      "price": 11495
     }
   ],
   "pinned": [],
   "trash": [
-    {
-      "title": "2012 Ford Transit Connect XLT Cargo Van",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN7CT084665/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-salem-nh",
-      "year": 2012,
-      "mileage": 48767,
-      "location": "Salem, NH",
-      "price": 10995
-    },
     {
       "title": "2012 Ford Transit Connect XLT",
       "url": "https://www.carsforsale.com/vehicle/details/133919717",
@@ -634,6 +786,14 @@
       "mileage": 48767,
       "location": "Salem, NH",
       "price": 11394
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN7CT084665/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-salem-nh",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": 10995
     }
   ],
   "duplicate_groups": [
