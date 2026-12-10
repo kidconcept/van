@@ -4,6 +4,8 @@
 
 **Status:** planned = no automated connector implemented or scheduled. Search observed = manually surfaced through web search, not a tested automated integration. Not tested = candidate domain, inventory and access still to be validated. Priority is an editorial starting point, not measured coverage.
 
+[Craigslist regional tracker](craigslist.md) — 416 unique marketplace URLs and indexed-query coverage.
+
 ## Private-party
 
 | Source | Priority | Discovery | Notes |
