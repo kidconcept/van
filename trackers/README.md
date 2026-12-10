@@ -1,6 +1,6 @@
 # Trackers
 
-28 sources in phase 1. The CSV is the machine-readable registry: [sources.csv](sources.csv).
+28 sources in phase 1. The CSV is the machine-readable registry: [sources.csv](sources.csv). The `last_checked` column is an ISO date (YYYY-MM-DD) recording the most recent completed check. Blank means not checked. Only update it after a real check.
 
 **Status:** planned = no automated connector implemented or scheduled. Search observed = manually surfaced through web search, not a tested automated integration. Not tested = candidate domain, inventory and access still to be validated. Priority is an editorial starting point, not measured coverage.
 
@@ -52,8 +52,10 @@
 - [ ] Confirm permitted access and the actual search endpoint for each source.
 - [ ] Implement enabled adapters using documented APIs, feeds, exports or other authorized access.
 - [ ] Test model/year/mileage filtering (strictly under 50,000 miles) and pagination, including Craigslist region coverage.
-- [ ] Record last successful run, last error, listings matched and source status.
+- [x] Store the date last checked in the registry.
 - [x] Merge findings using exact normalized location, year, mileage and USD price; preserve all listing links. See [findings workflow](../README.md#findings-storage-and-refresh).
 - [ ] Never treat failed/partial runs as proof that a vehicle was removed.
+
+Record a completed check with `python scripts/mark_tracker_checked.py "https://www.craigslist.org/" --date YYYY-MM-DD`.
 
 Do not commit credentials or seller contact information. No automated trackers are running yet.
