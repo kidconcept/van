@@ -202,7 +202,6 @@
   }
   let trackerRows = [], trackerSort = 'last_checked', trackerAscending = true;
   function trackerLabel(tracker) {
-    if (tracker.homepage.startsWith('https://www.google.com/search?')) return tracker.name + ' — indexed search';
     if (tracker.id === 'craigslist') return 'Craigslist — regional filtered searches';
     return tracker.homepage;
   }
@@ -225,13 +224,11 @@
       const row=body.insertRow();
       const url = tracker.homepage;
       const trackerLink = link(url, url);
-      if (url.startsWith('https://www.google.com/search?')) {
-        trackerLink.textContent = tracker.name + ' — indexed search';
-        trackerLink.title = url;
-      } else if (tracker.id === 'craigslist') {
+      if (tracker.id === 'craigslist') {
         trackerLink.textContent = 'Craigslist — regional filtered searches';
         trackerLink.title = url;
       }
+      trackerLink.title = tracker.notes || url;
       cell(row,trackerLink);
       cell(row,tracker.last_checked || '—','date');
     }

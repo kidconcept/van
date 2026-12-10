@@ -1,122 +1,117 @@
 # Trackers
 
-62 sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. The CSV is the machine-readable registry: [sources.csv](sources.csv). The `last_checked` column is an ISO date (YYYY-MM-DD) recording the most recent completed check. Blank means not checked. Only update it after a real check. The existing `homepage` column now stores a clickable search URL rather than a homepage. Native search links encode the Ford Transit Connect, model years 2010–2013 and maximum mileage 49,999 where URL parameters are known. The Craigslist link opens the regional search directory. Other sources use a site-restricted Google indexed search with the same criteria as search terms; these are discovery links, not guaranteed numeric filters or live inventory. Always confirm year and mileage before saving a finding. Native link parameters may be interpreted differently by each site and have not been live-verified.
+62 sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. [Source registry](sources.csv). The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; dates from the earlier indexed-search runs are historical and are not proof of live inventory coverage.
 
-**Status:** planned = no automated connector implemented or scheduled. Search observed = manually surfaced through web search, not a tested automated integration. Not tested = candidate domain, inventory and access still to be validated. Priority is an editorial starting point, not measured coverage.
+## Native search workflow
 
-[Craigslist regional tracker](craigslist.md) — 416 unique marketplace URLs and indexed-query coverage.
+1. Open the tracker URL and use the source's own search interface; log in only with authorization, if necessary. Do not bypass access controls or terms.
+2. Search Ford Transit Connect, years 2010–2013 inclusive, mileage 0–49,999. Where the exact maximum is unavailable, choose the next higher available mileage bucket and manually reject 50,000 or above. No other filters. Clear default title, seller, price, condition and geography restrictions where the source permits, or cover all available markets.
+3. Inspect the live results, pagination, and listing detail pages for year, actual mileage, location, price and title/link. If no numerical filter exists, search by model/keyword and inspect individual lots. A failed page, sign-in wall, inaccessible inventory or partial market coverage is not a completed check.
+4. Only after a completed check record the date by stable tracker ID: `python scripts/mark_tracker_checked.py ksl --date YYYY-MM-DD`. Import qualifying records via the existing six-field findings workflow.
+
+**Scope:** Native URLs and manual instructions are not automated adapters. KSL's exact filter URL was generated through live controls; the five existing parameterized dealer links and Craigslist regional links require validation when opened. Other sites use their own model inventory/search entry points and may require manual filters or login. Some entry points could not be accessed during the audit, as noted per source. Do not infer zero inventory from an error or external search result. Existing prior discovery statuses and check dates are historical.
+
+[Craigslist regional tracker](craigslist.md) — 416 native regional search links.
+
 
 ## Private-party
 
-| Source | Priority | Discovery | Notes |
-|---|---|---|---|
-| [Facebook Marketplace](https://www.google.com/search?q=site%3Afacebook.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Not tested | Regional searches; login may be required |
-| [Craigslist](https://kidconcept.github.io/van/trackers/craigslist.html) | high | Search observed | Regional city marketplaces; include owner and dealer |
-| [OfferUp](https://www.google.com/search?q=site%3Aofferup.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Not tested | Local classifieds |
-| [eBay Motors](https://www.google.com/search?q=site%3Aebay.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Not tested | Fixed-price and auction listings; evaluate official API |
-| [PrivateAuto](https://www.google.com/search?q=site%3Aprivateauto.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Private listings |
-| [KSL Cars](https://www.google.com/search?q=site%3Acars.ksl.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Mountain West |
-| [Nextdoor](https://www.google.com/search?q=site%3Anextdoor.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Local marketplace; permission and login review needed |
-| [Oodle](https://www.google.com/search?q=site%3Aoodle.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Classifieds; watch duplicates |
+| Tracker | Native search procedure |
+|---|---|
+| [Facebook Marketplace](https://www.facebook.com/marketplace/) | Login and regional vehicle search; select Ford Transit Connect, years 2010–2013 and mileage limit if offered; inspect each market. |
+| [Craigslist](https://kidconcept.github.io/van/trackers/craigslist.html) | Native per-region car/truck search links; all 416 markets, query and numeric year/mileage filters; manual inspection only without permission for automation. |
+| [OfferUp](https://offerup.com/) | Native search requires login per OfferUp support; search Ford Transit Connect in Cars & Trucks across regional markets; verify year and odometer in description (structured mileage may be inaccurate). |
+| [eBay Motors](https://www.ebay.com/b/Ford-Transit-Connect-Cars/6001/bn_24014322) | Model-specific Motors inventory; select all 2010–2013 model years and mileage range, include auction and fixed-price; check individual odometers. |
+| [PrivateAuto](https://privateauto.com/buy/) | Native browse private listings; select Ford and Transit Connect and apply years and mileage if available. |
+| [KSL Cars](https://cars.ksl.com/search/make/Ford/model/Transit+Connect/yearFrom/2010/yearTo/2013/mileageFrom/0/mileageTo/49999) | Live UI verified Ford Transit Connect, 2010–2013 and 0–49,999 miles; no matches at inspection. Link generated by native filters. |
+| [Nextdoor](https://nextdoor.com/) | Login and locality required; browse native For Sale listings; keyword Ford Transit Connect, manually validate year and mileage. Nationwide coverage not established. |
+| [Oodle](https://vehicles.oodle.com/) | Native Vehicles classifieds; search Ford Transit Connect, use year/mileage controls if offered and inspect listing details. |
 
 ## Traditional used-car
 
-| Source | Priority | Discovery | Notes |
-|---|---|---|---|
-| [AutoTrader](https://www.autotrader.com/cars-for-sale/ford/transit-connect?startYear=2010&endYear=2013&maxMileage=49999) | high | Not tested | Dealer and owner listings |
-| [CarGurus](https://www.cargurus.com/Cars/l-Used-Ford-Transit-Connect-d2037?startYear=2010&endYear=2013&maxMileage=49999) | high | Not tested | Dealer listings |
-| [Cars.com](https://www.cars.com/shopping/results/?makes%5B%5D=ford&models%5B%5D=ford-transit_connect&year_min=2010&year_max=2013&mileage_max=49999&maximum_distance=all&stock_type=used) | high | Not tested | Dealer and owner listings |
-| [CarsForSale](https://www.google.com/search?q=site%3Acarsforsale.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Small dealers |
-| [CARFAX](https://www.google.com/search?q=site%3Acarfax.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | History and listings |
-| [TrueCar](https://www.google.com/search?q=site%3Atruecar.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Dealer listings |
-| [Edmunds](https://www.google.com/search?q=site%3Aedmunds.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Dealer listings |
-| [Kelley Blue Book](https://www.google.com/search?q=site%3Akbb.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Check overlap with AutoTrader |
-| [CarSoup](https://www.google.com/search?q=site%3Acarsoup.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Dealer listings |
-| [AutoNation](https://www.google.com/search?q=site%3Aautonation.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | low | Not tested | Direct dealer inventory |
-| [CarMax](https://www.carmax.com/cars/ford/transit-connect?year=2010-2013&mileage=49999) | low | Not tested | Direct retail inventory |
-| [Carvana](https://www.google.com/search?q=site%3Acarvana.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | low | Not tested | Direct retail inventory |
-| [AutosToday](https://www.google.com/search?q=site%3Aautostoday.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Additional source discovered during initial research |
+| Tracker | Native search procedure |
+|---|---|
+| [AutoTrader](https://www.autotrader.com/cars-for-sale/ford/transit-connect?startYear=2010&endYear=2013&maxMileage=49999) | Native URL encodes model, year and mileage; verify applied filters and nationwide coverage before counting a check. |
+| [CarGurus](https://www.cargurus.com/Cars/l-Used-Ford-Transit-Connect-d2037?startYear=2010&endYear=2013&maxMileage=49999) | Native URL encodes model, year and mileage; verify applied filters and nationwide coverage before counting a check. |
+| [Cars.com](https://www.cars.com/shopping/results/?makes%5B%5D=ford&models%5B%5D=ford-transit_connect&year_min=2010&year_max=2013&mileage_max=49999&maximum_distance=all&stock_type=used) | Native URL encodes model, year and mileage with all-distance search; verify applied filters before counting a check. |
+| [CarsForSale](https://www.carsforsale.com/ford-transit-connect-for-sale-C137274) | Native model inventory; open Filters and set years and mileage, then inspect remaining listings. |
+| [CARFAX](https://www.carfax.com/Used-Ford-Transit-Connect_w250) | Native model inventory; Year and Mileage controls observed; set 2010–2013 and maximum 49,999; clear location radius where offered. |
+| [TrueCar](https://www.truecar.com/used-cars-for-sale/listings/ford/transit-connect-van/) | Native model inventory; adjust Year and Mileage in filters, remove location restrictions or cover each market; also check wagon model if separately classified. |
+| [Edmunds](https://www.edmunds.com/used-ford-transit-connect/) | Native model inventory; open Filters, set year and mileage, remove restrictive default location/radius where possible. |
+| [Kelley Blue Book](https://www.kbb.com/cars-for-sale/all/ford/transit-connect?searchRadius=0) | Native model results; nationwide search link observed; apply years and mileage using Filters. |
+| [CarSoup](https://www.carsoup.com/) | Native site entry; access not confirmed in this audit. Use vehicle search by model, year and mileage if available. |
+| [AutoNation](https://www.autonation.com/used-cars/ford/transit_connect) | Native model inventory; apply year and mileage controls and include all available stores. |
+| [CarMax](https://www.carmax.com/cars/ford/transit-connect?year=2010-2013&mileage=49999) | Native URL encodes year and mileage; verify applied filters and nationwide shipping inventory before counting a check. |
+| [Carvana](https://www.carvana.com/cars/ford-transit-connect) | Native model inventory; Year & Mileage filter observed; set exact years and maximum mileage (or nearest available bucket, then verify exact mileage). |
+| [AutosToday](https://www.autostoday.com/cars-for-sale/used-cars/ford/transit-connect) | Native model inventory; apply years and mileage in site's filters and clear any default additional restrictions. |
 
 ## Commercial vehicle
 
-| Source | Priority | Discovery | Notes |
-|---|---|---|---|
-| [Commercial Truck Trader](https://www.google.com/search?q=site%3Acommercialtrucktrader.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Not tested | Cargo vans and work vehicles |
-| [TruckPaper](https://www.google.com/search?q=site%3Atruckpaper.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Not tested | Commercial inventory |
-| [Work Truck Solutions](https://www.google.com/search?q=site%3Aworktrucksolutions.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Not tested | Dealer work-truck inventory; verify listing entry point |
-| [MyLittleSalesman](https://www.google.com/search?q=site%3Amylittlesalesman.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Commercial classifieds |
-| [Commercial Truck Source](https://www.google.com/search?q=site%3Acomtrucksource.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | Candidate source; verify inventory and site current status |
-| [MachineryTrader](https://www.google.com/search?q=site%3Amachinerytrader.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | low | Not tested | Equipment listings; verify van coverage |
-| [Equipment Trader](https://www.google.com/search?q=site%3Aequipmenttrader.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | low | Not tested | Equipment listings; verify van coverage |
+| Tracker | Native search procedure |
+|---|---|
+| [Commercial Truck Trader](https://www.commercialtrucktrader.com/) | Native site entry; access not confirmed. Search Ford Transit Connect across vehicle categories and apply year/mileage controls when available. |
+| [TruckPaper](https://www.truckpaper.com/listings/for-sale/ford/transit-connect/vans/16071) | Native model van inventory; apply year and mileage filters where offered; inspect odometer on every candidate. |
+| [Work Truck Solutions](https://www.worktrucksolutions.com/) | Native vendor site is a dealer inventory platform, not a confirmed nationwide consumer search. Use its linked Comvoy marketplace or dealer inventory and search model across categories. |
+| [MyLittleSalesman](https://www.mylittlesalesman.com/) | Native search field supports make/model/keyword; search Ford Transit Connect across categories, then inspect year and mileage. |
+| [Commercial Truck Source](https://www.comtrucksource.com/) | Native site entry; availability and search controls not confirmed. Do not count a check until accessible inventory is inspected. |
+| [MachineryTrader](https://www.machinerytrader.com/) | Native equipment inventory search; search exact model across vehicle categories; inspect year and odometer for each candidate. |
+| [Equipment Trader](https://www.equipmenttrader.com/) | Native site entry; access not confirmed. Search exact model and inspect year and odometer. |
 
 ## Government surplus
 
-| Source | Priority | Discovery | Notes |
-|---|---|---|---|
-| [GovDeals](https://www.google.com/search?q=site%3Agovdeals.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [Public Surplus](https://www.google.com/search?q=site%3Apublicsurplus.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [JJ Kane Auctions](https://www.google.com/search?q=site%3Ajjkane.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [Municibid](https://www.google.com/search?q=site%3Amunicibid.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [GSA Fleet Vehicle Sales](https://www.google.com/search?q=site%3Avms.gsafleet.gov%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [GSA Auctions](https://www.google.com/search?q=site%3Agsaauctions.gov%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Not tested | No usable indexed inventory |
-| [GovPlanet](https://www.google.com/search?q=site%3Agovplanet.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [Purple Wave](https://www.google.com/search?q=site%3Apurplewave.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [Auctions International](https://www.google.com/search?q=site%3Aauctionsinternational.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Not tested | No usable indexed inventory |
+| Tracker | Native search procedure |
+|---|---|
+| [GovDeals](https://www.govdeals.com/) | Native auction inventory: keyword Ford Transit Connect; search all active categories; use available filters and inspect year/odometer on each lot. |
+| [Public Surplus](https://www.publicsurplus.com/sms/browse/search?keyWord=ford+transit&posting=y) | Native auction keyword link format observed; Ford Transit search includes Connect; manually verify exact model, year and mileage on each live lot. Filtered page not accessible in audit. |
+| [JJ Kane Auctions](https://www.jjkane.com/) | Native current/upcoming auctions and nationwide inventory; search Ford Transit Connect, inspect year and odometer in lot detail. |
+| [Municibid](https://municibid.com/vehicles/ford/transit-connect) | Native Ford Transit Connect government-auction model page; review live lots and inspect year and odometer. |
+| [GSA Fleet Vehicle Sales](https://vms.gsafleet.gov/vehicles/) | Native GSA Fleet vehicle sales; search available cars/vans by Ford, Transit Connect, year and mileage where offered; interactive inventory not verified. |
+| [GSA Auctions](https://gsaauctions.gov/) | Native GSA Auctions entry; direct inventory not accessible in audit; use search and inspect current lot details. |
+| [GovPlanet](https://www.govplanet.com/) | Native website has keyword search; use US inventory and search Ford Transit Connect; verify year and odometer, avoid regional redirect if it is not US inventory. |
+| [Purple Wave](https://www.purplewave.com/inventory/passenger-vehicles-boats-and-rvs/pickups-and-vans/compact-pickup-or-van/ford/transit-connect/for-sale) | Native Ford Transit Connect model inventory; review current sale listings, check year and odometer. |
+| [Auctions International](https://www.auctionsinternational.com/) | Native auction catalog; search Ford Transit Connect and inspect current lot details; search controls not verified. |
 
 ## Auction platform
 
-| Source | Priority | Discovery | Notes |
-|---|---|---|---|
-| [HiBid](https://www.google.com/search?q=site%3Ahibid.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [Proxibid](https://www.google.com/search?q=site%3Aproxibid.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [Ritchie Bros.](https://www.google.com/search?q=site%3Arbauction.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [IronPlanet](https://www.google.com/search?q=site%3Aironplanet.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [Bar None Auction](https://www.google.com/search?q=site%3Abarnoneauction.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | No usable indexed inventory |
-| [TNT Auction](https://www.google.com/search?q=site%3Atntauction.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | No usable indexed inventory |
-| [Sierra Auction](https://www.google.com/search?q=site%3Asierraauction.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [BigIron](https://www.google.com/search?q=site%3Abigiron.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | No usable indexed inventory |
-| [Auction Nation](https://www.google.com/search?q=site%3Aauctionnation.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | No usable indexed inventory |
-| [AuctionZip](https://www.google.com/search?q=site%3Aauctionzip.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
+| Tracker | Native search procedure |
+|---|---|
+| [HiBid](https://hibid.com/lots?q=Ford+Transit+Connect) | Native lots search URL pattern observed; search exact phrase across active auctions and inspect year/odometer on candidate lots. |
+| [Proxibid](https://www.proxibid.com/) | Native site entry; access not verified; search auction lots for Ford Transit Connect, inspect year/odometer. |
+| [Ritchie Bros.](https://www.rbauction.com/cp/vans) | Native van inventory category; search Ford Transit Connect and inspect model year and odometer; include all sale formats. |
+| [IronPlanet](https://www.ironplanet.com/) | Native inventory search; search Ford Transit Connect, inspect year and odometer in lot details. |
+| [Bar None Auction](https://barnoneauction.com/) | Native View Auctions; inspect upcoming vehicle/fleet catalogs, search model and verify year/odometer. |
+| [TNT Auction](https://www.jjkane.com/auctions/salt-lake-city/) | TNT redirects to JJ Kane Salt Lake City auction site; inspect current vehicle lots, model, year and odometer. |
+| [Sierra Auction](https://sierraauction.com/) | Native auction home; open current vehicle/fleet catalogs and search model; inspect year and odometer. |
+| [BigIron](https://www.bigiron.com/) | Native site entry; access not confirmed; search active auctions by exact model, inspect years and odometers. |
+| [Auction Nation](https://auctionnation.com/) | Native Search Auctions input observed; search Ford Transit Connect and inspect lot detail, year and mileage. |
+| [AuctionZip](https://www.auctionzip.com/) | Native auction directory; search Ford Transit Connect and open live catalog lots to verify year and mileage. |
 
 ## Auction aggregator
 
-| Source | Priority | Discovery | Notes |
-|---|---|---|---|
-| [GovAuctions](https://www.google.com/search?q=site%3Agovauctions.app%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [FleetBid](https://www.google.com/search?q=site%3Afleetbid.co%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [Magpie Stack](https://www.google.com/search?q=site%3Amagpiestack.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
-| [UXSearch](https://www.google.com/search?q=site%3Auxsearch.app%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | high | Search observed | Indexed query reviewed |
+| Tracker | Native search procedure |
+|---|---|
+| [GovAuctions](https://govauctions.app/) | Native aggregator search; enter Ford Transit Connect, apply available year/mileage filters and follow active lot source. |
+| [FleetBid](https://fleetbid.co/vans/ford/transit-connect) | Native model-specific inventory page; use its search/filters if available; verify year and mileage on active lot and original source. |
+| [Magpie Stack](https://www.magpiestack.com/auctions) | Native auction aggregation page; search Ford Transit Connect if offered, inspect source lot year and odometer. |
+| [UXSearch](https://uxsearch.app/) | Native aggregator entry; access not confirmed; search Ford Transit Connect and verify original source lot year, mileage and status. |
 
 ## Used-car search engine
 
-| Source | Priority | Discovery | Notes |
-|---|---|---|---|
-| [AutoTempest](https://www.autotempest.com/results?make=ford&model=transitconnect&minyear=2010&maxyear=2013&maxmiles=49999) | medium | Not tested | No usable indexed inventory |
-| [AutoList](https://www.google.com/search?q=site%3Aautolist.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | No usable indexed inventory |
-| [iSeeCars](https://www.google.com/search?q=site%3Aiseecars.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [CarStory](https://www.google.com/search?q=site%3Acarstory.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Not tested | No usable indexed inventory |
-| [J.D. Power](https://www.google.com/search?q=site%3Ajdpower.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [VehiSales](https://www.google.com/search?q=site%3Avehisales.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
+| Tracker | Native search procedure |
+|---|---|
+| [AutoTempest](https://www.autotempest.com/results?make=ford&model=transitconnect&minyear=2010&maxyear=2013&maxmiles=49999) | Native URL encodes model, year and mileage; verify selected filters and nationwide coverage before counting a check. |
+| [AutoList](https://www.autolist.com/) | Native site entry; access not confirmed; select Ford Transit Connect, years and mileage using site interface. |
+| [iSeeCars](https://www.iseecars.com/) | Native make/model selectors observed; select Ford Transit Connect, apply years and mileage, inspect full inventory. |
+| [CarStory](https://www.carstory.com/) | Native site entry; access and consumer inventory not confirmed; do not count a check until valid native inventory is visible. |
+| [J.D. Power](https://www.jdpower.com/cars-for-sale/make-ford/model-transit-connect) | Native model inventory; Min Year and Max Year observed; set 2010–2013, mileage max if available, inspect exact odometer. |
+| [VehiSales](https://vehisales.com/) | Native Range Filters include Year and Odometer; select Ford and Transit Connect, 2010–2013, <=49,999; verify listing not marked sold. |
 
 ## Insurance and salvage
 
-| Source | Priority | Discovery | Notes |
-|---|---|---|---|
-| [Copart](https://www.google.com/search?q=site%3Acopart.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [IAA](https://www.google.com/search?q=site%3Aiaai.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [AutoBidMaster](https://www.google.com/search?q=site%3Aautobidmaster.com%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [SCA Auctions](https://www.google.com/search?q=site%3Asca.auction%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-| [A Better Bid](https://www.google.com/search?q=site%3Aabetter.bid%20%22Ford%20Transit%20Connect%22%20(2010%20OR%202011%20OR%202012%20OR%202013)%20(0..49999%20miles%20OR%200..49999%20mi%20OR%200..49999%20mileage)) | medium | Search observed | Indexed query reviewed |
-
-## Tracker implementation checklist
-
-- [ ] Confirm permitted access and the actual search endpoint for each source.
-- [ ] Implement enabled adapters using documented APIs, feeds, exports or other authorized access.
-- [ ] Test model/year/mileage filtering (strictly under 50,000 miles) and pagination, including Craigslist region coverage.
-- [x] Store the date last checked in the registry.
-- [x] Merge findings using exact normalized location, year, mileage and USD price; preserve all listing links. See [findings workflow](../README.md#findings-storage-and-refresh).
-- [ ] Never treat failed/partial runs as proof that a vehicle was removed.
-
-Record a completed check using the stable tracker ID, e.g. `python scripts/mark_tracker_checked.py craigslist --date YYYY-MM-DD` (the current search URL also works).
-
-Do not commit credentials or seller contact information. No automated trackers are running yet.
+| Tracker | Native search procedure |
+|---|---|
+| [Copart](https://www.copart.com/vehicle-search-model/ford/transit-connect?modelDisplayStr=TRANSIT+CONNECT) | Native model-specific vehicle search observed; apply years and odometer filters, inspect live lot details including odometer status. |
+| [IAA](https://www.iaai.com/) | Native IAA US entry; search vehicle inventory, apply Ford Transit Connect, 2010–2013, mileage if available; validate odometer and lot status. |
+| [AutoBidMaster](https://www.autobidmaster.com/en/search/salvage-cars/ford/transit/) | Native Ford Transit inventory includes Transit Connect; choose exact model and years/mileage in native filters; verify live lot details. |
+| [SCA Auctions](https://sca.auction/en/search/type-cars/make-ford/model-transit_connect) | Native Ford Transit Connect search path observed with model/state variants; use all US locations, years and odometer controls, inspect live lots. |
+| [A Better Bid](https://abetter.bid/en/car-finder/type-automobiles/make-ford/model-transit_connect) | Native Ford Transit Connect vehicle finder; apply years and mileage if available; inspect exact odometer and live auction status. |
