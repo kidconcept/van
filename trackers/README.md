@@ -51,7 +51,7 @@
 
 - [ ] Confirm permitted access and the actual search endpoint for each source.
 - [ ] Implement enabled adapters using documented APIs, feeds, exports or other authorized access.
-- [ ] Test model/year filtering and pagination, including Craigslist region coverage.
+- [ ] Test model/year/mileage filtering (strictly under 50,000 miles) and pagination, including Craigslist region coverage.
 - [ ] Record last successful run, last error, listings matched and source status.
 - [ ] Deduplicate by VIN when present, otherwise source listing ID/canonical URL; preserve all listing URLs.
 - [ ] Never treat failed/partial runs as proof that a vehicle was removed.
