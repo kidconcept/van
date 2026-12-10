@@ -26,10 +26,6 @@
     .remove{color:#b91c1c;}
     @media(prefers-color-scheme:dark){.remove{color:#fca5a5;}}
     #save-message{color:var(--muted);font-size:13px;margin:8px 0;}
-    dialog{max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:20px;}
-    dialog::backdrop{background:#0007;}
-    dialog input{display:block;width:100%;padding:9px;margin:12px 0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;}
-    dialog button{font:inherit;padding:8px 12px;cursor:pointer;}
 
     #trackers-table{min-width:300px;}
     th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
@@ -76,18 +72,7 @@
     </div>
   </section>
 </main>
-<dialog id="auth-dialog">
-  <form method="dialog">
-    <h2>Authorize changes</h2>
-    <p>Enter a fine-grained GitHub token restricted to kidconcept/van with Contents read/write access. It stays in memory only until you close or reload this page. Never use a token from another account.</p>
-    <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a repository token</a></p>
-    <label for="github-token">GitHub token</label>
-    <input id="github-token" type="password" autocomplete="off" spellcheck="false" required>
-    <button value="cancel" formnovalidate>Cancel</button>
-    <button value="save">Continue</button>
-  </form>
-</dialog>
-<script src="vans.js"></script>
+<script src="vans.js?v=local-actions-1"></script>
 <script>
   const tabs = [...document.querySelectorAll('[role=tab]')];
   function selectTab(tab) {
@@ -133,7 +118,7 @@
   }
   const intFmt = new Intl.NumberFormat('en-US');
   const priceFmt = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
-  let database={review:[],pinned:[],trash:[]}, folder='review', busy=false, loaded=false;
+  let database={review:[],pinned:[],trash:[]}, folder='review', loaded=false, dispositions={};
   const status=document.getElementById('save-message');
   const folderButtons=[...document.querySelectorAll('[data-folder]')];
   folderButtons.forEach(btn=>btn.addEventListener('click',()=>{
@@ -143,12 +128,12 @@
   }));
   function actionButton(label,action,group){
     const b=document.createElement('button');b.type='button';b.className='action'+(['trash','delete'].includes(action)?' remove':'');
-    b.textContent=label;b.disabled=busy;
+    b.textContent=label;
     b.addEventListener('click',()=>perform(action,group));return b;
   }
   function renderVans() {
     const body=document.querySelector('#vans-table tbody');
-    const vans=groups(database,folder);
+    const vans=groups(database,folder,dispositions);
     body.replaceChildren();
     if(!vans.length)return message(body,6,'No vans in '+folder+'.');
     for(const group of vans){
@@ -168,35 +153,25 @@
       cell(row,actions);
     }
   }
-  async function authorize(){
-    if(githubToken)return githubToken;
-    const dialog=document.getElementById('auth-dialog'), input=document.getElementById('github-token');
-    input.value='';dialog.returnValue='';dialog.showModal();
-    await new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}));
-    const val=dialog.returnValue==='save'?input.value.trim():'';
-    input.value='';if(val)githubToken=val;return val;
-  }
-  async function perform(action,group){
-    if(busy)return;
-    if(action==='delete'&&!confirm('Permanently delete this van and all its duplicate listings from the current database?'))return;
-    busy=true;status.textContent='';renderVans();
+  function perform(action,group){
+    if(action==='delete'&&!confirm('Permanently remove this van and its duplicate listings from this browser?'))return;
     try{
-      const token=await authorize();
-      if(!token)return;
-      status.textContent='Saving…';
-      const {db,sha}=await getRemote(token);
-      const current=groups(db,group.folder).find(g=>g.key===group.key);
-      if(!current){database=db;throw Error('This van has changed. Review the refreshed list.');}
-      const next=moveGroup(db,current,action);
-      await saveRemote(next,sha,token,action);
-      database=next;status.textContent='Saved.';
-    }catch(e){
-      if(e.message.includes('authorization'))githubToken='';
-      status.textContent=e.message;
-    }finally{busy=false;renderVans();}
+      const currentDispositions=readLocalDispositions(localStorage);
+      const current=groups(database,group.folder,currentDispositions).find(g=>g.key===group.key);
+      if(!current){dispositions=currentDispositions;throw Error('This van has changed. Review the refreshed list.');}
+      dispositions=saveLocalAction(localStorage,current,action,currentDispositions);
+      status.textContent='Saved on this device.';
+    }catch(e){status.textContent=e.message;}
+    renderVans();
   }
+  window.addEventListener('storage',event=>{
+    if(event.key!==LOCAL_ACTIONS_KEY&&event.key!==null)return;
+    try{dispositions=readLocalDispositions(localStorage);if(loaded)renderVans();}
+    catch(e){status.textContent=e.message;}
+  });
   async function loadVans(){
     try{
+      try{dispositions=readLocalDispositions(localStorage);}catch(e){status.textContent='Local actions are unavailable: '+e.message;}
       try{database=(await getRemote()).db;}
       catch{const response=await fetch('findings/database.json',{cache:'no-cache'});if(!response.ok)throw Error();database=validateDB(await response.json());}
       loaded=true;renderVans();
