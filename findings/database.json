@@ -65,14 +65,6 @@
       "price": 15199
     },
     {
-      "title": "2010 Ford Transit Connect XLT",
-      "url": "https://www.carfax.com/vehicle/NM0LS6BN5AT019739",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 10995
-    },
-    {
       "title": "2012 Ford Transit Connect XL Cargo Van",
       "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7ANXCT103484/2012-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-los-angeles-ca",
       "year": 2012,
@@ -543,6 +535,78 @@
       "mileage": 24696,
       "location": "Salisbury, MA",
       "price": 12995
+    },
+    {
+      "title": "2012 Ford Transit Connect XL",
+      "url": "https://www.carfax.com/vehicle/NM0LS6AN9CT114471",
+      "year": 2012,
+      "mileage": 42604,
+      "location": "Cohasset, MA",
+      "price": 11490
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0KS9BNXBT048734",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.carfax.com/vehicle/NM0LS7AN0DT154932",
+      "year": 2013,
+      "mileage": 20368,
+      "location": "Woodside, NY",
+      "price": 11170
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.carfax.com/vehicle/NM0LS7CN0DT126092",
+      "year": 2013,
+      "mileage": 20949,
+      "location": "Sacramento, CA",
+      "price": 18116
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0LS6BN2CT121504",
+      "year": 2012,
+      "mileage": 24696,
+      "location": "Salisbury, MA",
+      "price": 12995
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0LS6BN5AT019739",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT Premium",
+      "url": "https://www.carfax.com/vehicle/NM0KS9CN7DT151059",
+      "year": 2013,
+      "mileage": 46544,
+      "location": "Kansas City, MO",
+      "price": 13194
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0KS9BN1BT051490",
+      "year": 2011,
+      "mileage": 35311,
+      "location": "Columbia, PA",
+      "price": 15220
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0KS9BN4DT127352",
+      "year": 2013,
+      "mileage": 44095,
+      "location": "Webster, TX",
+      "price": 15219
     }
   ],
   "pinned": [],
@@ -558,6 +622,14 @@
     {
       "title": "2012 Ford Transit Connect XLT",
       "url": "https://www.carsforsale.com/vehicle/details/133919717",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": 10995
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0LS7BN7CT084665",
       "year": 2012,
       "mileage": 48767,
       "location": "Salem, NH",
