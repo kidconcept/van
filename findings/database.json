@@ -1031,6 +1031,134 @@
       "mileage": 42604,
       "location": "Cohasset, MA",
       "price": null
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7BNXCT114838&year_max=2013&year_min=2010",
+      "year": 2012,
+      "mileage": 31273,
+      "location": "Floyd, VA",
+      "price": 10995
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT Premium",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0KS9CN7DT151059&year_max=2013&year_min=2010",
+      "year": 2013,
+      "mileage": 46544,
+      "location": "Gladstone, MO",
+      "price": 13180
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7BN3DT171979&year_max=2013&year_min=2010",
+      "year": 2013,
+      "mileage": 41053,
+      "location": "Raleigh, NC",
+      "price": 12772
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7AN0DT154932&year_max=2013&year_min=2010",
+      "year": 2013,
+      "mileage": 20368,
+      "location": "Woodside, NY",
+      "price": 11170
+    },
+    {
+      "title": "2012 Ford Transit Connect XL",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN9CT114471&year_max=2013&year_min=2010",
+      "year": 2012,
+      "mileage": 42604,
+      "location": "Cohasset, MA",
+      "price": 11490
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DN4CT121961&year_max=2013&year_min=2010",
+      "year": 2012,
+      "mileage": 41360,
+      "location": "Fraser, MI",
+      "price": 12995
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0KS9BN1BT051490&year_max=2013&year_min=2010",
+      "year": 2011,
+      "mileage": 35311,
+      "location": "Columbia, PA",
+      "price": 15345
+    },
+    {
+      "title": "2012 Ford Transit Connect XL",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7ANXCT103484&year_max=2013&year_min=2010",
+      "year": 2012,
+      "mileage": 42384,
+      "location": "Los Angeles, CA",
+      "price": 12923
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DNXBT066348&year_max=2013&year_min=2010",
+      "year": 2011,
+      "mileage": 40492,
+      "location": "St Louis, MO",
+      "price": 8999
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0KS9BN4DT127352&year_max=2013&year_min=2010",
+      "year": 2013,
+      "mileage": 44095,
+      "location": "Webster, TX",
+      "price": 13999
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DN6CT080054&year_max=2013&year_min=2010",
+      "year": 2012,
+      "mileage": 48355,
+      "location": "Fitchburg, WI",
+      "price": 8830
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN5AT019739&year_max=2013&year_min=2010",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 11190
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0KS9BNXBT048734&year_max=2013&year_min=2010",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7CN0DT126092&year_max=2013&year_min=2010",
+      "year": 2013,
+      "mileage": 20949,
+      "location": "Sacramento, CA",
+      "price": 18116
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN2CT121504&year_max=2013&year_min=2010",
+      "year": 2012,
+      "mileage": 24696,
+      "location": "Salisbury, MA",
+      "price": 13294
+    },
+    {
+      "title": "2010 Ford Transit Connect XL",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN5AT041287&year_max=2013&year_min=2010",
+      "year": 2010,
+      "mileage": 24967,
+      "location": "Cleveland, OH",
+      "price": 11388
     }
   ],
   "pinned": [],
@@ -1082,6 +1210,14 @@
       "mileage": 48767,
       "location": "Salem, NH",
       "price": null
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7BN7CT084665&year_max=2013&year_min=2010",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": 11394
     }
   ],
   "duplicate_groups": [
