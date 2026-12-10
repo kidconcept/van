@@ -8,11 +8,22 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-FIELDS = ("title", "url", "year", "mileage", "location", "price")
+REQUIRED_FIELDS = ("title", "url", "year", "mileage", "location", "price")
+FIELDS = (*REQUIRED_FIELDS, "vin")
 
 
 def clean(value):
     return " ".join(str(value if value is not None else "").split())
+
+
+def vin_value(row):
+    """Use an available VIN without requiring extra lookup or rejecting missing VINs."""
+    explicit = clean(row.get("vin")).upper()
+    if re.fullmatch(r"[A-HJ-NPR-Z0-9]{17}", explicit):
+        return explicit
+    match = re.search(r"(?<![A-Z0-9])NM0[A-HJ-NPR-Z0-9]{14}(?![A-Z0-9])",
+                      clean(row.get("url")), re.IGNORECASE)
+    return match.group().upper() if match else None
 
 
 def number(value):
@@ -71,9 +82,12 @@ def merge(rows, config):
                 "title": clean(row.get("title")) or "Ford Transit Connect",
                 "url": url, "duplicate_urls": [], "year": year, "mileage": miles,
                 "location": loc, "price": str(price) if price is not None else None,
+                "vin": vin_value(row),
             }
         else:
             groups[key]["duplicate_urls"].append(url)
+            if not groups[key]["vin"]:
+                groups[key]["vin"] = vin_value(row)
     return sorted(groups.values(), key=lambda g: (g["mileage"], g["year"], g["location"].casefold()))
 
 
@@ -120,8 +134,9 @@ def render(groups):
 def read_rows(path):
     with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
-        if reader.fieldnames is None or len(reader.fieldnames) != len(FIELDS) or set(reader.fieldnames) != set(FIELDS):
-            raise ValueError(f"Expected only these columns: {', '.join(FIELDS)}")
+        if (reader.fieldnames is None or len(reader.fieldnames) != len(set(reader.fieldnames))
+                or set(reader.fieldnames) not in (set(REQUIRED_FIELDS), set(FIELDS))):
+            raise ValueError(f"Expected {', '.join(REQUIRED_FIELDS)} with optional vin")
         return list(reader)
 
 
@@ -159,6 +174,8 @@ def ingest(database, rows):
     folders = ("review", "pinned", "trash")
     for row in rows:
         url = clean(row.get("url"))
+        prior_vin = next((vin_value(r) for folder in folders for r in database[folder]
+                          if r["url"] == url and vin_value(r)), None)
         key = reviewed_key(database, row)
         bucket = "review"
         # Retain existing disposition for the listing itself or an exact duplicate.
@@ -167,13 +184,15 @@ def ingest(database, rows):
                 bucket = folder
         for folder in folders:
             database[folder] = [r for r in database[folder] if r["url"] != url]
-        database[bucket].append({field: row.get(field, "") for field in FIELDS})
+        record = {field: row.get(field, "") for field in REQUIRED_FIELDS}
+        record["vin"] = vin_value(row) or prior_vin
+        database[bucket].append(record)
     return database
 
 
 def main():
     parser = argparse.ArgumentParser(description="Import listing CSVs into the repository database.")
-    parser.add_argument("--ingest", type=Path, help="Add or update listings from a CSV with the exact raw schema.")
+    parser.add_argument("--ingest", type=Path, help="Add or update listings from a CSV with the six required fields and optional vin.")
     args = parser.parse_args()
     path = ROOT / "findings/database.json"
     config = json.loads((ROOT / "config/search.json").read_text(encoding="utf-8"))

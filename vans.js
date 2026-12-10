@@ -1,4 +1,4 @@
-// Repository-backed findings with browser-local review state. Listing records keep the six requested fields.
+// Repository-backed findings with browser-local review state. Listing records keep six required fields plus optional VIN.
 const FOLDERS = ['review', 'pinned', 'trash'];
 const DB_API = 'https://api.github.com/repos/kidconcept/van/contents/findings/database.json';
 const clean = value => String(value ?? '').trim().replace(/\s+/g, ' ');

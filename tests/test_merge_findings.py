@@ -1,5 +1,7 @@
 import unittest
-from scripts.merge_findings import FIELDS, merge, render, ingest, key_string, reviewed_key
+import tempfile
+from pathlib import Path
+from scripts.merge_findings import FIELDS, REQUIRED_FIELDS, merge, render, ingest, key_string, reviewed_key, read_rows, vin_value
 
 CONFIG = {"model_years": [2010, 2011, 2012, 2013], "mileage_under": 50000}
 
@@ -12,8 +14,29 @@ def record(url="https://example.com/a", **overrides):
 
 class TestMerge(unittest.TestCase):
     def test_schema(self):
-        self.assertEqual(FIELDS, ("title", "url", "year", "mileage", "location", "price"))
+        self.assertEqual(REQUIRED_FIELDS, ("title", "url", "year", "mileage", "location", "price"))
+        self.assertEqual(FIELDS, (*REQUIRED_FIELDS, "vin"))
         self.assertEqual(set(merge([record()], CONFIG)[0]), set(FIELDS) | {"duplicate_urls"})
+
+    def test_optional_vin(self):
+        vin = "NM0LS6BN8DT129253"
+        url = "https://example.com/" + vin.lower()
+        self.assertEqual(vin_value(record(url)), vin)
+        self.assertEqual(vin_value(record(vin=vin.lower())), vin)
+        self.assertIsNone(vin_value(record(vin="unknown")))
+        db = {"review": [], "pinned": [], "trash": []}
+        ingest(db, [record(vin=vin), record("https://example.com/b")])
+        self.assertEqual(db["review"][0]["vin"], vin)
+        self.assertIsNone(db["review"][1]["vin"])
+        ingest(db, [record(price="12000")])
+        self.assertEqual(db["review"][-1]["vin"], vin)
+
+    def test_legacy_and_optional_vin_csv(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "listings.csv"
+            for fields in (REQUIRED_FIELDS, FIELDS):
+                path.write_text(",".join(fields) + "\n" + ",".join([""] * len(fields)) + "\n")
+                self.assertEqual(set(read_rows(path)[0]), set(fields))
 
     def test_exact_match(self):
         rows = [record(), record("https://example.com/b", location=" oakland,ca ",
