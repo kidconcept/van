@@ -48,12 +48,6 @@ Manually inspected native 1,000-mile radius results centered on Washington, DC (
 
 ## Aggregator audit
 
-LotScout exposes its own browsable vehicle inventory with Craigslist source links and filters, without a login. It covers Arizona, California, Nevada, Colorado and New Mexico, not the whole United States. Added as a separate supplemental private-party tracker; its results do not update the 412-region Craigslist tracker.
-
-Native test: All markets + Craigslist + title “Transit” + 2010–2013 returned five candidates in Private Sellers Only (the unfiltered exact phrase “Transit Connect” returned nine, including newer vans). Verified all five original Craigslist pages: San Jose 2013 (127,000 mi), Yuma 2013 (229,000 mi), Globe 2011 (213,000 mi), San Diego 2011 (263,007 mi), Fremont 2010 (118,112 mi). The Yuma ad does not include “Connect” in its title, and two cards omitted mileage, so search broadly and leave the mileage filter unset before verifying the originals. Zero qualifying vehicles. No findings imported.
-
-“Show all sources” unexpectedly returned zero with the same filters even when private mode returned five. Record the run as failed due to inconsistent coverage, not as an exhaustive zero-result check. Recheck both modes on future runs. Keep the original Craigslist regional tracker separate.
-
 Other services evaluated from their documented search methods:
 - SearchTempest and AutoTempest provide Craigslist comparison/search links rather than their own Craigslist inventory. AutoTempest is already registered.
 - AllCraigslistSearch, Listhopper and Crazedlist rely on Google-indexed Craigslist results; not eligible under the native live-inventory workflow.
