@@ -10,19 +10,19 @@ A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect
 
 ## Findings storage and refresh
 
-- `findings/listings.csv` is the append-only source observation history: one row per observation, including the original title, URL, source, date and vehicle facts.
-- `findings/merged.json` and `findings/README.md` are generated; do not edit them manually.
-- Only model, year (2010–2013 inclusive), and mileage (strictly below 50,000 miles) determine eligibility. Price and location may be unknown and do not exclude otherwise qualifying vans.
-- Different listing URLs merge only when the normalized city/state, model year, mileage and USD asking price all match exactly. No VIN, title, seller or source matching is used. Missing price or location prevents merging. The first stored listing in a group is the primary title link; additional listing URLs are numbered 1, 2, 3, etc.
-- Repeat observations of the *same URL* update the current source record (newest observed date, last row wins ties); old observations remain stored. If a price changes, different prices do not merge. There is no fuzzy matching.
+Raw CSV schema: `title, url, year, mileage, location, price`.
 
-Append new observations from a CSV using the same columns (at minimum title, source_id, year, make, model, mileage, price_usd, city, state, listing_url, observed_on; unknown price/location may be blank):
+Merged JSON schema: `title, url, duplicate_urls, year, mileage, location, price`.
+
+Only location, year, mileage and price are used to merge different listing URLs. All four must match after basic formatting normalization. Unknown location or price prevents merging but does not exclude a qualifying listing. Repeat observations of the same URL use the last row. All prices are USD; mileage is in miles.
+
+Add Ford Transit Connect listings from a CSV using precisely the raw schema above:
 
 ```sh
 python scripts/merge_findings.py --ingest new-listings.csv
 ```
 
-Rebuild the table from existing data and run tests:
+Regenerate the table and merged JSON:
 
 ```sh
 python scripts/merge_findings.py
