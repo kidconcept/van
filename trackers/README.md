@@ -11,6 +11,8 @@
 
 ## Duplicate review (required for every search run)
 
+**Mandatory final batch audit:** Match known VINs across every folder and every source, including VINs embedded in URLs. Missing prices and changed URL/price/location values do not make a VIN-matched record unique. Check that the same VIN does not resolve to multiple displayed groups. Extend existing reviewed groups with every newly identified URL and original exact key, even when it already matches an exact group; this keeps it grouped if its price changes later. Run this audit on the entire latest database before every batch commit, preserving Trash/Pinned status, and report newly discovered distinct vehicles separately from alternate source links. Apply the batching rules in [AGENTS.md](../AGENTS.md).
+
 Before committing new findings, compare each incoming listing against **all three folders** in the latest `findings/database.json`, including other listings found during the same run.
 
 1. Start with the same normalized city/state and model year. Flag candidates within 500 miles and $500 (or 5% of asking price). Identical odometers are especially strong evidence; differences in prices may be dealer fees, marketplace markups or price changes.

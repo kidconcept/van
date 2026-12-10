@@ -1025,14 +1025,6 @@
       "price": 11100
     },
     {
-      "title": "2012 Ford Transit Connect Cargo Van XLT",
-      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7BN7CT084665/?radius=6000",
-      "year": 2012,
-      "mileage": 48767,
-      "location": "Salem, NH",
-      "price": null
-    },
-    {
       "title": "2012 Ford Transit Connect Cargo Van XL",
       "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6AN9CT114471/?radius=6000",
       "year": 2012,
@@ -1082,6 +1074,14 @@
       "mileage": 48767,
       "location": "Salem, NH",
       "price": 10995
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7BN7CT084665/?radius=6000",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": null
     }
   ],
   "duplicate_groups": [
@@ -1089,7 +1089,9 @@
       "key": "[\"raleigh, nc\",2013,41053,12373]",
       "urls": [
         "https://www.carsforsale.com/vehicle/details/133173830",
-        "https://www.cargurus.com/details/463227032?inclusionType=DEFAULT&listingIndex=6&ourls=SRP&resultSetId=7c53e60c-ad67-4870-90f7-990027545e1d&searchDistance=50&searchUuid=766a5249-b5f1-450b-bab2-7a91bd7eaa7b&sponsoredType=NONE&srpVariation=SEO_PAGE&srpc=N4IghgZgxiBcoGcD2AnALgFQJ4AcCmcIAQgKIDKGA%2BgLICCGAwgBIgA0Iy6AIgJYp5Q0PJADtCtMgzYgAJjwRowIqAVgBWAAzsAtmADWeakhl4ANhhQ9tABTBoAFgjgBtENoBM0jwHoZ7jQDMAOwgALrsCmDoAJp4UXD%2BAIyJ7HgiMrHxsEkB7PJcZjwAbngoWCQiYABGpngycGgoAK547CKiZPY8ODjVtURgCIUiqolqQREoOABqUTx2wmKwIGQkAPKU1rQA4iQgAL7sggAecKCmPPWwACwAbAHu7kGB7uw4AOZwKRxNTZeEQVutzAanc1wAnABaKpqCCJSHXTRVaHVdyQoJgcGJKoyIJxMBBKrSHAOQjeBhRBDeUyQgCqQxkkKSaIAYqhGRYlAgeGhIQxRCNBJCoI8sddie8wIQ8FgAFK6AAasoAXjIWUR7AAtdy0nhrABWAEllQAZBiygDu0QA6jJzDxDbdqPqAHLgg77IA"
+        "https://www.cargurus.com/details/463227032?inclusionType=DEFAULT&listingIndex=6&ourls=SRP&resultSetId=7c53e60c-ad67-4870-90f7-990027545e1d&searchDistance=50&searchUuid=766a5249-b5f1-450b-bab2-7a91bd7eaa7b&sponsoredType=NONE&srpVariation=SEO_PAGE&srpc=N4IghgZgxiBcoGcD2AnALgFQJ4AcCmcIAQgKIDKGA%2BgLICCGAwgBIgA0Iy6AIgJYp5Q0PJADtCtMgzYgAJjwRowIqAVgBWAAzsAtmADWeakhl4ANhhQ9tABTBoAFgjgBtENoBM0jwHoZ7jQDMAOwgALrsCmDoAJp4UXD%2BAIyJ7HgiMrHxsEkB7PJcZjwAbngoWCQiYABGpngycGgoAK547CKiZPY8ODjVtURgCIUiqolqQREoOABqUTx2wmKwIGQkAPKU1rQA4iQgAL7sggAecKCmPPWwACwAbAHu7kGB7uw4AOZwKRxNTZeEQVutzAanc1wAnABaKpqCCJSHXTRVaHVdyQoJgcGJKoyIJxMBBKrSHAOQjeBhRBDeUyQgCqQxkkKSaIAYqhGRYlAgeGhIQxRCNBJCoI8sddie8wIQ8FgAFK6AAasoAXjIWUR7AAtdy0nhrABWAEllQAZBiygDu0QA6jJzDxDbdqPqAHLgg77IA",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN3DT171979/2013-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-raleigh-nc",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7BN3DT171979/?radius=6000"
       ],
       "keys": [
         "[\"raleigh, nc\",2013,41053,12772]",
@@ -1097,24 +1099,12 @@
       ]
     },
     {
-      "key": "[\"cohasset, ma\",2012,42604,11490]",
-      "urls": [
-        "https://www.cargurus.com/details/464731548",
-        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma",
-        "https://www.carsforsale.com/vehicle/details/133811537",
-        "https://www.carfax.com/vehicle/NM0LS6AN9CT114471"
-      ],
-      "keys": [
-        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma\"]",
-        "[\"cohasset, ma\",2012,42604,11490]"
-      ]
-    },
-    {
       "key": "[\"fraser, mi\",2012,41360,12900]",
       "urls": [
         "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DN4CT121961/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-fraser-mi",
         "https://www.cargurus.com/details/464441466",
-        "https://www.carsforsale.com/vehicle/details/133699358"
+        "https://www.carsforsale.com/vehicle/details/133699358",
+        "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7DN4CT121961/?radius=6000"
       ],
       "keys": [
         "[\"fraser, mi\",2012,41360,12900]",
@@ -1130,23 +1120,12 @@
         "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9BNXBT048734/2011-ford-transit-connect-xlt-wagon-bartlesville-ok",
         "https://www.cars.com/vehicledetail/95315cb4-5cb8-4d63-8c8f-31596abd7c20/",
         "https://www.craigslist.org/view/d/bartlesville-2011-ford-transit-connect/qCMEkcvp8RGi6v4R6g-7WA",
-        "https://www.carfax.com/vehicle/NM0KS9BNXBT048734"
+        "https://www.carfax.com/vehicle/NM0KS9BNXBT048734",
+        "https://www.kbb.com/cars-for-sale/vehicle/785461273?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing"
       ],
       "keys": [
         "[\"bartlesville, ok\",2011,28850,12995]",
         "[\"bartlesville, ok\",2011,28850,12295]"
-      ]
-    },
-    {
-      "key": "[\"cleveland, oh\",2010,24967,10990]",
-      "urls": [
-        "https://vehisales.com/vehicle/2010-Ford-Transit-Connect-XL-NM0LS6AN5AT041287",
-        "https://www.cargurus.com/details/464152318",
-        "https://www.cars.com/vehicledetail/e08f9fe0-79f0-45be-99be-f3827092e75f/"
-      ],
-      "keys": [
-        "[\"cleveland, oh\",2010,24967,10990]",
-        "[\"cleveland, oh\",2010,24967,11388]"
       ]
     },
     {
@@ -1155,7 +1134,10 @@
         "https://www.jdpower.com/inventory/2013/ford/transit-connect/webster-tx/nm0ks9bn4dt127352?dealercode=47520",
         "https://www.cargurus.com/details/461049450",
         "https://www.cars.com/vehicledetail/f03fd0d7-687f-435d-a1ec-ceccd7975c2f/",
-        "https://www.carfax.com/vehicle/NM0KS9BN4DT127352"
+        "https://www.carfax.com/vehicle/NM0KS9BN4DT127352",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9BN4DT127352/2013-ford-transit-connect-xlt-wagon-webster-tx",
+        "https://www.kbb.com/cars-for-sale/vehicle/792977076?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0KS9BN4DT127352/?radius=6000"
       ],
       "keys": [
         "[\"webster, tx\",2013,44095,13999]",
@@ -1164,41 +1146,13 @@
       ]
     },
     {
-      "key": "[\"salem, nh\",2012,48767,10995]",
-      "urls": [
-        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN7CT084665/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-salem-nh",
-        "https://www.cargurus.com/details/464841585",
-        "https://www.cars.com/vehicledetail/4a05d5e9-1668-44e8-a8f9-7383bedde634/",
-        "https://www.carsforsale.com/vehicle/details/133919717",
-        "https://www.carfax.com/vehicle/NM0LS7BN7CT084665"
-      ],
-      "keys": [
-        "[\"salem, nh\",2012,48767,11394]",
-        "[\"salem, nh\",2012,48767,10995]"
-      ]
-    },
-    {
-      "key": "[\"san antonio, tx\",2010,41708,10995]",
-      "urls": [
-        "https://www.cars.com/vehicledetail/c47e66e2-a3a8-404a-a81b-72b7a2e09969/",
-        "https://www.cargurus.com/details/449985787",
-        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx",
-        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit-connect/ziOhjAf08RGWspziPc8YFg",
-        "https://www.carsforsale.com/vehicle/details/125624887",
-        "https://www.carfax.com/vehicle/NM0LS6BN5AT019739"
-      ],
-      "keys": [
-        "[\"san antonio, tx\",2010,41708,11190]",
-        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx\"]",
-        "[\"san antonio, tx\",2010,41708,10995]"
-      ]
-    },
-    {
       "key": "[\"salisbury, ma\",2012,24696,12995]",
       "urls": [
         "https://www.carsforsale.com/vehicle/details/126744827",
         "https://www.cargurus.com/details/451460907",
-        "https://www.carfax.com/vehicle/NM0LS6BN2CT121504"
+        "https://www.carfax.com/vehicle/NM0LS6BN2CT121504",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN2CT121504/2012-ford-transit-connect-2-0-xlt-cargo-van-side-rear-glass-salisbury-ma",
+        "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6BN2CT121504/?radius=6000"
       ],
       "keys": [
         "[\"salisbury, ma\",2012,24696,13294]",
@@ -1211,7 +1165,9 @@
         "https://www.carsforsale.com/vehicle/details/132248532",
         "https://www.cargurus.com/details/461413153",
         "https://www.cars.com/vehicledetail/5932cb5e-4135-4e46-a6d4-f2175f071be9/",
-        "https://www.carfax.com/vehicle/NM0KS9BN1BT051490"
+        "https://www.carfax.com/vehicle/NM0KS9BN1BT051490",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9BN1BT051490/2011-ford-transit-connect-xlt-wagon-columbia-pa",
+        "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0KS9BN1BT051490/?radius=6000"
       ],
       "keys": [
         "[\"columbia, pa\",2011,35311,15345]",
@@ -1225,7 +1181,9 @@
         "https://www.cargurus.com/details/459710683",
         "https://www.cars.com/vehicledetail/e82e1fb5-ba6c-4760-ad12-42840f5bb047/",
         "https://www.carsforsale.com/vehicle/details/130249038",
-        "https://www.carfax.com/vehicle/NM0LS7CN0DT126092"
+        "https://www.carfax.com/vehicle/NM0LS7CN0DT126092",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN0DT126092/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-sacramento-ca",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7CN0DT126092/?radius=6000"
       ],
       "keys": [
         "[\"sacramento, ca\",2013,20949,18116]",
@@ -1238,12 +1196,180 @@
         "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN7DT151059/2013-ford-transit-connect-xlt-wagon-premium-kansas-city-mo",
         "https://www.cars.com/vehicledetail/c6b90a9f-f743-41e1-988a-c676d944af09/",
         "https://www.carfax.com/vehicle/NM0KS9CN7DT151059",
-        "https://www.cargurus.com/details/464706044?inclusionType=DEFAULT&listingIndex=18&ourls=SRP&resultSetId=7c53e60c-ad67-4870-90f7-990027545e1d&searchDistance=50&searchUuid=766a5249-b5f1-450b-bab2-7a91bd7eaa7b&sponsoredType=NONE&srpVariation=SEO_PAGE&srpc=N4IghgZgxiBcoGcD2AnALgFQJ4AcCmcIAQgKIDKGA%2BgLICCGAwgBIgA0Iy6AIgJYp5Q0PJADtCtMgzYgAJjwRowIqAVgBWAAzsAtmADWeakhl4ANhhQ9tABTBoAFgjgBtENoBM0jwHoZ7jQDMAOwgALrsCmDoAJp4UXD%2BAIyJ7HgiMrHxsEkB7PJcZjwAbngoWCQiYABGpngycGgoAK547CKiZPY8ODjVtURgCIUiqolqQREoOABqUTx2wmKwIGQkAPKU1rQA4iQgAL7sggAecKCmPPWwACwAbNdBGrca19fsOADmcCkcTU2XhCCt1uYDU7muAE4ALRVNQQRJQ66aKow6ruKFBMAQxJVGRBOJgIJVaQ4ByEbwMKIIbymKEAVSGMihSXRADFUEyLEoEDw0FCGKIRoIoVB3O5sdcSR8wIQ8FgAFK6AAa8oAXjJWUR7AAtdx0nhrABWAElVQAZBjygDu0QA6jJzDxjbdqIaAHIQg77IA"
+        "https://www.cargurus.com/details/464706044?inclusionType=DEFAULT&listingIndex=18&ourls=SRP&resultSetId=7c53e60c-ad67-4870-90f7-990027545e1d&searchDistance=50&searchUuid=766a5249-b5f1-450b-bab2-7a91bd7eaa7b&sponsoredType=NONE&srpVariation=SEO_PAGE&srpc=N4IghgZgxiBcoGcD2AnALgFQJ4AcCmcIAQgKIDKGA%2BgLICCGAwgBIgA0Iy6AIgJYp5Q0PJADtCtMgzYgAJjwRowIqAVgBWAAzsAtmADWeakhl4ANhhQ9tABTBoAFgjgBtENoBM0jwHoZ7jQDMAOwgALrsCmDoAJp4UXD%2BAIyJ7HgiMrHxsEkB7PJcZjwAbngoWCQiYABGpngycGgoAK547CKiZPY8ODjVtURgCIUiqolqQREoOABqUTx2wmKwIGQkAPKU1rQA4iQgAL7sggAecKCmPPWwACwAbNdBGrca19fsOADmcCkcTU2XhCCt1uYDU7muAE4ALRVNQQRJQ66aKow6ruKFBMAQxJVGRBOJgIJVaQ4ByEbwMKIIbymKEAVSGMihSXRADFUEyLEoEDw0FCGKIRoIoVB3O5sdcSR8wIQ8FgAFK6AAa8oAXjJWUR7AAtdx0nhrABWAElVQAZBjygDu0QA6jJzDxjbdqIaAHIQg77IA",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0KS9CN7DT151059/?radius=6000"
       ],
       "keys": [
         "[\"kansas city, mo\",2013,46544,12995]",
         "[\"kansas city, mo\",2013,46544,13194]",
         "[\"gladstone, mo\",2013,46544,13180]"
+      ]
+    },
+    {
+      "key": "[\"dallas, tx\",2013,13502,15000]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN8DT129253/2013-ford-transit-connect-2-0-xlt-cargo-van-side-rear-glass-dallas-tx",
+        "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XLT-NM0LS6BN8DT129253"
+      ],
+      "keys": [
+        "[\"dallas, tx\",2013,13502,15000]",
+        "[\"dallas, tx\",2013,13502,15199]"
+      ]
+    },
+    {
+      "key": "[\"cleveland, oh\",2010,24967,10990]",
+      "urls": [
+        "https://vehisales.com/vehicle/2010-Ford-Transit-Connect-XL-NM0LS6AN5AT041287",
+        "https://www.cargurus.com/details/464152318",
+        "https://www.cars.com/vehicledetail/e08f9fe0-79f0-45be-99be-f3827092e75f/",
+        "https://www.kbb.com/cars-for-sale/vehicle/796115858?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN5AT041287/2010-ford-transit-connect-xl-cleveland-oh",
+        "https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS6AN5AT041287/?radius=6000"
+      ],
+      "keys": [
+        "[\"cleveland, oh\",2010,24967,10990]",
+        "[\"cleveland, oh\",2010,24967,11388]",
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN5AT041287/2010-ford-transit-connect-xl-cleveland-oh\"]",
+        "[\"https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS6AN5AT041287/?radius=6000\"]"
+      ]
+    },
+    {
+      "key": "[\"breckenridge hills, mo\",2011,40492,8500]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DNXBT066348/2011-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-breckenridge-hills-mo",
+        "https://www.cargurus.com/details/464145293",
+        "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0LS7DNXBT066348/?radius=6000"
+      ],
+      "keys": [
+        "[\"breckenridge hills, mo\",2011,40492,8500]",
+        "[\"st louis, mo\",2011,40492,8999]",
+        "[\"saint louis, mo\",2011,40492,8500]"
+      ]
+    },
+    {
+      "key": "[\"queens, ny\",2013,20368,10995]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7AN0DT154932/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-queens-ny",
+        "https://www.carfax.com/vehicle/NM0LS7AN0DT154932",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7AN0DT154932/?radius=6000"
+      ],
+      "keys": [
+        "[\"queens, ny\",2013,20368,10995]",
+        "[\"woodside, ny\",2013,20368,11170]",
+        "[\"woodside, ny\",2013,20368,10995]"
+      ]
+    },
+    {
+      "key": "[\"slatington, pa\",2013,49046,9999]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN9DT142193/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-slatington-pa",
+        "https://www.ebay.com/itm/860209936820",
+        "https://www.jdpower.com/inventory/2013/ford/transit-connect/slatington-pa/nm0ls7cn9dt142193?dealercode=4214034",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7CN9DT142193/?radius=6000"
+      ],
+      "keys": [
+        "[\"slatington, pa\",2013,49046,9999]",
+        "[\"slatington, pa\",2013,49046,10426]"
+      ]
+    },
+    {
+      "key": "[\"pittstown, ny\",2013,35317,11595]",
+      "urls": [
+        "https://www.carsforsale.com/vehicle/details/108198847",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN7DT148166/2013-ford-transit-connect-xl-hoosick-falls-ny"
+      ],
+      "keys": [
+        "[\"pittstown, ny\",2013,35317,11595]",
+        "[\"hoosick falls, ny\",2013,35317,11595]"
+      ]
+    },
+    {
+      "key": "[\"phoenix, az\",2013,45282,12999]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN4DT136013/2013-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-phoenix-az",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7BN4DT136013/?radius=6000",
+        "https://www.kbb.com/cars-for-sale/vehicle/784177586?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing"
+      ],
+      "keys": [
+        "[\"phoenix, az\",2013,45282,12999]",
+        "[\"phoenix, az\",2013,45340,12999]"
+      ]
+    },
+    {
+      "key": "[\"los angeles, ca\",2012,42384,12667]",
+      "urls": [
+        "https://www.kbb.com/cars-for-sale/vehicle/797338354?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+        "https://www.cargurus.com/details/465387432",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7ANXCT103484/2012-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-los-angeles-ca",
+        "https://www.jdpower.com/inventory/2012/ford/transit-connect/los-angeles-ca/nm0ls7anxct103484?dealercode=8025834",
+        "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7ANXCT103484/?radius=6000"
+      ],
+      "keys": [
+        "[\"los angeles, ca\",2012,42384,12667]",
+        "[\"los angeles, ca\",2012,42384,12923]",
+        "[\"los angeles, ca\",2012,42384,12795]"
+      ]
+    },
+    {
+      "key": "[\"san antonio, tx\",2010,41708,10995]",
+      "urls": [
+        "https://www.cars.com/vehicledetail/c47e66e2-a3a8-404a-a81b-72b7a2e09969/",
+        "https://www.cargurus.com/details/449985787",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx",
+        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit-connect/ziOhjAf08RGWspziPc8YFg",
+        "https://www.carsforsale.com/vehicle/details/125624887",
+        "https://www.carfax.com/vehicle/NM0LS6BN5AT019739",
+        "https://www.kbb.com/cars-for-sale/vehicle/782116999?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+        "https://www.jdpower.com/inventory/2010/ford/transit-connect/san-antonio-tx/nm0ls6bn5at019739?dealercode=556058",
+        "https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS6BN5AT019739/?radius=6000"
+      ],
+      "keys": [
+        "[\"san antonio, tx\",2010,41708,10995]",
+        "[\"san antonio, tx\",2010,41708,11190]",
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx\"]",
+        "[\"https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS6BN5AT019739/?radius=6000\"]"
+      ]
+    },
+    {
+      "key": "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN6DT153245/2013-ford-transit-connect-xl-van-whitman-ma\"]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN6DT153245/2013-ford-transit-connect-xl-van-whitman-ma",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6AN6DT153245/?radius=6000"
+      ],
+      "keys": [
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN6DT153245/2013-ford-transit-connect-xl-van-whitman-ma\"]",
+        "[\"https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6AN6DT153245/?radius=6000\"]"
+      ]
+    },
+    {
+      "key": "[\"salem, nh\",2012,48767,10995]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN7CT084665/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-salem-nh",
+        "https://www.cargurus.com/details/464841585",
+        "https://www.cars.com/vehicledetail/4a05d5e9-1668-44e8-a8f9-7383bedde634/",
+        "https://www.carsforsale.com/vehicle/details/133919717",
+        "https://www.carfax.com/vehicle/NM0LS7BN7CT084665",
+        "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7BN7CT084665/?radius=6000"
+      ],
+      "keys": [
+        "[\"salem, nh\",2012,48767,10995]",
+        "[\"salem, nh\",2012,48767,11394]",
+        "[\"https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7BN7CT084665/?radius=6000\"]"
+      ]
+    },
+    {
+      "key": "[\"cohasset, ma\",2012,42604,11490]",
+      "urls": [
+        "https://www.cargurus.com/details/464731548",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma",
+        "https://www.carsforsale.com/vehicle/details/133811537",
+        "https://www.carfax.com/vehicle/NM0LS6AN9CT114471",
+        "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6AN9CT114471/?radius=6000"
+      ],
+      "keys": [
+        "[\"cohasset, ma\",2012,42604,11490]",
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma\"]",
+        "[\"https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6AN9CT114471/?radius=6000\"]"
       ]
     }
   ]
