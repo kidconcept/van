@@ -59,7 +59,7 @@ Both outcomes replace all three fields. The default timestamp is now in UTC; `--
 | [CarSoup](https://www.carsoup.com/) | Native site entry; access not confirmed in this audit. Use vehicle search by model, year and mileage if available. |
 | [AutoNation](https://www.autonation.com/used-cars/ford/transit_connect) | Native model inventory; apply year and mileage controls and include all available stores. |
 | [CarMax](https://www.carmax.com/cars/ford/transit-connect?year=2010-2013&mileage=49999) | Native exact year and mileage filters and nationwide distance verified; no matches. |
-| [Carvana](https://www.carvana.com/cars/ford-transit-connect) | Native model inventory; Year & Mileage filter observed; set exact years and maximum mileage (or nearest available bucket, then verify exact mileage). |
+| [Carvana](https://www.carvana.com/cars/ford-transit-connect) | Open native model inventory with only Ford and Transit Connect applied, no shipping restriction; inspect Year & Mileage slider endpoints and every card. Sliders are bounded by current available inventory; if the oldest year is newer than 2013 and all cards confirm it, the check is complete with zero matches. Otherwise filter or inspect every eligible card and verify actual odometer. |
 | [AutosToday](https://www.autostoday.com/cars-for-sale/used-cars/ford/transit-connect) | Native model inventory; apply years and mileage in site's filters and clear any default additional restrictions. |
 
 ## Commercial vehicle
