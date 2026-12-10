@@ -26,9 +26,9 @@ python scripts/merge_findings.py --ingest new-listings.csv
 
 Existing pinned and trashed dispositions are preserved when matching listings are imported. Commit the updated database after imports. Run tests with `python -m unittest discover -s tests -v`.
 
-## Phase 1
+## Tracker sources
 
-Private-party marketplaces, traditional used-car websites and commercial vehicle marketplaces. Auctions are deferred to a later phase.
+Private-party marketplaces, traditional and commercial used-car websites, government surplus, auction platforms, auction aggregators, additional car search engines, and salvage auctions.
 
 The initial source registry is a plan, not an assertion that automated scraping is supported. Each tracker must first be checked for permitted access methods, terms, rate limits and data quality. Prefer official APIs, feeds and alerts; do not bypass access controls. Findings are provisional observations, not live availability guarantees.
 
