@@ -29,3 +29,7 @@ Import verified matching records using the existing findings schema:
 ```sh
 python scripts/merge_findings.py --ingest verified-listings.csv
 ```
+
+## Native regional check — December 9, 2026
+
+Manually inspected native 1,000-mile radius results centered on Washington, DC (6 results), Wichita, KS (26), Fresno, CA (30), and Anchorage, AK (0). Five individual matching listings verified and imported; two misleading odometer values rejected. The broad searches overlap and do not establish that all 412 active regional marketplaces were individually checked, so no new full-coverage check date is claimed.

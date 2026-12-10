@@ -375,6 +375,46 @@
       "mileage": 48355,
       "location": "Fitchburg, WI",
       "price": 8830
+    },
+    {
+      "title": "2012 Ford Transit Connect",
+      "url": "https://www.craigslist.org/view/d/burbank-2012-ford-transit/r4zgjA1xLZiPdHT9jEVq4k",
+      "year": 2012,
+      "mileage": 26341,
+      "location": "Burbank, CA",
+      "price": 14500
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT – Wheelchair Accessible",
+      "url": "https://www.craigslist.org/view/d/chicago-2010-ford-transit-connect-low/8WFH2GtkTpFApvTT1y7rEK",
+      "year": 2010,
+      "mileage": 16000,
+      "location": "Chicago, IL",
+      "price": 15100
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT 4dr Cargo Mini Van w/Rear Glass #W32",
+      "url": "https://www.craigslist.org/view/d/madison-2012-ford-transit-connect-xlt/pz2mbxwiw28b4b7MToxPRZ",
+      "year": 2012,
+      "mileage": 48355,
+      "location": "Fitchburg, WI",
+      "price": 8830
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT Electric",
+      "url": "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit-connect/ziOhjAf08RGWspziPc8YFg",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Wagon",
+      "url": "https://www.craigslist.org/view/d/bartlesville-2011-ford-transit-connect/qCMEkcvp8RGi6v4R6g-7WA",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295
     }
   ],
   "pinned": [],
