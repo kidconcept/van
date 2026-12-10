@@ -130,7 +130,7 @@ Both outcomes replace all three fields. The default timestamp is now in UTC; `--
 | [AutoList](https://www.autolist.com/) | Native site entry; access not confirmed; select Ford Transit Connect, years and mileage using site interface. |
 | [iSeeCars](https://www.iseecars.com/) | Native make/model selectors observed; select Ford Transit Connect, apply years and mileage, inspect full inventory. |
 | [CarStory](https://www.carstory.com/) | Native site entry; access and consumer inventory not confirmed; do not count a check until valid native inventory is visible. |
-| [J.D. Power](https://www.jdpower.com/cars-for-sale/make-ford/model-transit-connect) | Native model inventory; Min Year and Max Year observed; set 2010–2013, mileage max if available, inspect exact odometer. |
+| [J.D. Power](https://www.jdpower.com/cars-for-sale/make-ford/model-transit-connect?range=5000&mileage=under-50000&year=2010-2013) | Native prefiltered model inventory, Any distance (range=5000), years 2010–2013, mileage Under 50,000. Reject the cookie notice if it obscures controls. Set radius, min/max years and Mileage radio one at a time; wait for URL and results after each. Check all pages and direct native or linked source details. Some cards point to Cars.com; reuse exact canonical verified source URLs and do not import implausible one-mile readings pending confirmation. |
 | [VehiSales](https://vehisales.com/) | Native Range Filters include Year and Odometer; select Ford and Transit Connect, 2010–2013, <=49,999; verify listing not marked sold. |
 
 ## Insurance and salvage

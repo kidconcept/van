@@ -113,14 +113,6 @@
       "price": 10990
     },
     {
-      "title": "2013 Ford Transit Connect XLT",
-      "url": "https://www.jdpower.com/inventory/2013/ford/transit-connect/webster-tx/nm0ks9bn4dt127352?dealercode=47520",
-      "year": 2013,
-      "mileage": 44095,
-      "location": "Webster, TX",
-      "price": 13999
-    },
-    {
       "title": "2012 Ford Transit Connect Cargo XLT FWD with Rear Glass",
       "url": "https://www.cargurus.com/Cars/listing/466182324?sourceContext=autotempest&cgfv=0.28&cgfr=1&cgfab=Q&px8324=p110&dnetworktype=r&cgfdate=2026129&cgfloc=en",
       "year": 2012,
@@ -823,6 +815,46 @@
       "mileage": 15281,
       "location": "Chicago, IL",
       "price": 17000
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT 4dr Cargo Mini Van",
+      "url": "https://www.jdpower.com/inventory/2012/ford/transit-connect/woodburn-or/537ls7d45ct084909?dealercode=330462",
+      "year": 2012,
+      "mileage": 43655,
+      "location": "Woodburn, OR",
+      "price": 8999
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.jdpower.com/inventory/2010/ford/transit-connect/san-antonio-tx/nm0ls6bn5at019739?dealercode=556058",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995
+    },
+    {
+      "title": "2012 Ford Transit Connect XL",
+      "url": "https://www.jdpower.com/inventory/2012/ford/transit-connect/los-angeles-ca/nm0ls7anxct103484?dealercode=8025834",
+      "year": 2012,
+      "mileage": 42384,
+      "location": "Los Angeles, CA",
+      "price": 12795
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.jdpower.com/inventory/2013/ford/transit-connect/slatington-pa/nm0ls7cn9dt142193?dealercode=4214034",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 10426
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT",
+      "url": "https://www.jdpower.com/inventory/2013/ford/transit-connect/webster-tx/nm0ks9bn4dt127352?dealercode=47520",
+      "year": 2013,
+      "mileage": 44095,
+      "location": "Webster, TX",
+      "price": 13999
     }
   ],
   "pinned": [],
