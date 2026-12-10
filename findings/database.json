@@ -751,6 +751,78 @@
       "mileage": 34498,
       "location": "Milwaukee, WI",
       "price": 11495
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/792977076?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010",
+      "year": 2013,
+      "mileage": 44095,
+      "location": "Webster, TX",
+      "price": 13999
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/794066541?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2013,
+      "mileage": 15191,
+      "location": "Winchester, KY",
+      "price": 11900
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/784177586?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2013,
+      "mileage": 45340,
+      "location": "Phoenix, AZ",
+      "price": 12999
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/785461273?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/782116999?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995
+    },
+    {
+      "title": "2010 Ford Transit Connect XL FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/796115858?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2010,
+      "mileage": 24967,
+      "location": "Cleveland, OH",
+      "price": 10990
+    },
+    {
+      "title": "2012 Ford Transit Connect XL FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/797338354?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2012,
+      "mileage": 42384,
+      "location": "Los Angeles, CA",
+      "price": 12667
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/797960050?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2012,
+      "mileage": 48355,
+      "location": "Fitchburg, WI",
+      "price": 8830
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT Wagon FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/793902338?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2010,
+      "mileage": 15281,
+      "location": "Chicago, IL",
+      "price": 17000
     }
   ],
   "pinned": [],
