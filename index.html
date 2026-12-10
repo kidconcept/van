@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transit Connect Finder</title>
+  <style>
+    :root {color-scheme:light dark; --bg:#fff; --ink:#18181b; --muted:#71717a; --line:#e4e4e7; --hover:#f4f4f5; --link:#1762ad;}
+    @media(prefers-color-scheme:dark){:root{--bg:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#3f3f46;--hover:#27272a;--link:#93c5fd;}}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;}
+    main{max-width:1100px;margin:0 auto;padding:24px 18px 48px;}
+    h1{font-size:23px;letter-spacing:-.03em;margin:0 0 22px;font-weight:650;}
+    [role=tablist]{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+    [role=tab]{font:inherit;font-weight:600;color:var(--muted);border:0;border-bottom:2px solid transparent;background:none;padding:10px 2px 12px;cursor:pointer;margin-bottom:-1px;}
+    [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);}
+    [role=tab]:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:3px;}
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;}
+    table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;}
+    #vans-table{min-width:590px;}
+    #trackers-table{min-width:300px;}
+    th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+    th{font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap;}
+    tr:last-child td{border-bottom:0;}
+    tbody tr:hover{background:var(--hover);}
+    .number{text-align:right;white-space:nowrap;}
+    .date{white-space:nowrap;}
+    a{color:var(--link);text-decoration:none;}
+    a:hover{text-decoration:underline;}
+    .duplicate{margin-left:7px;font-weight:600;white-space:nowrap;}
+    .empty{color:var(--muted);padding:24px 14px;text-align:center;}
+    #trackers-table td:first-child{overflow-wrap:anywhere;}
+    @media(max-width:480px){main{padding:18px 12px 36px;}th,td{padding:11px 10px;}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Transit Connect Finder</h1>
+  <div role="tablist" aria-label="Views">
+    <button id="vans-tab" role="tab" type="button" aria-selected="true" aria-controls="vans">Vans</button>
+    <button id="trackers-tab" role="tab" type="button" aria-selected="false" aria-controls="trackers" tabindex="-1">Trackers</button>
+  </div>
+  <section id="vans" role="tabpanel" aria-labelledby="vans-tab">
+    <div class="table-wrap">
+      <table id="vans-table">
+        <thead><tr><th>Title</th><th class="number">Year</th><th class="number">Mileage</th><th>Location</th><th class="number">Price</th></tr></thead>
+        <tbody><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="trackers" role="tabpanel" aria-labelledby="trackers-tab" hidden>
+    <div class="table-wrap">
+      <table id="trackers-table">
+        <thead><tr><th>Tracker URL</th><th>Last checked</th></tr></thead>
+        <tbody><tr><td colspan="2" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  function selectTab(tab) {
+    for (const item of tabs) {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', selected);
+      item.tabIndex = selected ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+    }
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', e => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length-1 :
+        (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      selectTab(tabs[next]); tabs[next].focus();
+    });
+  });
+
+  function link(label, url) {
+    const a = document.createElement('a');
+    a.textContent = label;
+    try {
+      const parsed = new URL(url);
+      if (['https:', 'http:'].includes(parsed.protocol)) {
+        a.href = parsed.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      }
+    } catch {}
+    return a;
+  }
+  function cell(row, value, cls='') {
+    const td = row.insertCell();
+    td.className = cls;
+    if (value instanceof Node) td.append(value); else td.textContent = value;
+    return td;
+  }
+  function message(body, columns, text) {
+    body.replaceChildren();
+    const td = body.insertRow().insertCell();
+    td.colSpan = columns; td.className = 'empty'; td.textContent = text;
+  }
+  const intFmt = new Intl.NumberFormat('en-US');
+  const priceFmt = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+  function renderVans(vans) {
+    const body = document.querySelector('#vans-table tbody');
+    body.replaceChildren();
+    if (!vans.length) return message(body,5,'No qualifying vans found yet.');
+    for (const van of vans) {
+      const row = body.insertRow();
+      const title = cell(row,link(van.title,van.url));
+      (van.duplicate_urls || []).forEach((url,i) => {
+        const a = link(String(i+1),url); a.className='duplicate'; title.append(' ',a);
+      });
+      cell(row,van.year,'number');
+      cell(row,intFmt.format(van.mileage),'number');
+      cell(row,van.location ? link(van.location,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(van.location)) : '—');
+      cell(row,van.price === null || van.price === '' || van.price === undefined ? '—' : priceFmt.format(Number(van.price)),'number');
+    }
+  }
+  // RFC-style CSV quoting, including commas and escaped quotes.
+  function parseCSV(text) {
+    text = text.replace(/^\uFEFF/,'');
+    const rows=[]; let row=[], field='', quoted=false;
+    for (let i=0;i<text.length;i++) {
+      const c=text[i];
+      if (quoted) {
+        if (c === '"' && text[i+1] === '"') {field+='"';i++;}
+        else if(c === '"') quoted=false;
+        else field+=c;
+      } else if(c === '"' && !field) quoted=true;
+      else if(c === ','){row.push(field);field='';}
+      else if(c === '\n' || c === '\r'){
+        if(c==='\r' && text[i+1]==='\n')i++;
+        row.push(field); if(row.some(Boolean))rows.push(row);row=[];field='';
+      }else field+=c;
+    }
+    if(row.length || field){row.push(field);rows.push(row);}
+    const header=rows.shift() || [];
+    return rows.map(values=>Object.fromEntries(header.map((key,i)=>[key,values[i] ?? ''])));
+  }
+  function renderTrackers(trackers) {
+    const body=document.querySelector('#trackers-table tbody');
+    body.replaceChildren();
+    if(!trackers.length)return message(body,2,'No trackers recorded.');
+    for(const tracker of trackers){
+      const row=body.insertRow();
+      cell(row,link(tracker.homepage,tracker.homepage));
+      cell(row,tracker.last_checked || '—','date');
+    }
+  }
+  async function load(path, kind, render, table, columns) {
+    try {
+      const res=await fetch(path,{cache:'no-cache'});
+      if(!res.ok)throw new Error('Unable to load data');
+      render(kind==='json'?await res.json():parseCSV(await res.text()));
+    } catch {
+      message(document.querySelector(table+' tbody'),columns,'Unable to load data. Refresh the page to try again.');
+    }
+  }
+  load('findings/merged.json','json',renderVans,'#vans-table',5);
+  load('trackers/sources.csv','csv',renderTrackers,'#trackers-table',2);
+</script>
+</body>
+</html>
