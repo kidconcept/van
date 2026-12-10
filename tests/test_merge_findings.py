@@ -1,5 +1,5 @@
 import unittest
-from scripts.merge_findings import FIELDS, merge, render, ingest
+from scripts.merge_findings import FIELDS, merge, render, ingest, key_string, reviewed_key
 
 CONFIG = {"model_years": [2010, 2011, 2012, 2013], "mileage_under": 50000}
 
@@ -52,6 +52,18 @@ class TestMerge(unittest.TestCase):
         ingest(db, [record(price="14000")])
         self.assertEqual(len(db["pinned"]), 2)
         self.assertEqual(db["pinned"][-1]["price"], "14000")
+
+    def test_reviewed_alias_preserves_disposition(self):
+        a = record()
+        b = record("https://example.com/b", price="12450")
+        group = {"key": key_string(a), "urls": [a["url"], b["url"]],
+                 "keys": [key_string(a), key_string(b)]}
+        db = {"review": [], "pinned": [], "trash": [a], "duplicate_groups": [group]}
+        ingest(db, [b, record("https://example.com/c", price="12450")])
+        self.assertEqual(len(db["trash"]), 3)
+        self.assertEqual(db["trash"][1]["price"], "12450")
+        self.assertEqual(reviewed_key(db, record(b["url"], price="12000")), group["key"])
+        self.assertEqual(db["duplicate_groups"], [group])
 
     def test_numbered_duplicate_links(self):
         groups = merge([record()] + [record(f"https://example.com/{n}") for n in range(1, 5)], CONFIG)
