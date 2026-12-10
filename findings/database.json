@@ -153,14 +153,6 @@
       "price": 11490
     },
     {
-      "title": "2012 Ford Transit Connect Cargo XLT FWD",
-      "url": "https://www.cargurus.com/details/464841585",
-      "year": 2012,
-      "mileage": 48767,
-      "location": "Salem, NH",
-      "price": 11394
-    },
-    {
       "title": "2012 Ford Transit Connect Cargo XLT FWD with Rear Glass",
       "url": "https://www.cargurus.com/details/464441466",
       "year": 2012,
@@ -295,14 +287,6 @@
       "mileage": 41708,
       "location": "San Antonio, TX",
       "price": null
-    },
-    {
-      "title": "2012 Ford Transit Connect XLT",
-      "url": "https://www.cars.com/vehicledetail/4a05d5e9-1668-44e8-a8f9-7383bedde634/",
-      "year": 2012,
-      "mileage": 48767,
-      "location": "Salem, NH",
-      "price": 11394
     },
     {
       "title": "2011 Ford Transit Connect XLT",
@@ -634,6 +618,185 @@
       "mileage": 48767,
       "location": "Salem, NH",
       "price": 10995
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo XLT FWD",
+      "url": "https://www.cargurus.com/details/464841585",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": 11394
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/4a05d5e9-1668-44e8-a8f9-7383bedde634/",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": 11394
+    }
+  ],
+  "duplicate_groups": [
+    {
+      "key": "[\"raleigh, nc\",2013,41053,12373]",
+      "urls": [
+        "https://www.carsforsale.com/vehicle/details/133173830",
+        "https://www.cargurus.com/details/463227032?inclusionType=DEFAULT&listingIndex=6&ourls=SRP&resultSetId=7c53e60c-ad67-4870-90f7-990027545e1d&searchDistance=50&searchUuid=766a5249-b5f1-450b-bab2-7a91bd7eaa7b&sponsoredType=NONE&srpVariation=SEO_PAGE&srpc=N4IghgZgxiBcoGcD2AnALgFQJ4AcCmcIAQgKIDKGA%2BgLICCGAwgBIgA0Iy6AIgJYp5Q0PJADtCtMgzYgAJjwRowIqAVgBWAAzsAtmADWeakhl4ANhhQ9tABTBoAFgjgBtENoBM0jwHoZ7jQDMAOwgALrsCmDoAJp4UXD%2BAIyJ7HgiMrHxsEkB7PJcZjwAbngoWCQiYABGpngycGgoAK547CKiZPY8ODjVtURgCIUiqolqQREoOABqUTx2wmKwIGQkAPKU1rQA4iQgAL7sggAecKCmPPWwACwAbAHu7kGB7uw4AOZwKRxNTZeEQVutzAanc1wAnABaKpqCCJSHXTRVaHVdyQoJgcGJKoyIJxMBBKrSHAOQjeBhRBDeUyQgCqQxkkKSaIAYqhGRYlAgeGhIQxRCNBJCoI8sddie8wIQ8FgAFK6AAasoAXjIWUR7AAtdy0nhrABWAEllQAZBiygDu0QA6jJzDxDbdqPqAHLgg77IA"
+      ],
+      "keys": [
+        "[\"raleigh, nc\",2013,41053,12772]",
+        "[\"raleigh, nc\",2013,41053,12373]"
+      ]
+    },
+    {
+      "key": "[\"cohasset, ma\",2012,42604,11490]",
+      "urls": [
+        "https://www.cargurus.com/details/464731548",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma",
+        "https://www.carsforsale.com/vehicle/details/133811537",
+        "https://www.carfax.com/vehicle/NM0LS6AN9CT114471"
+      ],
+      "keys": [
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma\"]",
+        "[\"cohasset, ma\",2012,42604,11490]"
+      ]
+    },
+    {
+      "key": "[\"fraser, mi\",2012,41360,12900]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DN4CT121961/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-fraser-mi",
+        "https://www.cargurus.com/details/464441466",
+        "https://www.carsforsale.com/vehicle/details/133699358"
+      ],
+      "keys": [
+        "[\"fraser, mi\",2012,41360,12900]",
+        "[\"fraser, mi\",2012,41360,12995]"
+      ]
+    },
+    {
+      "key": "[\"bartlesville, ok\",2011,28850,12995]",
+      "urls": [
+        "https://www.rontateauto.com/vdp/24080082/Used-2011-Ford-Transit-Connect-XLT-Wagon-for-sale-in-Bartlesville-OK-74006",
+        "https://www.craigslist.org/view/d/bartlesville-2011-ford-transit-connect/ipLU0Bux8RGRy5Xpml4UTg",
+        "https://www.cargurus.com/details/453287680",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9BNXBT048734/2011-ford-transit-connect-xlt-wagon-bartlesville-ok",
+        "https://www.cars.com/vehicledetail/95315cb4-5cb8-4d63-8c8f-31596abd7c20/",
+        "https://www.craigslist.org/view/d/bartlesville-2011-ford-transit-connect/qCMEkcvp8RGi6v4R6g-7WA",
+        "https://www.carfax.com/vehicle/NM0KS9BNXBT048734"
+      ],
+      "keys": [
+        "[\"bartlesville, ok\",2011,28850,12995]",
+        "[\"bartlesville, ok\",2011,28850,12295]"
+      ]
+    },
+    {
+      "key": "[\"cleveland, oh\",2010,24967,10990]",
+      "urls": [
+        "https://vehisales.com/vehicle/2010-Ford-Transit-Connect-XL-NM0LS6AN5AT041287",
+        "https://www.cargurus.com/details/464152318",
+        "https://www.cars.com/vehicledetail/e08f9fe0-79f0-45be-99be-f3827092e75f/"
+      ],
+      "keys": [
+        "[\"cleveland, oh\",2010,24967,10990]",
+        "[\"cleveland, oh\",2010,24967,11388]"
+      ]
+    },
+    {
+      "key": "[\"webster, tx\",2013,44095,13999]",
+      "urls": [
+        "https://www.jdpower.com/inventory/2013/ford/transit-connect/webster-tx/nm0ks9bn4dt127352?dealercode=47520",
+        "https://www.cargurus.com/details/461049450",
+        "https://www.cars.com/vehicledetail/f03fd0d7-687f-435d-a1ec-ceccd7975c2f/",
+        "https://www.carfax.com/vehicle/NM0KS9BN4DT127352"
+      ],
+      "keys": [
+        "[\"webster, tx\",2013,44095,13999]",
+        "[\"webster, tx\",2013,44095,14224]",
+        "[\"webster, tx\",2013,44095,15219]"
+      ]
+    },
+    {
+      "key": "[\"salem, nh\",2012,48767,10995]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN7CT084665/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-salem-nh",
+        "https://www.cargurus.com/details/464841585",
+        "https://www.cars.com/vehicledetail/4a05d5e9-1668-44e8-a8f9-7383bedde634/",
+        "https://www.carsforsale.com/vehicle/details/133919717",
+        "https://www.carfax.com/vehicle/NM0LS7BN7CT084665"
+      ],
+      "keys": [
+        "[\"salem, nh\",2012,48767,11394]",
+        "[\"salem, nh\",2012,48767,10995]"
+      ]
+    },
+    {
+      "key": "[\"san antonio, tx\",2010,41708,10995]",
+      "urls": [
+        "https://www.cars.com/vehicledetail/c47e66e2-a3a8-404a-a81b-72b7a2e09969/",
+        "https://www.cargurus.com/details/449985787",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx",
+        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit-connect/ziOhjAf08RGWspziPc8YFg",
+        "https://www.carsforsale.com/vehicle/details/125624887",
+        "https://www.carfax.com/vehicle/NM0LS6BN5AT019739"
+      ],
+      "keys": [
+        "[\"san antonio, tx\",2010,41708,11190]",
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx\"]",
+        "[\"san antonio, tx\",2010,41708,10995]"
+      ]
+    },
+    {
+      "key": "[\"salisbury, ma\",2012,24696,12995]",
+      "urls": [
+        "https://www.carsforsale.com/vehicle/details/126744827",
+        "https://www.cargurus.com/details/451460907",
+        "https://www.carfax.com/vehicle/NM0LS6BN2CT121504"
+      ],
+      "keys": [
+        "[\"salisbury, ma\",2012,24696,13294]",
+        "[\"salisbury, ma\",2012,24696,12995]"
+      ]
+    },
+    {
+      "key": "[\"columbia, pa\",2011,35311,14995]",
+      "urls": [
+        "https://www.carsforsale.com/vehicle/details/132248532",
+        "https://www.cargurus.com/details/461413153",
+        "https://www.cars.com/vehicledetail/5932cb5e-4135-4e46-a6d4-f2175f071be9/",
+        "https://www.carfax.com/vehicle/NM0KS9BN1BT051490"
+      ],
+      "keys": [
+        "[\"columbia, pa\",2011,35311,15345]",
+        "[\"columbia, pa\",2011,35311,14995]",
+        "[\"columbia, pa\",2011,35311,15220]"
+      ]
+    },
+    {
+      "key": "[\"sacramento, ca\",2013,20949,18116]",
+      "urls": [
+        "https://www.cargurus.com/details/459710683",
+        "https://www.cars.com/vehicledetail/e82e1fb5-ba6c-4760-ad12-42840f5bb047/",
+        "https://www.carsforsale.com/vehicle/details/130249038",
+        "https://www.carfax.com/vehicle/NM0LS7CN0DT126092"
+      ],
+      "keys": [
+        "[\"sacramento, ca\",2013,20949,18116]",
+        "[\"sacramento, ca\",2013,20949,18116.25]"
+      ]
+    },
+    {
+      "key": "[\"kansas city, mo\",2013,46544,12995]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN7DT151059/2013-ford-transit-connect-xlt-wagon-premium-kansas-city-mo",
+        "https://www.cars.com/vehicledetail/c6b90a9f-f743-41e1-988a-c676d944af09/",
+        "https://www.carfax.com/vehicle/NM0KS9CN7DT151059",
+        "https://www.cargurus.com/details/464706044?inclusionType=DEFAULT&listingIndex=18&ourls=SRP&resultSetId=7c53e60c-ad67-4870-90f7-990027545e1d&searchDistance=50&searchUuid=766a5249-b5f1-450b-bab2-7a91bd7eaa7b&sponsoredType=NONE&srpVariation=SEO_PAGE&srpc=N4IghgZgxiBcoGcD2AnALgFQJ4AcCmcIAQgKIDKGA%2BgLICCGAwgBIgA0Iy6AIgJYp5Q0PJADtCtMgzYgAJjwRowIqAVgBWAAzsAtmADWeakhl4ANhhQ9tABTBoAFgjgBtENoBM0jwHoZ7jQDMAOwgALrsCmDoAJp4UXD%2BAIyJ7HgiMrHxsEkB7PJcZjwAbngoWCQiYABGpngycGgoAK547CKiZPY8ODjVtURgCIUiqolqQREoOABqUTx2wmKwIGQkAPKU1rQA4iQgAL7sggAecKCmPPWwACwAbNdBGrca19fsOADmcCkcTU2XhCCt1uYDU7muAE4ALRVNQQRJQ66aKow6ruKFBMAQxJVGRBOJgIJVaQ4ByEbwMKIIbymKEAVSGMihSXRADFUEyLEoEDw0FCGKIRoIoVB3O5sdcSR8wIQ8FgAFK6AAa8oAXjJWUR7AAtdx0nhrABWAElVQAZBjygDu0QA6jJzDxjbdqIaAHIQg77IA"
+      ],
+      "keys": [
+        "[\"kansas city, mo\",2013,46544,12995]",
+        "[\"kansas city, mo\",2013,46544,13194]",
+        "[\"gladstone, mo\",2013,46544,13180]"
+      ]
     }
   ]
 }
