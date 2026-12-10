@@ -9,6 +9,16 @@
 3. After each filter change, wait for the native results to settle and verify the applied-filter label and resulting URL before changing another filter. When opening listing details, wait for actual detail content (not a loading page), then return to the search results and verify that filters and pagination are preserved. Inspect the live results, pagination, and listing detail pages for year, actual mileage, location, price and title/link. If no numerical filter exists, search by model/keyword and inspect individual lots. A failed page, sign-in wall, inaccessible inventory or partial market coverage is not a completed check.
 4. Record every finished attempt by stable tracker ID, even if unsuccessful. Import verified qualifying records via the existing six-field findings workflow.
 
+## Duplicate review (required for every search run)
+
+Before committing new findings, compare each incoming listing against **all three folders** in the latest `findings/database.json`, including other listings found during the same run.
+
+1. Start with the same normalized city/state and model year. Flag candidates within 500 miles and $500 (or 5% of asking price). Identical odometers are especially strong evidence; differences in prices may be dealer fees, marketplace markups or price changes.
+2. Check VINs where published (including listing URLs). Equal VINs establish identity; different VINs rule out a merge. Compare trim, body/fuel type, seller, stock number, photos and mileage when available. Nearby city names can be the same dealer location; verify corroborating details. Do not merge solely on similar mileage/price if identity is ambiguous, and do not treat an auction bid as a fixed asking price.
+3. Keep the six original fields for each source URL. For confirmed/high-confidence duplicates, add or extend a single `duplicate_groups` entry in the database: `key` is the stable existing primary group key, `urls` lists the primary URL first and all other source URLs, and `keys` contains the original exact keys (use `key_string(row)` from `scripts/merge_findings.py`). Exact matches already group automatically. Never round or overwrite observations just to force a match. Preserve existing aliases when a price or listing URL changes; avoid overlapping groups.
+4. Preserve disposition: Trash takes precedence over Pinned, then Review. Do not reintroduce a trashed vehicle into Review under a different source or price. If an observation matches an existing reviewed group, import it with the existing group disposition.
+5. Report any ambiguous candidates separately instead of merging them. Run the findings tests and confirm the number of displayed groups and retained URLs before committing.
+
 ## Check outcomes
 
 The registry records only the latest attempt using three fields:
