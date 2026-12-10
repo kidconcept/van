@@ -1,8 +1,12 @@
 # Findings
 
-Initial manual discovery — December 9, 2026. **Availability not confirmed.** These observations are based on retrieved listing pages or indexed search results; prices and inventory can change. No automated scan has run.
+Initial manual discovery — December 9, 2026. **No confirmed qualifying matches yet.** Availability not confirmed. These observations are based on retrieved listing pages or indexed search results; prices and inventory can change. No automated scan has run.
 
-[Download listing data (CSV)](listings.csv)
+[Download listing history (CSV)](listings.csv)
+
+## Non-matches from initial discovery
+
+These are retained for historical review only.
 
 | Year | Price | Miles | Location | Glass | Title | Source |
 |---|---:|---:|---|---|---|---|
@@ -11,7 +15,7 @@ Initial manual discovery — December 9, 2026. **Availability not confirmed.** T
 | 2013 | $7,491 | 182,946 | Portland, OR | none | unknown | [carsforsale](https://www.carsforsale.com/vehicle/details/129656292) |
 | 2013 | $7,495 | 183,402 | Milwaukie, OR | side and rear | unknown | [autostoday](https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BNXDT162822/2013-ford-transit-connect-2-0-xlt-cargo-van-side-rear-glass-milwaukie-or) |
 
-All four are cargo vans, within the $15,000 ceiling, but none meets the preferred mileage target of 40,000 miles. Keep them as provisional candidates, not recommendations. A reported clean title is not independently verified. A single VIN may appear at several marketplaces; avoid counting it twice.
+All four exceed the strict mileage limit of under 50,000 miles and are excluded from qualifying findings. Price, location, seller type, title, body style and glass are descriptive fields only; none affects eligibility. A reported clean title is not independently verified. A single VIN may appear at several marketplaces; avoid counting it twice.
 
 ## Other discovery leads
 
@@ -20,4 +24,4 @@ All four are cargo vans, within the $15,000 ceiling, but none meets the preferre
 
 ## Review process
 
-Confirm seller, title, glass and vehicle configuration from the original listing before marking a candidate verified. Keep stale, sold and rejected candidates in historical data instead of deleting them. Unknown fields remain unknown rather than inferred.
+Confirm the model, model year and mileage from the original listing before marking a candidate as matching. Unknown year or mileage remains pending review, not a qualifying match. Keep stale, sold and rejected candidates in historical data instead of deleting them. Unknown fields remain unknown rather than inferred.
