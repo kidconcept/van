@@ -53,3 +53,19 @@ Other services evaluated from their documented search methods:
 - AllCraigslistSearch, Listhopper and Crazedlist rely on Google-indexed Craigslist results; not eligible under the native live-inventory workflow.
 - Claz describes its own marketplace and partner links, not a confirmed current Craigslist feed.
 - Deelz offers marketplace alerts, but an accessible live public inventory check was not verified. Not added.
+
+## Broad radius trackers
+
+Seven supplemental native searches use the maximum 1,000-mile radius. They overlap and are intended to provide broad coverage, not proof that all 412 regions or remote Alaska are covered. Keep the regional tracker separate. Open the URL normally in a browser, verify the ZIP and radius, year and odometer filters, review all cards and open potentially qualifying ads. Some cards use incorrect mileage (e.g. 150 for 150,000 miles or a rolled-over odometer); use the detail description and exclude unverified mileage. Preserve repost URLs with original source-specific mileage and prices, grouping confirmed duplicates. No automated retrieval is implemented. Native saved searches/email alerts can optionally be set up by the account holder [using Craigslist instructions](https://www.craigslist.org/about/help/account/features/alerts).
+
+| Center | ZIP | Native search |
+|---|---|---|
+| Sacramento, CA | 95814 | [Open search](https://www.craigslist.org/search/city/sacramento-ca?cat=cta&max_auto_miles=49999&max_auto_year=2013&min_auto_year=2010&postal=95814&query=Ford%20Transit%20Connect&radius=1000#search=2~gallery~0) |
+| Salt Lake City, UT | 84101 | [Open search](https://www.craigslist.org/search/city/salt-lake-city-ut?cat=cta&max_auto_miles=49999&max_auto_year=2013&min_auto_year=2010&postal=84101&query=Ford%20Transit%20Connect&radius=1000#search=2~gallery~0) |
+| Dallas, TX | 75201 | [Open search](https://www.craigslist.org/search/city/dallas-tx?cat=cta&max_auto_miles=49999&max_auto_year=2013&min_auto_year=2010&postal=75201&query=Ford%20Transit%20Connect&radius=1000#search=2~gallery~0) |
+| Minneapolis, MN | 55401 | [Open search](https://www.craigslist.org/search/city/minneapolis-mn?cat=cta&max_auto_miles=49999&max_auto_year=2013&min_auto_year=2010&postal=55401&query=Ford%20Transit%20Connect&radius=1000#search=2~gallery~0) |
+| Atlanta, GA | 30303 | [Open search](https://www.craigslist.org/search/city/atlanta-ga?cat=cta&max_auto_miles=49999&max_auto_year=2013&min_auto_year=2010&postal=30303&query=Ford%20Transit%20Connect&radius=1000#search=2~gallery~0) |
+| Philadelphia, PA | 19103 | [Open search](https://www.craigslist.org/search/city/philadelphia-pa?cat=cta&max_auto_miles=49999&max_auto_year=2013&min_auto_year=2010&postal=19103&query=Ford%20Transit%20Connect&radius=1000#search=2~gallery~0) |
+| Anchorage, AK | 99501 | [Open search](https://www.craigslist.org/search/city/anchorage-ak?cat=cta&max_auto_miles=49999&max_auto_year=2013&min_auto_year=2010&postal=99501&query=Ford%20Transit%20Connect&radius=1000#search=2~gallery~0) |
+
+Initial run, December 10, 2026: all seven searches completed; five distinct qualifying vehicles were already represented in the database. Two candidates were excluded because their listed numerical odometer conflicted with the description or rollover disclosure.
