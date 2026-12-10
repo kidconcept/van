@@ -14,9 +14,9 @@ The web view is in [index.html](index.html). It reads the repository data direct
 
 [findings/database.json](findings/database.json) is the source of truth. Its three arrays are Review, Pinned and Trash. Each underlying listing has only `title, url, year, mileage, location, price`. The web view groups listing URLs using only exact location, year, mileage and price; the title links to the primary source and other URLs are numbered. Year and mileage are the only filters on findings supplied by Ford Transit Connect trackers.
 
-The web view moves every matching listing when pinning, unpinning or trashing a van. Deleting from Trash removes it and all matching listing URLs from the current database, not historic Git commits.
+The web view applies Pin, Unpin, Trash and Delete to every matching listing locally. Only the group key and its disposition are saved in browser localStorage; the repository database is read-only in the web view. New tracker findings are loaded from the repository and matching duplicate groups inherit the locally saved disposition. Delete hides the group in this browser, including matching future listings, without removing it from the repository.
 
-Viewing is public; to save a change from the web view, authorize with a fine-grained GitHub token limited to this repository with Contents read/write permission. The token is held in browser memory only and sent only to GitHub's API. Nothing is stored in browser storage. Saves use GitHub's file SHA to reject conflicting writes.
+No GitHub token or sign-in is needed. Actions persist across reloads and browser sessions on the same site, but do not sync between browsers or devices. Clearing site data resets local actions.
 
 Import new listings using the same six-column CSV schema:
 
