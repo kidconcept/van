@@ -81,14 +81,6 @@
       "price": 12923
     },
     {
-      "title": "2012 Ford Transit Connect XLT Cargo Van",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN7CT084665/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-salem-nh",
-      "year": 2012,
-      "mileage": 48767,
-      "location": "Salem, NH",
-      "price": 10995
-    },
-    {
       "title": "2012 Ford Transit Connect",
       "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma",
       "year": 2012,
@@ -154,5 +146,14 @@
     }
   ],
   "pinned": [],
-  "trash": []
+  "trash": [
+    {
+      "title": "2012 Ford Transit Connect XLT Cargo Van",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN7CT084665/2012-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-salem-nh",
+      "year": 2012,
+      "mileage": 48767,
+      "location": "Salem, NH",
+      "price": 10995
+    }
+  ]
 }
