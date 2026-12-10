@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const {trackerOutcome, trackerStatusRank} = require('../trackers/status.js');
+assert.equal(trackerOutcome({last_check_status:'complete'}),'complete');
+assert.equal(trackerOutcome({last_check_status:'failed'}),'failed');
+assert.equal(trackerOutcome({last_checked:'2026-12-09'}),'unknown');
+assert.equal(trackerOutcome({last_check_status:''}),'unknown');
+assert.equal(trackerOutcome({last_check_status:'invalid'}),'unknown');
+const sorted = ['complete','','failed'].map(last_check_status=>({last_check_status})).sort((a,b)=>trackerStatusRank(a)-trackerStatusRank(b));
+assert.deepEqual(sorted.map(trackerOutcome),['failed','unknown','complete']);
+console.log('Tracker status tests passed');

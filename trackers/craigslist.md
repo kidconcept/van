@@ -16,13 +16,24 @@ python scripts/craigslist_tracker.py --urls
 python scripts/craigslist_tracker.py --state California --urls
 ```
 
-Record only the registry URL strings of regions whose live inventory was fully inspected, not merely opened:
+Record the outcomes for all attempted regions using a JSON array. Example (illustrative only):
 
-```sh
-python scripts/craigslist_tracker.py --record-run checked-regions.json --date YYYY-MM-DD
+```json
+[
+  {"url": "https://www.craigslist.org/area/auburn", "status": "complete", "reason": "Fully inspected; zero matches"},
+  {"url": "https://www.craigslist.org/area/bham", "status": "failed", "reason": "Search unavailable"}
+]
 ```
 
-The legacy `last_indexed_check` column is retained to preserve the registry schema. As of December 9, 2026, the historical dates in the registry reflected indexed-query submissions, not live inventory checks. Future updates must reflect completed native checks. A failed or partial search is not a completed check.
+```sh
+python scripts/craigslist_tracker.py --record-run regional-results.json
+```
+
+The command updates each included region's `last_checked`, `last_check_status`, and `last_check_reason` plus the parent Craigslist row in `sources.csv`. Both complete and failed attempts are recorded. Omitted regions retain their previous state but count as unchecked in this run. The parent is complete only when the manifest includes a complete result for every registered market. Its reason reports complete, failed and unchecked counts. A partial run is failed, not a zero-result success.
+
+When resuming an unfinished search, submit the cumulative manifest of the same run, replacing earlier failed results with newly verified outcomes. Do not combine unrelated historical checks to claim current coverage. Use the same explicit `--checked-at` run timestamp when resubmitting a cumulative manifest. Commit both CSV files together.
+
+The old `last_indexed_check` dates were migrated to `last_checked` with blank (Unknown) status: they reflected indexed-query submissions, not verified live inventory. The older JSON array of fully inspected URL strings is still accepted as explicit complete outcomes.
 
 Import verified matching records using the existing findings schema:
 
@@ -32,4 +43,4 @@ python scripts/merge_findings.py --ingest verified-listings.csv
 
 ## Native regional check — December 9, 2026
 
-Manually inspected native 1,000-mile radius results centered on Washington, DC (6 results), Wichita, KS (26), Fresno, CA (30), and Anchorage, AK (0). Five individual matching listings verified and imported; two misleading odometer values rejected. The broad searches overlap and do not establish that all 412 active regional marketplaces were individually checked, so no new full-coverage check date is claimed.
+Manually inspected native 1,000-mile radius results centered on Washington, DC (6 results), Wichita, KS (26), Fresno, CA (30), and Anchorage, AK (0). Five individual matching listings verified and imported; two misleading odometer values rejected. The broad searches overlap and do not establish that all 412 active regional marketplaces were individually checked. The parent latest outcome is therefore failed; individual region outcomes remain Unknown.

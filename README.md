@@ -6,7 +6,7 @@ A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect
 
 The web view is in [index.html](index.html). It reads the repository data directly and provides two tabs: Vans and Trackers. To preview locally, run `python -m http.server 8000` from the repository root and open http://localhost:8000.
 
-- [Trackers](trackers/README.md) — source inventory and last checked dates.
+- [Trackers](trackers/README.md) — source inventory and latest check outcomes.
 - [Findings](findings/README.md) — deduplicated table of qualifying vehicles with listing and map links.
 - [Search criteria](config/search.json) — editable search rules.
 

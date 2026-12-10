@@ -1,0 +1,10 @@
+.check-status { display:inline-block; font-weight:650; white-space:nowrap; }
+.check-status.complete { color:#15803d; }
+.check-status.failed { color:#b91c1c; }
+.check-status.unknown { color:#71717a; }
+.check-reason { font-size:12px; line-height:1.4; margin-top:3px; overflow-wrap:anywhere; min-width:85px; }
+@media(prefers-color-scheme:dark) {
+  .check-status.complete { color:#86efac; }
+  .check-status.failed { color:#fca5a5; }
+  .check-status.unknown { color:#a1a1aa; }
+}

@@ -1,13 +1,30 @@
 # Trackers
 
-62 sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. [Source registry](sources.csv). The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; dates from the earlier indexed-search runs are historical and are not proof of live inventory coverage.
+62 sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. [Source registry](sources.csv). The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; historical unverified outcomes are blank (Unknown). Earlier indexed-search runs are not proof of live inventory coverage. The documented partial Craigslist native search on December 9 is recorded as failed.
 
 ## Native search workflow
 
 1. Open the tracker URL and use the source's own search interface; log in only with authorization, if necessary. Do not bypass access controls or terms.
 2. Search Ford Transit Connect, years 2010–2013 inclusive, mileage 0–49,999. Where the exact maximum is unavailable, choose the next higher available mileage bucket and manually reject 50,000 or above. No other filters. Clear default title, seller, price, condition and geography restrictions where the source permits, or cover all available markets.
 3. Inspect the live results, pagination, and listing detail pages for year, actual mileage, location, price and title/link. If no numerical filter exists, search by model/keyword and inspect individual lots. A failed page, sign-in wall, inaccessible inventory or partial market coverage is not a completed check.
-4. Only after a completed check record the date by stable tracker ID: `python scripts/mark_tracker_checked.py ksl --date YYYY-MM-DD`. Import qualifying records via the existing six-field findings workflow.
+4. Record every finished attempt by stable tracker ID, even if unsuccessful. Import verified qualifying records via the existing six-field findings workflow.
+
+## Check outcomes
+
+The registry records only the latest attempt using three fields:
+
+- `last_checked`: UTC timestamp of the most recent attempt (historical date-only values are retained).
+- `last_check_status`: `complete` if live native inventory was fully inspected with the configured criteria, including pagination and market coverage; `failed` if any required coverage or verification was missing. Zero qualifying results is still complete. Blank means Unknown.
+- `last_check_reason`: brief explanation, including any blockers or zero matches.
+
+Examples:
+
+```sh
+python scripts/mark_tracker_checked.py ksl --status complete --reason "Native inventory fully inspected; zero matches"
+python scripts/mark_tracker_checked.py offerup --status failed --reason "Login required; inventory inaccessible"
+```
+
+Both outcomes replace all three fields. The default timestamp is now in UTC; `--checked-at` accepts an ISO timestamp with a timezone, or a historical date. Commit the updated registry to share outcomes across devices. For Craigslist use the regional run command below instead of marking the parent independently.
 
 **Scope:** Native URLs and manual instructions are not automated adapters. KSL's exact filter URL was generated through live controls; the five existing parameterized dealer links and Craigslist regional links require validation when opened. Other sites use their own model inventory/search entry points and may require manual filters or login. Some entry points could not be accessed during the audit, as noted per source. Do not infer zero inventory from an error or external search result. Existing prior discovery statuses and check dates are historical.
 
