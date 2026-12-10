@@ -1,10 +1,7 @@
 # Findings
 
-| Title | Year | Mileage | Location | Price |
-|---|---:|---:|---|---:|
+[Database](database.json) — Review, Pinned and Trash.
 
-No qualifying listings recorded yet.
+The web view renders the five requested columns with numbered duplicate links, Google Maps locations and row actions. It reads the current database and writes changes back to it. [View the web application source](../index.html).
 
-[Merged data (JSON)](merged.json) · [Raw listing observations (CSV)](listings.csv)
-
-Listing availability and prices are not independently confirmed.
+No qualifying vans have been recorded yet. The four previous high-mileage listings were migrated into the database and remain outside the filtered view.

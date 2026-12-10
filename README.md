@@ -10,26 +10,21 @@ The web view is in [index.html](index.html). It reads the repository data direct
 - [Findings](findings/README.md) — deduplicated table of qualifying vehicles with listing and map links.
 - [Search criteria](config/search.json) — editable search rules.
 
-## Findings storage and refresh
+## Findings database
 
-Raw CSV schema: `title, url, year, mileage, location, price`.
+[findings/database.json](findings/database.json) is the source of truth. Its three arrays are Review, Pinned and Trash. Each underlying listing has only `title, url, year, mileage, location, price`. The web view groups listing URLs using only exact location, year, mileage and price; the title links to the primary source and other URLs are numbered. Year and mileage are the only filters on findings supplied by Ford Transit Connect trackers.
 
-Merged JSON schema: `title, url, duplicate_urls, year, mileage, location, price`.
+The web view moves every matching listing when pinning, unpinning or trashing a van. Deleting from Trash removes it and all matching listing URLs from the current database, not historic Git commits.
 
-Only location, year, mileage and price are used to merge different listing URLs. All four must match after basic formatting normalization. Unknown location or price prevents merging but does not exclude a qualifying listing. Repeat observations of the same URL use the last row. All prices are USD; mileage is in miles.
+Viewing is public; to save a change from the web view, authorize with a fine-grained GitHub token limited to this repository with Contents read/write permission. The token is held in browser memory only and sent only to GitHub's API. Nothing is stored in browser storage. Saves use GitHub's file SHA to reject conflicting writes.
 
-Add Ford Transit Connect listings from a CSV using precisely the raw schema above:
+Import new listings using the same six-column CSV schema:
 
 ```sh
 python scripts/merge_findings.py --ingest new-listings.csv
 ```
 
-Regenerate the table and merged JSON:
-
-```sh
-python scripts/merge_findings.py
-python -m unittest discover -s tests -v
-```
+Existing pinned and trashed dispositions are preserved when matching listings are imported. Commit the updated database after imports. Run tests with `python -m unittest discover -s tests -v`.
 
 ## Phase 1
 

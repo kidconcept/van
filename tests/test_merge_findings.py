@@ -1,5 +1,5 @@
 import unittest
-from scripts.merge_findings import FIELDS, merge, render
+from scripts.merge_findings import FIELDS, merge, render, ingest
 
 CONFIG = {"model_years": [2010, 2011, 2012, 2013], "mileage_under": 50000}
 
@@ -44,6 +44,14 @@ class TestMerge(unittest.TestCase):
         self.assertEqual(len(groups), 1)
         self.assertEqual(groups[0]["price"], "11000")
         self.assertEqual(groups[0]["duplicate_urls"], ["https://example.com/b"])
+
+    def test_ingest_preserves_disposition(self):
+        db = {"review": [], "pinned": [record()], "trash": []}
+        ingest(db, [record("https://example.com/b")])
+        self.assertEqual(len(db["pinned"]), 2)
+        ingest(db, [record(price="14000")])
+        self.assertEqual(len(db["pinned"]), 2)
+        self.assertEqual(db["pinned"][-1]["price"], "14000")
 
     def test_numbered_duplicate_links(self):
         groups = merge([record()] + [record(f"https://example.com/{n}") for n in range(1, 5)], CONFIG)

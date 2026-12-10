@@ -1,4 +1,4 @@
-"""Build the findings table from listing observations; no network requests."""
+"""Merge and ingest listing observations into the repository database."""
 import argparse
 import csv
 import json
@@ -132,23 +132,45 @@ def write_rows(path, rows):
         writer.writerows(rows)
 
 
+def merge_key(row):
+    loc = location(row.get("location")).casefold()
+    price = number(row.get("price"))
+    if loc and price is not None:
+        return (loc, whole(row.get("year")), whole(row.get("mileage")), price)
+    return (clean(row.get("url")),)
+
+
+def ingest(database, rows):
+    folders = ("review", "pinned", "trash")
+    for row in rows:
+        url = clean(row.get("url"))
+        key = merge_key(row)
+        bucket = "review"
+        # Retain existing disposition for the listing itself or an exact duplicate.
+        for folder in folders:
+            if any(r["url"] == url or merge_key(r) == key for r in database[folder]):
+                bucket = folder
+        for folder in folders:
+            database[folder] = [r for r in database[folder] if r["url"] != url]
+        database[bucket].append({field: row.get(field, "") for field in FIELDS})
+    return database
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ingest", type=Path, help="Append observations from a CSV and regenerate findings.")
+    parser = argparse.ArgumentParser(description="Import listing CSVs into the repository database.")
+    parser.add_argument("--ingest", type=Path, help="Add or update listings from a CSV with the exact raw schema.")
     args = parser.parse_args()
-    path = ROOT / "findings/listings.csv"
+    path = ROOT / "findings/database.json"
     config = json.loads((ROOT / "config/search.json").read_text(encoding="utf-8"))
-    rows = read_rows(path)
+    database = json.loads(path.read_text(encoding="utf-8"))
     if args.ingest:
-        new_rows = read_rows(args.ingest)
-        if any(not valid_url(clean(r.get("url"))) for r in new_rows):
+        rows = read_rows(args.ingest)
+        if any(not valid_url(clean(r.get("url"))) for r in rows):
             parser.error("Every incoming observation needs a valid http(s) url.")
-        rows += new_rows
-        write_rows(path, rows)
-    groups = merge(rows, config)
-    (ROOT / "findings/merged.json").write_text(json.dumps(groups, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (ROOT / "findings/README.md").write_text(render(groups), encoding="utf-8")
-    print(f"{len(rows)} observations; {len(groups)} qualifying merged findings")
+        ingest(database, rows)
+        path.write_text(json.dumps(database, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for folder, rows in database.items():
+        print(f"{folder}: {len(merge(rows, config))} qualifying groups; {len(rows)} stored listings")
 
 
 if __name__ == "__main__":
