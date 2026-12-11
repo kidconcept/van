@@ -177,8 +177,8 @@
       "year": 2013,
       "mileage": 46544,
       "location": "Kansas City, MO",
-      "price": 12995,
-      "vin": null
+      "price": 12781,
+      "vin": "NM0KS9CN7DT151059"
     },
     {
       "title": "2013 Ford Transit Connect XLT",
@@ -357,7 +357,7 @@
       "year": 2013,
       "mileage": 46544,
       "location": "Kansas City, MO",
-      "price": 13194,
+      "price": 12980,
       "vin": "NM0KS9CN7DT151059"
     },
     {
@@ -951,7 +951,7 @@
       "year": 2013,
       "mileage": 49046,
       "location": "Slatington, PA",
-      "price": 10426,
+      "price": 9426,
       "vin": "NM0LS7CN9DT142193"
     },
     {
@@ -987,7 +987,7 @@
       "year": 2013,
       "mileage": 49046,
       "location": "Slatington, PA",
-      "price": 9426,
+      "price": 8999,
       "vin": "NM0LS7CN9DT142193"
     },
     {
@@ -2202,7 +2202,9 @@
       "keys": [
         "[\"kansas city, mo\",2013,46544,12995]",
         "[\"kansas city, mo\",2013,46544,13194]",
-        "[\"gladstone, mo\",2013,46544,13180]"
+        "[\"gladstone, mo\",2013,46544,13180]",
+        "[\"kansas city, mo\",2013,46544,12781]",
+        "[\"kansas city, mo\",2013,46544,12980]"
       ]
     },
     {

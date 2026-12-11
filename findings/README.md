@@ -51,3 +51,8 @@ IAA's 13,346-mile Denver salvage lot is explicitly Not Actual; one-mile Inoperab
 - All seven radius searches screened. Pacoima ad used 150 miles in its odometer field but stated 150k miles in the description; Rochester ad used 2 miles but indicated odometer rollover and high mileage. Excluded both.
 - Added 15 San Antonio electric-van aliases to the existing Trash group. Eight ads report 41,715 mi without VIN, seven report 41,708 mi and VIN NM0LS6BN5AT019739; both variants share Bracken Motors, identical exterior details/black wheels, white XLT electric configuration, $10,995 price and matching sale location. Preserved each original mileage and URL; no extra distinct vehicle.
 - Added older Chicago wheelchair conversion ad at $15,900/16,000 miles to the existing $15,100 Craigslist/dealer group; primary remains the current $15,100 ad. No new distinct qualifying vehicle.
+
+## Used inventory recheck — December 11, 2026
+
+- No newly identified distinct qualifying vehicles. Price changes verified directly on individual marketplace detail pages: Kansas City 2013 XLT Premium, 46,544 mi (VIN NM0KS9CN7DT151059), Cars.com $12,781 (was $12,995), CARFAX $12,980 (was $13,194). Slatington 2013 XL, 49,046 mi (VIN NM0LS7CN9DT142193), VehiSales $8,999 (was $9,426), eBay $9,426 (was $10,426). CarStory also confirms $8,999. Direct dealer website did not load; confirm final asking price and fees with seller. Retained source-specific prices and stable group keys.
+- AutoTrader card totals included dealer fees; its three checked base Listing Prices were unchanged. Do not substitute a fee-inclusive result card total for a previously verified base asking price.
