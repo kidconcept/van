@@ -82,9 +82,7 @@ Both outcomes replace all three fields. The default timestamp is now in UTC; `--
 | [TruckPaper](https://www.truckpaper.com/listings/search?Model=TRANSIT%20CONNECT&Category=16071&Manufacturer=FORD&Year=2010%2A2013) | Native model and year filter URL verified. To recreate open Year, enter Min 2010, Max 2013 then click Search within Year group; wait for applied results. Inspect all exact-year details including EquipmentFacts auction links; unknown odometer is not a qualifying record. |
 | [Comvoy (Work Truck Solutions)](https://www.comvoy.com/vehicles) | Comvoy is the public commercial vehicle inventory marketplace operated by Work Truck Solutions; the software vendor homepage has no searchable vehicle inventory. Use Comvoy native nationwide Ford Transit Connect search. If access denied, record failed; do not bypass. |
 | [MyLittleSalesman](https://www.mylittlesalesman.com/) | Native model/keyword search requires human verification when the interactive reCAPTCHA appears; do not bypass. Use an authorized session and search model, years, mileage across categories. |
-| [Commercial Truck Source](https://www.comtrucksource.com/) | Native homepage has repeatedly returned an HTTP/2 protocol error. Retry only during a future permitted session; do not infer zero inventory. |
 | [MachineryTrader](https://www.machinerytrader.com/listings?keywords=Ford%20Transit%20Connect) | Native Keywords search from homepage; click Keywords tab, enter Ford Transit Connect, press Enter and verify result count. Review all headings for exact model/year; inspect details of any 2010–2013 candidates. |
-| [Equipment Trader](https://www.equipmenttrader.com/) | Native site entry requires permitted browser origin access. Search exact model and inspect all exact-year listing details when access is available. |
 
 ## Government surplus
 
