@@ -27,6 +27,12 @@ Read [the tracker workflow](trackers/README.md) before running any vehicle searc
 - Keep broad native year/mileage search coverage, but put confirmed solid-rear-door vehicles and confirmed CNG or electric conversions in Trash. A CNG prep package alone is not proof of conversion, nor is the VIN engine code proof that a converted vehicle still runs on gasoline. A rear-glass vehicle belongs in Review or Pinned unless another documented exclusion applies; CNG/electric conversions are exceptions. When fuel type is conflicting, verify seller-specific evidence before moving.
 - During each batch, audit Trash by distinct vehicle group and all aliases. Restore incorrectly trashed rear-glass vehicles with all source URLs intact; do not restore CNG/electric conversions. Keep the stable group key and prefer a reliable, non-misleading primary listing; retain any inaccurate original marketplace title as source data.
 
+## Auction tracker verification
+
+- Inspect active or upcoming lots, not historical results or sold comparisons. Confirm auction date/status, exact odometer (miles, not hours or an unavailable field), location and VIN if published. Never substitute a current bid or auction estimate for a fixed asking price; label bids clearly when recorded.
+- Record exact-year upcoming lots with unpublished mileage in [pending auction leads](trackers/pending-auctions.md) instead of importing invented mileage. Revisit before their auction dates; log confirmed rejections or import verified qualifying lots. If a significant set of exact-year candidates cannot yet be meaningfully screened, leave the check failed and explain the pending inspection reports.
+- Search results can briefly show unfiltered inventory during hydration, particularly GovPlanet/IronPlanet. Verify the settled query, year bucket and total before screening. Shared marketplaces may return the same underlying lot ID; audit aliases and VINs before recording distinct vehicles.
+
 ## Mandatory duplicate audit before each tracker batch
 
 - Review the complete latest database, not only the new rows. Match known VINs first (case-insensitive, from the optional `vin` field or embedded in URLs), then exact year/location/odometer, then near matches. A missing price, changed price, changed URL, or a neighboring city name must never be treated as proof that a vehicle is new.
