@@ -10,6 +10,23 @@ Read [the tracker workflow](trackers/README.md) before running any vehicle searc
 - Check the [GitHub Pages deployment history](https://github.com/kidconcept/van/actions). Avoid pushing another batch while a Pages deployment is queued or running; continue working locally while it finishes. Once the final batch is committed, verify the latest deployment completes and the live site reflects the changes. Do not create extra commits merely to retrigger deployment.
 - Report the latest completed tracker outcomes and any remaining uncommitted work accurately. If deployment is delayed, distinguish committed changes from changes verified on the live site.
 
+## Window configuration and fuel-type review
+
+- For first-generation (2010–2013) Transit Connects with an available original Ford VIN starting `NM0`, read positions 5–7 (Python `vin[4:7]`) before relying on the listing trim or generic marketplace equipment text. Verify configuration whenever screening an existing or newly found van. Use the [Ford workshop identification codes](https://charm.li/Ford/2012/Transit%20Connect%20L4-2.0L/Repair%20and%20Diagnosis/Application%20and%20ID/Identification%20Codes/) and [2013 Ford brochure](https://cdn.dealereprocess.org/cdn/brochures/ford/2013-transitconnect.pdf#page=13) as references.
+
+| Body code | Original rear-door glass | Original cargo-side configuration |
+|---|---|---|
+| S6A / S6B | Yes | Glazed sliding doors |
+| S7A / S7B | No | Solid panels |
+| S7C / S7D | Yes | Solid side panels (other side-glass options may exist) |
+| S8A | No | Solid panels (postal) |
+| S9B / S9C | Yes | Window van / wagon |
+
+- S9A is an early XL window-van code ([2010 Ford VIN guide](https://content.fordpro.com/content/dam/fordpro/us/en-us/pdf/fleet-vehicles/vin-lookup-and-guides/2010-vin-guide.pdf)); confirm actual rear glass from photos or factory documentation if present. Do not apply this table to unknown codes, another generation, or non-Ford/conversion VINs.
+- The VIN indicates original factory configuration, not current condition or later door/window changes. Prefer VIN-specific photos, build records and seller confirmation when they conflict. Generic aggregator titles such as “No Side/Rear Door Glass” are often wrong, particularly for S7C/S7D; never trash a rear-glass VIN solely on that title. If VIN is unavailable, keep the existing optional-VIN policy: use clear photos or specific seller details, otherwise leave in Review and flag uncertainty.
+- Keep broad native year/mileage search coverage, but put confirmed solid-rear-door vehicles and confirmed CNG or electric conversions in Trash. A CNG prep package alone is not proof of conversion, nor is the VIN engine code proof that a converted vehicle still runs on gasoline. A rear-glass vehicle belongs in Review or Pinned unless another documented exclusion applies; CNG/electric conversions are exceptions. When fuel type is conflicting, verify seller-specific evidence before moving.
+- During each batch, audit Trash by distinct vehicle group and all aliases. Restore incorrectly trashed rear-glass vehicles with all source URLs intact; do not restore CNG/electric conversions. Keep the stable group key and prefer a reliable, non-misleading primary listing; retain any inaccurate original marketplace title as source data.
+
 ## Mandatory duplicate audit before each tracker batch
 
 - Review the complete latest database, not only the new rows. Match known VINs first (case-insensitive, from the optional `vin` field or embedded in URLs), then exact year/location/odometer, then near matches. A missing price, changed price, changed URL, or a neighboring city name must never be treated as proof that a vehicle is new.

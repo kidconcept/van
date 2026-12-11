@@ -64,42 +64,6 @@
       "vin": "NM0LS6AN9CT114471"
     },
     {
-      "title": "2013 Ford Transit Connect CNG",
-      "url": "https://www.craigslist.org/view/d/fullerton-2013-ford-transit-connect/qiv1g6uQdwCmgjPTj2PYHh",
-      "year": 2013,
-      "mileage": 40000,
-      "location": "Fullerton, CA",
-      "price": 10900,
-      "vin": null
-    },
-    {
-      "title": "2012 Ford Transit Connect Electric",
-      "url": "https://offerup.com/item/detail/02a3c210-65ef-379f-b6b4-11f0ef4a16f1",
-      "year": 2012,
-      "mileage": 27803,
-      "location": "Hemet, CA",
-      "price": 6500,
-      "vin": null
-    },
-    {
-      "title": "2011 Ford Transit Connect XLT Wagon",
-      "url": "https://www.rontateauto.com/vdp/24080082/Used-2011-Ford-Transit-Connect-XLT-Wagon-for-sale-in-Bartlesville-OK-74006",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12995,
-      "vin": null
-    },
-    {
-      "title": "2011 Ford Transit Connect XLT Wagon",
-      "url": "https://www.craigslist.org/view/d/bartlesville-2011-ford-transit-connect/ipLU0Bux8RGRy5Xpml4UTg",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12995,
-      "vin": null
-    },
-    {
       "title": "2012 Ford Transit Connect Cargo XLT FWD with Rear Glass",
       "url": "https://www.cargurus.com/Cars/listing/466182324?sourceContext=autotempest&cgfv=0.28&cgfr=1&cgfab=Q&px8324=p110&dnetworktype=r&cgfdate=2026129&cgfloc=en",
       "year": 2012,
@@ -136,15 +100,6 @@
       "vin": "NM0LS7DNXBT066348"
     },
     {
-      "title": "2010 Ford Transit Connect Cargo XLT FWD with Side and Rear Glass",
-      "url": "https://www.cargurus.com/details/449985787",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 11190,
-      "vin": "NM0LS6BN5AT019739"
-    },
-    {
       "title": "2010 Ford Transit Connect Cargo XL FWD with Side and Rear Glass",
       "url": "https://www.cargurus.com/details/464152318",
       "year": 2010,
@@ -170,15 +125,6 @@
       "location": "Webster, TX",
       "price": 13999,
       "vin": "NM0KS9BN4DT127352"
-    },
-    {
-      "title": "2011 Ford Transit Connect Wagon XLT FWD",
-      "url": "https://www.cargurus.com/details/453287680",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
-      "vin": "NM0KS9BNXBT048734"
     },
     {
       "title": "2011 Ford Transit Connect Wagon XLT FWD",
@@ -217,30 +163,12 @@
       "vin": "NM0KS9CN7DT151059"
     },
     {
-      "title": "2011 Ford Transit Connect XLT Wagon",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9BNXBT048734/2011-ford-transit-connect-xlt-wagon-bartlesville-ok",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
-      "vin": "NM0KS9BNXBT048734"
-    },
-    {
       "title": "2011 Ford Transit Connect XLT",
       "url": "https://www.cars.com/vehicledetail/5932cb5e-4135-4e46-a6d4-f2175f071be9/",
       "year": 2011,
       "mileage": 35311,
       "location": "Columbia, PA",
       "price": 15345,
-      "vin": null
-    },
-    {
-      "title": "2011 Ford Transit Connect XLT",
-      "url": "https://www.cars.com/vehicledetail/95315cb4-5cb8-4d63-8c8f-31596abd7c20/",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
       "vin": null
     },
     {
@@ -259,15 +187,6 @@
       "mileage": 46544,
       "location": "Kansas City, MO",
       "price": 12995,
-      "vin": null
-    },
-    {
-      "title": "2010 Ford Transit Connect XLT",
-      "url": "https://www.cars.com/vehicledetail/c47e66e2-a3a8-404a-a81b-72b7a2e09969/",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 10995,
       "vin": null
     },
     {
@@ -322,24 +241,6 @@
       "mileage": 48355,
       "location": "Fitchburg, WI",
       "price": 8830,
-      "vin": null
-    },
-    {
-      "title": "2010 Ford Transit Connect XLT Electric",
-      "url": "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit-connect/ziOhjAf08RGWspziPc8YFg",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 10995,
-      "vin": null
-    },
-    {
-      "title": "2011 Ford Transit Connect XLT Wagon",
-      "url": "https://www.craigslist.org/view/d/bartlesville-2011-ford-transit-connect/qCMEkcvp8RGi6v4R6g-7WA",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
       "vin": null
     },
     {
@@ -415,15 +316,6 @@
       "vin": null
     },
     {
-      "title": "2010 Ford Transit Connect",
-      "url": "https://www.carsforsale.com/vehicle/details/125624887",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 10995,
-      "vin": null
-    },
-    {
       "title": "2012 Ford Transit Connect",
       "url": "https://www.carsforsale.com/vehicle/details/133811537",
       "year": 2012,
@@ -451,15 +343,6 @@
       "vin": "NM0LS6AN9CT114471"
     },
     {
-      "title": "2011 Ford Transit Connect XLT",
-      "url": "https://www.carfax.com/vehicle/NM0KS9BNXBT048734",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
-      "vin": "NM0KS9BNXBT048734"
-    },
-    {
       "title": "2013 Ford Transit Connect XL",
       "url": "https://www.carfax.com/vehicle/NM0LS7CN0DT126092",
       "year": 2013,
@@ -476,15 +359,6 @@
       "location": "Salisbury, MA",
       "price": 12995,
       "vin": "NM0LS6BN2CT121504"
-    },
-    {
-      "title": "2010 Ford Transit Connect XLT",
-      "url": "https://www.carfax.com/vehicle/NM0LS6BN5AT019739",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 10995,
-      "vin": "NM0LS6BN5AT019739"
     },
     {
       "title": "2013 Ford Transit Connect XLT Premium",
@@ -622,15 +496,6 @@
       "vin": "NM0LS6BN2CT121504"
     },
     {
-      "title": "2010 Ford Transit Connect Electric XLT Van/ NO FUEL",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": null,
-      "vin": "NM0LS6BN5AT019739"
-    },
-    {
       "title": "2013 Ford Transit Connect XLT Wagon Premium",
       "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN9DT146977/2013-ford-transit-connect-xlt-wagon-premium-albuquerque-nm",
       "year": 2013,
@@ -664,24 +529,6 @@
       "mileage": 15191,
       "location": "Winchester, KY",
       "price": 11900,
-      "vin": null
-    },
-    {
-      "title": "2011 Ford Transit Connect XLT FWD",
-      "url": "https://www.kbb.com/cars-for-sale/vehicle/785461273?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
-      "vin": null
-    },
-    {
-      "title": "2010 Ford Transit Connect XLT FWD",
-      "url": "https://www.kbb.com/cars-for-sale/vehicle/782116999?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 10995,
       "vin": null
     },
     {
@@ -719,15 +566,6 @@
       "location": "Woodburn, OR",
       "price": 8999,
       "vin": null
-    },
-    {
-      "title": "2010 Ford Transit Connect XLT",
-      "url": "https://www.jdpower.com/inventory/2010/ford/transit-connect/san-antonio-tx/nm0ls6bn5at019739?dealercode=556058",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 10995,
-      "vin": "NM0LS6BN5AT019739"
     },
     {
       "title": "2013 Ford Transit Connect XLT",
@@ -820,15 +658,6 @@
       "vin": "NM0KS9BN1BT051490"
     },
     {
-      "title": "2010 Ford Transit Connect Cargo Van XLT",
-      "url": "https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS6BN5AT019739/?radius=6000",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": null,
-      "vin": "NM0LS6BN5AT019739"
-    },
-    {
       "title": "2012 Ford Transit Connect Cargo Van XLT",
       "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6BN2CT121504/?radius=6000",
       "year": 2012,
@@ -919,24 +748,6 @@
       "vin": "NM0LS7DN6CT080054"
     },
     {
-      "title": "2010 Ford Transit Connect XLT",
-      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN5AT019739&year_max=2013&year_min=2010",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 11190,
-      "vin": "NM0LS6BN5AT019739"
-    },
-    {
-      "title": "2011 Ford Transit Connect XLT",
-      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0KS9BNXBT048734&year_max=2013&year_min=2010",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
-      "vin": "NM0KS9BNXBT048734"
-    },
-    {
       "title": "2013 Ford Transit Connect XL",
       "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7CN0DT126092&year_max=2013&year_min=2010",
       "year": 2013,
@@ -962,15 +773,6 @@
       "location": "Cleveland, OH",
       "price": 11388,
       "vin": "NM0LS6AN5AT041287"
-    },
-    {
-      "title": "2011 Ford Transit Connect XLT Electric",
-      "url": "https://www.iseecars.com/cars-for-sale?#id=1bZuKUcKl8UTDaTyy8JU5-Q%3D%3D",
-      "year": 2011,
-      "mileage": 33236,
-      "location": "North Andover, MA",
-      "price": 9900,
-      "vin": "537LS7D43BT055522"
     },
     {
       "title": "2013 Ford Transit Connect XLT",
@@ -1010,15 +812,6 @@
     },
     {
       "title": "2011 Ford Transit Connect XLT",
-      "url": "https://vehisales.com/vehicle/2011-Ford-Transit-Connect-XLT-NM0KS9BNXBT048734",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
-      "vin": "NM0KS9BNXBT048734"
-    },
-    {
-      "title": "2011 Ford Transit Connect XLT",
       "url": "https://vehisales.com/vehicle/2011-Ford-Transit-Connect-XLT-NM0KS9BN1BT051490",
       "year": 2011,
       "mileage": 35311,
@@ -1045,15 +838,6 @@
       "vin": "NM0LS7DNXBT066348"
     },
     {
-      "title": "2010 Ford Transit Connect XLT",
-      "url": "https://vehisales.com/vehicle/2010-Ford-Transit-Connect-XLT-NM0LS6BN5AT019739",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "Schertz, TX",
-      "price": 10995,
-      "vin": "NM0LS6BN5AT019739"
-    },
-    {
       "title": "2013 Ford Transit Connect XLT",
       "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XLT-NM0KS9BN4DT127352",
       "year": 2013,
@@ -1070,15 +854,6 @@
       "location": "Kansas City, MO",
       "price": 12995,
       "vin": "NM0KS9CN7DT151059"
-    },
-    {
-      "title": "2013 Ford Transit Connect XL",
-      "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS7AN4DT167439",
-      "year": 2013,
-      "mileage": 48089,
-      "location": "Rockwall, TX",
-      "price": 8219,
-      "vin": "NM0LS7AN4DT167439"
     },
     {
       "title": "2012 Ford Transit Connect XLT",
@@ -1135,24 +910,6 @@
       "vin": "NM0LS6BN6DT147489"
     },
     {
-      "title": "Used 2011 Ford Transit Connect XLT FWD",
-      "url": "https://www.autotrader.com/cars-for-sale/vehicle/785461273?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
-      "vin": "NM0KS9BNXBT048734"
-    },
-    {
-      "title": "Used 2010 Ford Transit Connect XLT FWD",
-      "url": "https://www.autotrader.com/cars-for-sale/vehicle/782116999?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
-      "year": 2010,
-      "mileage": 41708,
-      "location": "San Antonio, TX",
-      "price": 10995,
-      "vin": "NM0LS6BN5AT019739"
-    },
-    {
       "title": "Used 2010 Ford Transit Connect XL FWD",
       "url": "https://www.autotrader.com/cars-for-sale/vehicle/796115858?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
       "year": 2010,
@@ -1189,15 +946,6 @@
       "vin": "NM0LS7CN0DT126092"
     },
     {
-      "title": "2011 Ford Transit Connect XLT Crew Van/Wagon",
-      "url": "https://www.commercialtrucktrader.com/listing/2011-FORD-TRANSIT+CONNECT-5043117799#sid=708389",
-      "year": 2011,
-      "mileage": 28850,
-      "location": "Bartlesville, OK",
-      "price": 12295,
-      "vin": "NM0KS9BNXBT048734"
-    },
-    {
       "title": "2013 Ford Transit Connect XLT",
       "url": "https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389",
       "year": 2013,
@@ -1223,6 +971,87 @@
       "location": "South Beloit, IL",
       "price": null,
       "vin": "NM0LS7BN7DT136166"
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.ebay.com/itm/860209936820",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 10426,
+      "vin": "NM0LS7CN9DT142193"
+    },
+    {
+      "title": "2013 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN9DT142193/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-slatington-pa",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 9999,
+      "vin": "NM0LS7CN9DT142193"
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.jdpower.com/inventory/2013/ford/transit-connect/slatington-pa/nm0ls7cn9dt142193?dealercode=4214034",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 10426,
+      "vin": "NM0LS7CN9DT142193"
+    },
+    {
+      "title": "2013 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7CN9DT142193/?radius=6000",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 10426,
+      "vin": "NM0LS7CN9DT142193"
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS7CN9DT142193",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 9426,
+      "vin": "NM0LS7CN9DT142193"
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://www.carstory.com/inventory/ford-transit-connect-2013-NM0LS7CN9DT142193?range=2001&zip=11377",
+      "year": 2013,
+      "mileage": 49046,
+      "location": "Slatington, PA",
+      "price": 8999,
+      "vin": "NM0LS7CN9DT142193"
+    },
+    {
+      "title": "2011 Ford Transit Connect",
+      "url": "https://www.carsforsale.com/vehicle/details/133712691",
+      "year": 2011,
+      "mileage": 15149,
+      "location": "Fitchburg, MA",
+      "price": 13980,
+      "vin": null
+    },
+    {
+      "title": "2011 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN6BT058541/2011-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-fitchburg-ma",
+      "year": 2011,
+      "mileage": 15149,
+      "location": "Fitchburg, MA",
+      "price": 13980,
+      "vin": "NM0LS7CN6BT058541"
+    },
+    {
+      "title": "2011 Ford Transit Connect Cargo Van XL",
+      "url": "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0LS7CN6BT058541/?radius=6000",
+      "year": 2011,
+      "mileage": 15149,
+      "location": "Fitchburg, MA",
+      "price": 13980,
+      "vin": "NM0LS7CN6BT058541"
     }
   ],
   "pinned": [],
@@ -1318,15 +1147,6 @@
       "vin": "NM0LS7ANXCT103484"
     },
     {
-      "title": "2013 Ford Transit Connect XL",
-      "url": "https://www.ebay.com/itm/860209936820",
-      "year": 2013,
-      "mileage": 49046,
-      "location": "Slatington, PA",
-      "price": 10426,
-      "vin": "NM0LS7CN9DT142193"
-    },
-    {
       "title": "2013 Ford Transit Connect",
       "url": "https://www.carsforsale.com/vehicle/details/133173830",
       "year": 2013,
@@ -1342,15 +1162,6 @@
       "mileage": 34498,
       "location": "Milwaukee, WI",
       "price": 11495,
-      "vin": null
-    },
-    {
-      "title": "2011 Ford Transit Connect",
-      "url": "https://www.carsforsale.com/vehicle/details/133712691",
-      "year": 2011,
-      "mileage": 15149,
-      "location": "Fitchburg, MA",
-      "price": 13980,
       "vin": null
     },
     {
@@ -1399,15 +1210,6 @@
       "vin": "NM0LS7ANXCT103484"
     },
     {
-      "title": "2011 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN6BT058541/2011-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-fitchburg-ma",
-      "year": 2011,
-      "mileage": 15149,
-      "location": "Fitchburg, MA",
-      "price": 13980,
-      "vin": "NM0LS7CN6BT058541"
-    },
-    {
       "title": "2013 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
       "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN3DT171979/2013-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-raleigh-nc",
       "year": 2013,
@@ -1433,15 +1235,6 @@
       "location": "Floyd, VA",
       "price": 10995,
       "vin": "NM0LS7BNXCT114838"
-    },
-    {
-      "title": "2013 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
-      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN9DT142193/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-slatington-pa",
-      "year": 2013,
-      "mileage": 49046,
-      "location": "Slatington, PA",
-      "price": 9999,
-      "vin": "NM0LS7CN9DT142193"
     },
     {
       "title": "2013 Ford Transit Connect XL Cargo Van No Side/Rear Door Glass",
@@ -1498,24 +1291,6 @@
       "vin": "NM0LS7ANXCT103484"
     },
     {
-      "title": "2013 Ford Transit Connect XL",
-      "url": "https://www.jdpower.com/inventory/2013/ford/transit-connect/slatington-pa/nm0ls7cn9dt142193?dealercode=4214034",
-      "year": 2013,
-      "mileage": 49046,
-      "location": "Slatington, PA",
-      "price": 10426,
-      "vin": "NM0LS7CN9DT142193"
-    },
-    {
-      "title": "2013 Ford Transit Connect Cargo Van XL",
-      "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7CN9DT142193/?radius=6000",
-      "year": 2013,
-      "mileage": 49046,
-      "location": "Slatington, PA",
-      "price": 10426,
-      "vin": "NM0LS7CN9DT142193"
-    },
-    {
       "title": "2012 Ford Transit Connect Cargo Van XL",
       "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7ANXCT103484/?radius=6000",
       "year": 2012,
@@ -1559,15 +1334,6 @@
       "location": "Floyd, VA",
       "price": 10995,
       "vin": "NM0LS7BNXCT114838"
-    },
-    {
-      "title": "2011 Ford Transit Connect Cargo Van XL",
-      "url": "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0LS7CN6BT058541/?radius=6000",
-      "year": 2011,
-      "mileage": 15149,
-      "location": "Fitchburg, MA",
-      "price": 13980,
-      "vin": "NM0LS7CN6BT058541"
     },
     {
       "title": "2013 Ford Transit Connect Cargo Van XL",
@@ -1688,24 +1454,6 @@
     },
     {
       "title": "2013 Ford Transit Connect XL",
-      "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS7CN9DT142193",
-      "year": 2013,
-      "mileage": 49046,
-      "location": "Slatington, PA",
-      "price": 9426,
-      "vin": "NM0LS7CN9DT142193"
-    },
-    {
-      "title": "2013 Ford Transit Connect XL",
-      "url": "https://www.carstory.com/inventory/ford-transit-connect-2013-NM0LS7CN9DT142193?range=2001&zip=11377",
-      "year": 2013,
-      "mileage": 49046,
-      "location": "Slatington, PA",
-      "price": 8999,
-      "vin": "NM0LS7CN9DT142193"
-    },
-    {
-      "title": "2013 Ford Transit Connect XL",
       "url": "https://www.carstory.com/inventory/ford-transit-connect-2013-NM0LS7AN0DT154932?range=2001&zip=11377",
       "year": 2013,
       "mileage": 20368,
@@ -1730,6 +1478,258 @@
       "location": "Los Angeles, CA",
       "price": 12667,
       "vin": "NM0LS7ANXCT103484"
+    },
+    {
+      "title": "2013 Ford Transit Connect CNG",
+      "url": "https://www.craigslist.org/view/d/fullerton-2013-ford-transit-connect/qiv1g6uQdwCmgjPTj2PYHh",
+      "year": 2013,
+      "mileage": 40000,
+      "location": "Fullerton, CA",
+      "price": 10900,
+      "vin": null
+    },
+    {
+      "title": "2012 Ford Transit Connect Electric",
+      "url": "https://offerup.com/item/detail/02a3c210-65ef-379f-b6b4-11f0ef4a16f1",
+      "year": 2012,
+      "mileage": 27803,
+      "location": "Hemet, CA",
+      "price": 6500,
+      "vin": null
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Wagon",
+      "url": "https://www.rontateauto.com/vdp/24080082/Used-2011-Ford-Transit-Connect-XLT-Wagon-for-sale-in-Bartlesville-OK-74006",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12995,
+      "vin": null
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Wagon",
+      "url": "https://www.craigslist.org/view/d/bartlesville-2011-ford-transit-connect/ipLU0Bux8RGRy5Xpml4UTg",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12995,
+      "vin": null
+    },
+    {
+      "title": "2011 Ford Transit Connect Wagon XLT FWD",
+      "url": "https://www.cargurus.com/details/453287680",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": "NM0KS9BNXBT048734"
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Wagon",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9BNXBT048734/2011-ford-transit-connect-xlt-wagon-bartlesville-ok",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": "NM0KS9BNXBT048734"
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/95315cb4-5cb8-4d63-8c8f-31596abd7c20/",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": null
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Wagon",
+      "url": "https://www.craigslist.org/view/d/bartlesville-2011-ford-transit-connect/qCMEkcvp8RGi6v4R6g-7WA",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": null
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0KS9BNXBT048734",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": "NM0KS9BNXBT048734"
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/785461273?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": null
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0KS9BNXBT048734&year_max=2013&year_min=2010",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": "NM0KS9BNXBT048734"
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT",
+      "url": "https://vehisales.com/vehicle/2011-Ford-Transit-Connect-XLT-NM0KS9BNXBT048734",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": "NM0KS9BNXBT048734"
+    },
+    {
+      "title": "Used 2011 Ford Transit Connect XLT FWD",
+      "url": "https://www.autotrader.com/cars-for-sale/vehicle/785461273?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": "NM0KS9BNXBT048734"
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Crew Van/Wagon",
+      "url": "https://www.commercialtrucktrader.com/listing/2011-FORD-TRANSIT+CONNECT-5043117799#sid=708389",
+      "year": 2011,
+      "mileage": 28850,
+      "location": "Bartlesville, OK",
+      "price": 12295,
+      "vin": "NM0KS9BNXBT048734"
+    },
+    {
+      "title": "2010 Ford Transit Connect Cargo XLT FWD with Side and Rear Glass",
+      "url": "https://www.cargurus.com/details/449985787",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 11190,
+      "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/c47e66e2-a3a8-404a-a81b-72b7a2e09969/",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT Electric",
+      "url": "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit-connect/ziOhjAf08RGWspziPc8YFg",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect",
+      "url": "https://www.carsforsale.com/vehicle/details/125624887",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0LS6BN5AT019739",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "2010 Ford Transit Connect Electric XLT Van/ NO FUEL",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN5AT019739/2010-ford-transit-connect-electric-xlt-van-no-fuel-san-antonio-tx",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": null,
+      "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT FWD",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/782116999?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.jdpower.com/inventory/2010/ford/transit-connect/san-antonio-tx/nm0ls6bn5at019739?dealercode=556058",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "2010 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS6BN5AT019739/?radius=6000",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": null,
+      "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN5AT019739&year_max=2013&year_min=2010",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 11190,
+      "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://vehisales.com/vehicle/2010-Ford-Transit-Connect-XLT-NM0LS6BN5AT019739",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "Schertz, TX",
+      "price": 10995,
+      "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "Used 2010 Ford Transit Connect XLT FWD",
+      "url": "https://www.autotrader.com/cars-for-sale/vehicle/782116999?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "2011 Ford Transit Connect XLT Electric",
+      "url": "https://www.iseecars.com/cars-for-sale?#id=1bZuKUcKl8UTDaTyy8JU5-Q%3D%3D",
+      "year": 2011,
+      "mileage": 33236,
+      "location": "North Andover, MA",
+      "price": 9900,
+      "vin": "537LS7D43BT055522"
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS7AN4DT167439",
+      "year": 2013,
+      "mileage": 48089,
+      "location": "Rockwall, TX",
+      "price": 8219,
+      "vin": "NM0LS7AN4DT167439"
     }
   ],
   "duplicate_groups": [
@@ -1939,11 +1939,11 @@
     {
       "key": "[\"slatington, pa\",2013,49046,9999]",
       "urls": [
+        "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS7CN9DT142193",
         "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN9DT142193/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-slatington-pa",
         "https://www.ebay.com/itm/860209936820",
         "https://www.jdpower.com/inventory/2013/ford/transit-connect/slatington-pa/nm0ls7cn9dt142193?dealercode=4214034",
         "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7CN9DT142193/?radius=6000",
-        "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS7CN9DT142193",
         "https://www.carstory.com/inventory/ford-transit-connect-2013-NM0LS7CN9DT142193?range=2001&zip=11377"
       ],
       "keys": [
@@ -2131,6 +2131,17 @@
       "keys": [
         "[\"https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389\"]",
         "[\"https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30\"]"
+      ]
+    },
+    {
+      "key": "[\"fitchburg, ma\",2011,15149,13980]",
+      "urls": [
+        "https://www.carsforsale.com/vehicle/details/133712691",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7CN6BT058541/2011-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-fitchburg-ma",
+        "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0LS7CN6BT058541/?radius=6000"
+      ],
+      "keys": [
+        "[\"fitchburg, ma\",2011,15149,13980]"
       ]
     }
   ]
