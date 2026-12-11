@@ -1052,6 +1052,15 @@
       "location": "Fitchburg, MA",
       "price": 13980,
       "vin": "NM0LS7CN6BT058541"
+    },
+    {
+      "title": "2012 Ford Transit Connect XL (archived IAA auction photos — sold Nov 4, 2026)",
+      "url": "https://bid.cars/en/lot/0-46218268/2012-Ford-Transit-NM0LS6AN0CT075284",
+      "year": 2012,
+      "mileage": 45934,
+      "location": "Raleigh, NC",
+      "price": null,
+      "vin": "NM0LS6AN0CT075284"
     }
   ],
   "pinned": [],
@@ -2142,6 +2151,17 @@
       ],
       "keys": [
         "[\"fitchburg, ma\",2011,15149,13980]"
+      ]
+    },
+    {
+      "key": "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN0CT075284/2012-ford-transit-connect-xl-cargo-van-4d-pigeon-forge-tn\"]",
+      "urls": [
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN0CT075284/2012-ford-transit-connect-xl-cargo-van-4d-pigeon-forge-tn",
+        "https://bid.cars/en/lot/0-46218268/2012-Ford-Transit-NM0LS6AN0CT075284"
+      ],
+      "keys": [
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN0CT075284/2012-ford-transit-connect-xl-cargo-van-4d-pigeon-forge-tn\"]",
+        "[\"https://bid.cars/en/lot/0-46218268/2012-Ford-Transit-NM0LS6AN0CT075284\"]"
       ]
     }
   ]
