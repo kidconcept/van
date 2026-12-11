@@ -946,15 +946,6 @@
       "vin": "NM0LS7CN0DT126092"
     },
     {
-      "title": "2013 Ford Transit Connect XLT",
-      "url": "https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389",
-      "year": 2013,
-      "mileage": 39147,
-      "location": "South Beloit, IL",
-      "price": null,
-      "vin": "NM0LS7BN7DT136166"
-    },
-    {
       "title": "2013 Ford Transit Connect XL",
       "url": "https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043038512#sid=708389",
       "year": 2013,
@@ -962,15 +953,6 @@
       "location": "Hagerstown, MD",
       "price": null,
       "vin": "NM0LS7CN1DT126344"
-    },
-    {
-      "title": "2013 Ford Transit Connect XLT with Rear Door Glass Mini Cargo Van",
-      "url": "https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30",
-      "year": 2013,
-      "mileage": 39147,
-      "location": "South Beloit, IL",
-      "price": null,
-      "vin": "NM0LS7BN7DT136166"
     },
     {
       "title": "2013 Ford Transit Connect XL",
@@ -1757,6 +1739,33 @@
       "location": "Rockwall, TX",
       "price": 8219,
       "vin": "NM0LS7AN4DT167439"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT (auction; solid rear doors verified in photos)",
+      "url": "https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170",
+      "year": 2013,
+      "mileage": 39147,
+      "location": "South Beloit, IL",
+      "price": null,
+      "vin": "NM0LS7BN7DT136166"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT",
+      "url": "https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389",
+      "year": 2013,
+      "mileage": 39147,
+      "location": "South Beloit, IL",
+      "price": null,
+      "vin": "NM0LS7BN7DT136166"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT with Rear Door Glass Mini Cargo Van",
+      "url": "https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30",
+      "year": 2013,
+      "mileage": 39147,
+      "location": "South Beloit, IL",
+      "price": null,
+      "vin": "NM0LS7BN7DT136166"
     }
   ],
   "duplicate_groups": [
@@ -2157,11 +2166,13 @@
       "key": "[\"https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389\"]",
       "urls": [
         "https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389",
-        "https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30"
+        "https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30",
+        "https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170"
       ],
       "keys": [
         "[\"https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389\"]",
-        "[\"https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30\"]"
+        "[\"https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30\"]",
+        "[\"https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170\"]"
       ]
     },
     {
