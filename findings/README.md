@@ -45,3 +45,9 @@ IAA's 13,346-mile Denver salvage lot is explicitly Not Actual; one-mile Inoperab
 - AutoBidMaster confirmed full VIN NM0LS7BN0DT133867 for Copart 78301546 (Staten Island) and NM0LS7BN5DT149143 for Copart 62350186 (Seaford). Both source URLs added to their existing Trash groups; same-lot identities verified on the broker detail pages.
 - SCA independently exposed full VINs and matching IAA stock IDs: Minneapolis/St. Paul 46478627 = NM0LS7DN2CT107508; Austin/Dale 46086681 = NM0LS7DN7AT014304; Portland 45651969 = NM0KS9CN1CT081086. Added as source aliases. Austin/Dale has an explicit title conflict: IAA displays ORIGINAL (Texas), SCA detail displays Salvage Texas. Treat as unverified title status until documentation is confirmed, not a clean-title recommendation.
 - A Better Bid confirmed Copart Richmond/Sandston lot 73846246 VIN NM0KS9AN0AT022420 and the two S7B solid-door lots. Added Richmond and Seaford broker URLs; refreshed the existing Staten Island broker row to $6,385 Buy It Now while preserving its prior key. All are grouped by matching original lot ID/full VIN.
+
+## Craigslist recheck — December 11, 2026
+
+- All seven radius searches screened. Pacoima ad used 150 miles in its odometer field but stated 150k miles in the description; Rochester ad used 2 miles but indicated odometer rollover and high mileage. Excluded both.
+- Added 15 San Antonio electric-van aliases to the existing Trash group. Eight ads report 41,715 mi without VIN, seven report 41,708 mi and VIN NM0LS6BN5AT019739; both variants share Bracken Motors, identical exterior details/black wheels, white XLT electric configuration, $10,995 price and matching sale location. Preserved each original mileage and URL; no extra distinct vehicle.
+- Added older Chicago wheelchair conversion ad at $15,900/16,000 miles to the existing $15,100 Craigslist/dealer group; primary remains the current $15,100 ad. No new distinct qualifying vehicle.
