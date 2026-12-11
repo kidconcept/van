@@ -6,11 +6,19 @@ Not qualifying findings until a credible odometer under 50,000 miles is publishe
 
 | Lot | Year / location | Auction date | Evidence / blocker |
 |---|---|---|---|
-| [15266676](https://www.govplanet.com/for-sale/Vans-2011-Ford-Transit-Connect-Cargo-Van-California/15266676) | 2011, Tustin, CA | Dec 21, time TBD | Inspection report and photos coming soon; mileage and windows unverified. |
-| [16387645](https://www.govplanet.com/for-sale/Vans-2012-Ford-Transit-Connect-XLT-Cargo-Van-Ohio/16387645) | 2012, Grafton, OH | Dec 21, time TBD | Exterior photos show rear glass and solid sides; inspection details and odometer not yet published. |
+| [15266676](https://www.govplanet.com/for-sale/Vans-2011-Ford-Transit-Connect-Cargo-Van-California/15266676) | 2011, Tustin, CA | Dec 21, time TBD | Inspection report and photos coming soon; mileage unverified. IAA syndicated card exposes S7D partial VIN (original rear glass, current configuration unverified). |
+| [16387645](https://www.govplanet.com/for-sale/Vans-2012-Ford-Transit-Connect-XLT-Cargo-Van-Ohio/16387645) | 2012, Grafton, OH | Dec 21, time TBD | Exterior photos show rear glass and solid sides; IAA syndicated card exposes S7D partial VIN. Inspection details and odometer not yet published. |
 | [10695131](https://www.govplanet.com/for-sale/Vans-2013-Ford-Transit-Connect-Cargo-Van-Florida/10695131) | 2013, Ocoee, FL | Dec 17, time TBD | VIN NM0LS7CN2DT128250 (S7C), exterior photos show rear glass and solid sides; mileage field blank. |
 
 No qualifying imports yet; all six native result cards checked and remaining three ruled out by year/mileage.
 
 ### Syndicated marketplaces
 Ritchie Bros. and IronPlanet searches on December 10 displayed the same three GovPlanet pending inspection reports above; track them once by lot ID. IronPlanet also showed a 2010 Chicago IL February 9–11 card (inventory ID 16939681) with no mileage, but its source link redirects to [Odessa MO lot 16390074](https://www.rbauction.com/pdp/2010-ford-transit-connect-cargo-van/16390074), VIN NM0LS6ANXAT041432, 143,477 miles and Dec 14 closing. Recheck the original syndicated card if it persists; no import based on a mismatched landing page.
+
+## Copart — December 10, 2026
+
+The verified year/make/model search returned 130 records. Four had actual positive mileage below 50,000 and are recorded in findings (two Review, two Trash). Nine zero readings were explicitly Not Actual or Exempt; fifteen unscheduled lots below showed zero with no odometer status, not credible mileage. Revisit when assigned sale dates/odometer data; these are not zero-mile vans. Lot IDs: 50054436 (Chambersburg PA), 56815636 (Houston TX), 62055686 (Chicago South IL), 62969086 (San Diego CA), 64099166 (Eugene OR), 66642005 (Houston East TX), 71270366 (Sacramento CA), 71669486 (Billings MT), 74067146 (Colorado Springs CO), 76800016 (Minneapolis North MN), 78706856 (Tampa North FL), 79052396 (St. Louis MO), 80263616 (Washington DC), 80389036 (Van Nuys CA), 98481805 (Newburgh NY). Use native Copart exact-model/year filters to recheck by lot number; filter results must expose upcoming lots.
+
+## IAA — December 10, 2026
+
+[Anchorage AK stock 46817686](https://www.iaai.com/VehicleDetail/47318561~US), 2010 XLT S6B, left-side collision, no mileage or auction date displayed; recheck. IAA syndicates the same GovPlanet three pending lots via Ritchie Bros.; do not duplicate them. Explicit Not Actual or Inoperable Digital Dash readings are not verified miles.

@@ -145,15 +145,6 @@
       "vin": "NM0LS7CN0DT126092"
     },
     {
-      "title": "2013 Ford Transit Connect Cargo Van (auction bid)",
-      "url": "https://abetter.bid/en/1078301545-2013-ford-transit_connect",
-      "year": 2013,
-      "mileage": 41412,
-      "location": "Staten Island, NY",
-      "price": 6400,
-      "vin": null
-    },
-    {
       "title": "2013 Ford Transit Connect XLT Wagon Premium",
       "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN7DT151059/2013-ford-transit-connect-xlt-wagon-premium-kansas-city-mo",
       "year": 2013,
@@ -1079,6 +1070,96 @@
       "location": "Morgantown, WV",
       "price": 1750,
       "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect XL window van (auction; salvage title; front end damage; rear glass)",
+      "url": "https://www.copart.com/lot/73846246/salvage-2010-ford-transit-connect-xl-va-richmond",
+      "year": 2010,
+      "mileage": 36480,
+      "location": "Richmond, VA",
+      "price": null,
+      "vin": "NM0KS9AN0AT022420"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT wagon (upcoming auction; salvage; front end damage; rear glass)",
+      "url": "https://www.copart.com/lot/82351474/salvage-2013-ford-transit-connect-xlt-de-seaford",
+      "year": 2013,
+      "mileage": 49659,
+      "location": "Seaford, DE",
+      "price": null,
+      "vin": null
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT (auction; $5,900 Buy Now; clear title; right-rear damage; stationary)",
+      "url": "https://www.iaai.com/VehicleDetail/46979006~US",
+      "year": 2012,
+      "mileage": 12125,
+      "location": "Minneapolis/St. Paul, MN",
+      "price": 5900,
+      "vin": "NM0LS7DN2CT107508"
+    },
+    {
+      "title": "2010 Ford Transit Connect XL wagon (upcoming auction; normal wear; title pending; no photos yet)",
+      "url": "https://www.iaai.com/VehicleDetail/47329313~US",
+      "year": 2010,
+      "mileage": 38753,
+      "location": "Detroit, MI",
+      "price": null,
+      "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT (upcoming auction; title conflict Original vs Salvage; front-end collision; Run & Drive)",
+      "url": "https://www.iaai.com/VehicleDetail/46586288~US",
+      "year": 2010,
+      "mileage": 32330,
+      "location": "Austin, TX",
+      "price": null,
+      "vin": "NM0LS7DN7AT014304"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Premium wagon (upcoming auction; right-front collision; title pending)",
+      "url": "https://www.iaai.com/VehicleDetail/46150524~US",
+      "year": 2012,
+      "mileage": 30213,
+      "location": "Portland, OR",
+      "price": null,
+      "vin": "NM0KS9CN1CT081086"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT (auction; $5,900 Buy Now; clear title; right-rear damage; stationary)",
+      "url": "https://sca.auction/en/1025352731-2012-ford-transit_connect",
+      "year": 2012,
+      "mileage": 12125,
+      "location": "Saint Paul, MN",
+      "price": 5900,
+      "vin": "NM0LS7DN2CT107508"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT (upcoming auction; SCA reports salvage title, IAA lists original; front end damage)",
+      "url": "https://sca.auction/en/1019358133-2010-ford-transit_connect",
+      "year": 2010,
+      "mileage": 32330,
+      "location": "Dale, TX",
+      "price": null,
+      "vin": "NM0LS7DN7AT014304"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Premium wagon (upcoming auction; right-front collision; title pending)",
+      "url": "https://sca.auction/en/1043450308-2012-ford-transit_connect",
+      "year": 2012,
+      "mileage": 30213,
+      "location": "Portland, OR",
+      "price": null,
+      "vin": "NM0KS9CN1CT081086"
+    },
+    {
+      "title": "2010 Ford Transit Connect XL window van (auction; salvage title; front end damage; rear glass)",
+      "url": "https://abetter.bid/en/1073846245-2010-ford-transit_connect",
+      "year": 2010,
+      "mileage": 36480,
+      "location": "Sandston, VA",
+      "price": null,
+      "vin": "NM0KS9AN0AT022420"
     }
   ],
   "pinned": [],
@@ -1784,6 +1865,60 @@
       "location": "South Beloit, IL",
       "price": null,
       "vin": "NM0LS7BN7DT136166"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT (auction; front end damage; solid rear doors verified)",
+      "url": "https://www.copart.com/lot/62350186/clean-title-2013-ford-transit-connect-xlt-de-seaford",
+      "year": 2013,
+      "mileage": 42954,
+      "location": "Seaford, DE",
+      "price": null,
+      "vin": "NM0LS7BN5DT149143"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT (auction — $6,385 Buy It Now; rear end damage; solid rear doors verified)",
+      "url": "https://www.copart.com/lot/78301546/clean-title-2013-ford-transit-connect-xlt-ny-newburgh",
+      "year": 2013,
+      "mileage": 41412,
+      "location": "Staten Island, NY",
+      "price": 6385,
+      "vin": "NM0LS7BN0DT133867"
+    },
+    {
+      "title": "2013 Ford Transit Connect cargo van (auction — $6,385 Buy It Now; solid rear doors)",
+      "url": "https://abetter.bid/en/1078301545-2013-ford-transit_connect",
+      "year": 2013,
+      "mileage": 41412,
+      "location": "Staten Island, NY",
+      "price": 6385,
+      "vin": "NM0LS7BN0DT133867"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT (auction — $6,385 Buy It Now; rear end damage; solid rear doors verified)",
+      "url": "https://www.autobidmaster.com/en/search/lot/78301546/copart-2013-ford-transit-connect-certificate-of-title-newburgh-ny/#searchHash=dd23dd190bf4c6fa1c0d1c6172b6e2731",
+      "year": 2013,
+      "mileage": 41412,
+      "location": "Staten Island, NY",
+      "price": 6385,
+      "vin": "NM0LS7BN0DT133867"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT (auction; front end damage; solid rear doors verified)",
+      "url": "https://www.autobidmaster.com/en/search/lot/62350186/copart-2013-ford-transit-connect-certificate-of-title-seaford-de/#searchHash=dd23dd190bf4c6fa1c0d1c6172b6e2731",
+      "year": 2013,
+      "mileage": 42954,
+      "location": "Seaford, DE",
+      "price": null,
+      "vin": "NM0LS7BN5DT149143"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT (auction; front end damage; solid rear doors verified)",
+      "url": "https://abetter.bid/en/1062350185-2013-ford-transit_connect",
+      "year": 2013,
+      "mileage": 42954,
+      "location": "Seaford, DE",
+      "price": null,
+      "vin": "NM0LS7BN5DT149143"
     }
   ],
   "duplicate_groups": [
@@ -2223,6 +2358,75 @@
       ],
       "keys": [
         "[\"morgantown, wv\",2010,36338,1750]"
+      ]
+    },
+    {
+      "key": "[\"staten island, ny\",2013,41412,6400]",
+      "urls": [
+        "https://www.copart.com/lot/78301546/clean-title-2013-ford-transit-connect-xlt-ny-newburgh",
+        "https://abetter.bid/en/1078301545-2013-ford-transit_connect",
+        "https://www.autobidmaster.com/en/search/lot/78301546/copart-2013-ford-transit-connect-certificate-of-title-newburgh-ny/#searchHash=dd23dd190bf4c6fa1c0d1c6172b6e2731"
+      ],
+      "keys": [
+        "[\"staten island, ny\",2013,41412,6400]",
+        "[\"staten island, ny\",2013,41412,6385]"
+      ]
+    },
+    {
+      "key": "[\"https://www.copart.com/lot/62350186/clean-title-2013-ford-transit-connect-xlt-de-seaford\"]",
+      "urls": [
+        "https://www.copart.com/lot/62350186/clean-title-2013-ford-transit-connect-xlt-de-seaford",
+        "https://www.autobidmaster.com/en/search/lot/62350186/copart-2013-ford-transit-connect-certificate-of-title-seaford-de/#searchHash=dd23dd190bf4c6fa1c0d1c6172b6e2731",
+        "https://abetter.bid/en/1062350185-2013-ford-transit_connect"
+      ],
+      "keys": [
+        "[\"https://www.copart.com/lot/62350186/clean-title-2013-ford-transit-connect-xlt-de-seaford\"]",
+        "[\"https://www.autobidmaster.com/en/search/lot/62350186/copart-2013-ford-transit-connect-certificate-of-title-seaford-de/#searchHash=dd23dd190bf4c6fa1c0d1c6172b6e2731\"]",
+        "[\"https://abetter.bid/en/1062350185-2013-ford-transit_connect\"]"
+      ]
+    },
+    {
+      "key": "[\"minneapolis/st. paul, mn\",2012,12125,5900]",
+      "urls": [
+        "https://www.iaai.com/VehicleDetail/46979006~US",
+        "https://sca.auction/en/1025352731-2012-ford-transit_connect"
+      ],
+      "keys": [
+        "[\"minneapolis/st. paul, mn\",2012,12125,5900]",
+        "[\"saint paul, mn\",2012,12125,5900]"
+      ]
+    },
+    {
+      "key": "[\"https://www.iaai.com/VehicleDetail/46586288~US\"]",
+      "urls": [
+        "https://www.iaai.com/VehicleDetail/46586288~US",
+        "https://sca.auction/en/1019358133-2010-ford-transit_connect"
+      ],
+      "keys": [
+        "[\"https://www.iaai.com/VehicleDetail/46586288~US\"]",
+        "[\"https://sca.auction/en/1019358133-2010-ford-transit_connect\"]"
+      ]
+    },
+    {
+      "key": "[\"https://www.iaai.com/VehicleDetail/46150524~US\"]",
+      "urls": [
+        "https://www.iaai.com/VehicleDetail/46150524~US",
+        "https://sca.auction/en/1043450308-2012-ford-transit_connect"
+      ],
+      "keys": [
+        "[\"https://www.iaai.com/VehicleDetail/46150524~US\"]",
+        "[\"https://sca.auction/en/1043450308-2012-ford-transit_connect\"]"
+      ]
+    },
+    {
+      "key": "[\"https://www.copart.com/lot/73846246/salvage-2010-ford-transit-connect-xl-va-richmond\"]",
+      "urls": [
+        "https://www.copart.com/lot/73846246/salvage-2010-ford-transit-connect-xl-va-richmond",
+        "https://abetter.bid/en/1073846245-2010-ford-transit_connect"
+      ],
+      "keys": [
+        "[\"https://www.copart.com/lot/73846246/salvage-2010-ford-transit-connect-xl-va-richmond\"]",
+        "[\"https://abetter.bid/en/1073846245-2010-ford-transit_connect\"]"
       ]
     }
   ]

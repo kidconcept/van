@@ -25,3 +25,23 @@ Both complete listing groups were restored to Review. Nine existing solid-rear-d
 
 - [GovDeals lot 7396-5102](https://www.govdeals.com/en/asset/5102/7396), [GovAuctions alternate](https://govauctions.app/auction/2010-ford-transit-connect-20-west-virginia-govdeals-5102-7396): 2010 white cargo van, 36,338 miles (accurate as visually inspected), $1,750 **current bid**, plus 5% buyer's premium and applicable taxes, closes Dec 17 at 9 AM Eastern. Rear and sliding-door windows verified in photos; right rear glass broken out and covered by board, left rear glass intact. Runs/drives with jump, bad ABS module/ABS light, patched rocker panels, rear bumper removed. Retain in Review as rear-glass configuration, not a recommendation to purchase without inspection.
 - Seller lists VIN NM0L56BN4AT021899, which fails the VIN check digit. NM0LS6BN4AT021899 would pass and agree with the S6B original glass configuration, but do not silently correct; VIN left unset pending physical VIN verification.
+
+## Copart low-mileage audit — December 10, 2026
+
+Four actual-odometer lots below 50,000 miles, all with masked VINs (full VIN unset):
+- [Richmond VA lot 73846246](https://www.copart.com/lot/73846246/salvage-2010-ford-transit-connect-xl-va-richmond): 2010 XL, 36,480 mi, silver, S9A, actual rear glass in photo, salvage title, front-end damage, Run and Drive, Dec 16 noon Eastern, no bids at observation. Review.
+- [Seaford DE lot 82351474](https://www.copart.com/lot/82351474/salvage-2013-ford-transit-connect-xlt-de-seaford): 2013 XLT S9B wagon, 49,659 mi, white, gas, salvage certificate, front-end/minor dents, Run and Drive, upcoming unscheduled and not yet eligible to bid. Review.
+- [Seaford DE lot 62350186](https://www.copart.com/lot/62350186/clean-title-2013-ford-transit-connect-xlt-de-seaford): 2013 XLT S7B, 42,954 mi, front-end damage on search card, clean title, actual rear gallery photo shows solid doors. Trash.
+- [Staten Island NY lot 78301546](https://www.copart.com/lot/78301546/clean-title-2013-ford-transit-connect-xlt-ny-newburgh): 2013 XLT S7B, 41,412 mi, gas, rear-end damage, title absent, Run and Drive; sale yard Newburgh but actual sublot Staten Island. $1,100 current bid; $6,385 Buy It Now. Solid rear doors in photo; merged existing A Better Bid record and moved both to Trash.
+
+## IAA low-mileage audit — December 10, 2026
+
+Four US lots with verified Actual odometers and gasoline engines, masked VIN body codes visible (do not store partial VIN):
+- [Minneapolis/St. Paul MN stock 46478627](https://www.iaai.com/VehicleDetail/46979006~US): 2012 white XLT cargo S7D, 12,125 mi, clear MN title, right-rear damage, stationary, keys, airbag intact, $5,900 Buy Now, sale Dec 16 9:30 AM CT. Original S7D rear-glass configuration; inspect rear damage before purchase.
+- [Detroit MI stock 46828409](https://www.iaai.com/VehicleDetail/47329313~US): 2010 white XL wagon S9A, 38,753 mi, normal wear, Run & Drive, title pending, not ready for sale, no images yet. Original window-van configuration inferred from partial VIN/body style, verify rear photos when posted.
+- [Austin TX stock 46086681](https://www.iaai.com/VehicleDetail/46586288~US): 2010 white XLT cargo S7D, 32,330 mi, original TX title, visible front-end collision, Run & Drive, no sale assigned.
+- [Portland OR stock 45651969](https://www.iaai.com/VehicleDetail/46150524~US): 2012 blue XLT Premium wagon S9C, 30,213 mi, rear glass visible, right-front collision, title pending, Run & Drive, no sale assigned.
+IAA's 13,346-mile Denver salvage lot is explicitly Not Actual; one-mile Inoperable Digital Dash lots are not credible mileage.
+- AutoBidMaster confirmed full VIN NM0LS7BN0DT133867 for Copart 78301546 (Staten Island) and NM0LS7BN5DT149143 for Copart 62350186 (Seaford). Both source URLs added to their existing Trash groups; same-lot identities verified on the broker detail pages.
+- SCA independently exposed full VINs and matching IAA stock IDs: Minneapolis/St. Paul 46478627 = NM0LS7DN2CT107508; Austin/Dale 46086681 = NM0LS7DN7AT014304; Portland 45651969 = NM0KS9CN1CT081086. Added as source aliases. Austin/Dale has an explicit title conflict: IAA displays ORIGINAL (Texas), SCA detail displays Salvage Texas. Treat as unverified title status until documentation is confirmed, not a clean-title recommendation.
+- A Better Bid confirmed Copart Richmond/Sandston lot 73846246 VIN NM0KS9AN0AT022420 and the two S7B solid-door lots. Added Richmond and Seaford broker URLs; refreshed the existing Staten Island broker row to $6,385 Buy It Now while preserving its prior key. All are grouped by matching original lot ID/full VIN.
