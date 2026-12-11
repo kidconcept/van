@@ -11,3 +11,6 @@ Not qualifying findings until a credible odometer under 50,000 miles is publishe
 | [10695131](https://www.govplanet.com/for-sale/Vans-2013-Ford-Transit-Connect-Cargo-Van-Florida/10695131) | 2013, Ocoee, FL | Dec 17, time TBD | VIN NM0LS7CN2DT128250 (S7C), exterior photos show rear glass and solid sides; mileage field blank. |
 
 No qualifying imports yet; all six native result cards checked and remaining three ruled out by year/mileage.
+
+### Syndicated marketplaces
+Ritchie Bros. and IronPlanet searches on December 10 displayed the same three GovPlanet pending inspection reports above; track them once by lot ID. IronPlanet also showed a 2010 Chicago IL February 9–11 card (inventory ID 16939681) with no mileage, but its source link redirects to [Odessa MO lot 16390074](https://www.rbauction.com/pdp/2010-ford-transit-connect-cargo-van/16390074), VIN NM0LS6ANXAT041432, 143,477 miles and Dec 14 closing. Recheck the original syndicated card if it persists; no import based on a mismatched landing page.

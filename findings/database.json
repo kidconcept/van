@@ -1061,6 +1061,24 @@
       "location": "Chicago, IL",
       "price": 17000,
       "vin": "NM0KS9BN3AT030431"
+    },
+    {
+      "title": "2010 Ford Transit Connect 2.0 (auction — current bid; broken right rear glass, ABS fault, patched rockers, no rear bumper)",
+      "url": "https://www.govdeals.com/en/asset/5102/7396",
+      "year": 2010,
+      "mileage": 36338,
+      "location": "Morgantown, WV",
+      "price": 1750,
+      "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect 2.0 (auction — current bid; broken right rear glass, ABS fault, patched rockers, no rear bumper)",
+      "url": "https://govauctions.app/auction/2010-ford-transit-connect-20-west-virginia-govdeals-5102-7396",
+      "year": 2010,
+      "mileage": 36338,
+      "location": "Morgantown, WV",
+      "price": 1750,
+      "vin": null
     }
   ],
   "pinned": [],
@@ -2195,6 +2213,16 @@
       "keys": [
         "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN0CT075284/2012-ford-transit-connect-xl-cargo-van-4d-pigeon-forge-tn\"]",
         "[\"https://bid.cars/en/lot/0-46218268/2012-Ford-Transit-NM0LS6AN0CT075284\"]"
+      ]
+    },
+    {
+      "key": "[\"morgantown, wv\",2010,36338,1750]",
+      "urls": [
+        "https://www.govdeals.com/en/asset/5102/7396",
+        "https://govauctions.app/auction/2010-ford-transit-connect-20-west-virginia-govdeals-5102-7396"
+      ],
+      "keys": [
+        "[\"morgantown, wv\",2010,36338,1750]"
       ]
     }
   ]
