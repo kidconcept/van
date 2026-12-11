@@ -1061,6 +1061,24 @@
       "location": "Raleigh, NC",
       "price": null,
       "vin": "NM0LS6AN0CT075284"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT w/Handicap Ramp",
+      "url": "https://fengauto.com/ford-and-lincoln#3c03c114-ca3a-44df-a028-83e4cf4bff8f",
+      "year": 2010,
+      "mileage": 15281,
+      "location": "Chicago, IL",
+      "price": 17000,
+      "vin": "NM0KS9BN3AT030431"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://offerup.com/item/detail/83b6530a-860d-3438-be95-81b069c5e0ba",
+      "year": 2010,
+      "mileage": 15281,
+      "location": "Chicago, IL",
+      "price": 17000,
+      "vin": "NM0KS9BN3AT030431"
     }
   ],
   "pinned": [],
@@ -2123,12 +2141,16 @@
     {
       "key": "[\"chicago, il\",2010,15281,17000]",
       "urls": [
+        "https://www.craigslist.org/view/d/chicago-2010-ford-transit-connect-low/8WFH2GtkTpFApvTT1y7rEK",
+        "https://fengauto.com/ford-and-lincoln#3c03c114-ca3a-44df-a028-83e4cf4bff8f",
+        "https://offerup.com/item/detail/83b6530a-860d-3438-be95-81b069c5e0ba",
         "https://www.carsforsale.com/vehicle/details/132406592",
         "https://www.kbb.com/cars-for-sale/vehicle/793902338?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
         "https://www.autotrader.com/cars-for-sale/vehicle/793902338?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing"
       ],
       "keys": [
-        "[\"chicago, il\",2010,15281,17000]"
+        "[\"chicago, il\",2010,15281,17000]",
+        "[\"chicago, il\",2010,16000,15100]"
       ]
     },
     {

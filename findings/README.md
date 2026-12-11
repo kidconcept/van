@@ -12,3 +12,9 @@ Reviewed all 11 previously trashed distinct vehicles (56 source listings) agains
 - [2011 XL, Fitchburg, MA](https://www.edmunds.com/used-ford-transit-connect-fitchburg-ma/), VIN NM0LS7CN6BT058541: listed with rear glass, consistent with the Ford S7C factory code.
 
 Both complete listing groups were restored to Review. Nine existing solid-rear-door groups remain in Trash; the 2013 Rockwall, TX XL (NM0LS7AN4DT167439, S7A) was moved there. CNG/electric groups remain excluded, independent of their window configuration. See [the VIN guidelines](../AGENTS.md#window-configuration-and-fuel-type-review).
+
+## Chicago 2010 XLT price and duplicate review — December 11, 2026
+
+- [Craigslist owner ad](https://www.craigslist.org/view/d/chicago-2010-ford-transit-connect-low/8WFH2GtkTpFApvTT1y7rEK), post 8013619392: live asking price $15,100, advertised 16,000 miles, red, clean title, wheelchair-accessible rear-entry ramp. VIN not published.
+- [Feng Auto Sales](https://fengauto.com/ford-and-lincoln#3c03c114-ca3a-44df-a028-83e4cf4bff8f) and [OfferUp dealer listing](https://offerup.com/item/detail/83b6530a-860d-3438-be95-81b069c5e0ba): both live at $17,000 and 15,281 miles, VIN NM0KS9BN3AT030431. Dealer listings describe the wheelchair ramp, red paint, and clean title.
+- Compared the Craigslist and dealer photographs: distinctive matching chrome wheels, body color and trim, lowered gray carpeted wheelchair floor and rear ramp. High-confidence same-vehicle match despite 719-mile and $1,900 discrepancies; the Craigslist VIN and seller's ownership have not been independently confirmed. Merged the two groups, retained original observations and stable dealer group key, and made the lower currently advertised Craigslist price primary. Confirm seller, VIN and final price before purchase.
