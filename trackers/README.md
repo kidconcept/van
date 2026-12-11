@@ -1,6 +1,6 @@
 # Trackers
 
-69 sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. [Source registry](sources.csv). The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; historical unverified outcomes are blank (Unknown). Earlier indexed-search runs are not proof of live inventory coverage. The documented partial Craigslist native search on December 9 is recorded as failed.
+68 sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. [Source registry](sources.csv). The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; historical unverified outcomes are blank (Unknown). Earlier indexed-search runs are not proof of live inventory coverage. Craigslist is covered by seven overlapping 1,000-mile searches; individual regional trackers are retired.
 
 ## Native search workflow
 
@@ -36,11 +36,11 @@ python scripts/mark_tracker_checked.py ksl --status complete --reason "Native in
 python scripts/mark_tracker_checked.py offerup --status failed --reason "Login required; inventory inaccessible"
 ```
 
-Both outcomes replace all three fields. The default timestamp is now in UTC; `--checked-at` accepts an ISO timestamp with a timezone, or a historical date. Commit the updated registry to share outcomes across devices. For Craigslist use the regional run command below instead of marking the parent independently.
+Both outcomes replace all three fields. The default timestamp is now in UTC; `--checked-at` accepts an ISO timestamp with a timezone, or a historical date. Commit the updated registry to share outcomes across devices. Record each of the seven Craigslist radius trackers independently by its stable ID.
 
-**Scope:** Native URLs and manual instructions are not automated adapters. KSL and CarsForSale filter URLs were generated through live controls; other parameterized dealer links and Craigslist regional links require validation when opened. Other sites use their own model inventory/search entry points and may require manual filters or login. Some entry points could not be accessed during the audit, as noted per source. Do not infer zero inventory from an error or external search result. Existing prior discovery statuses and check dates are historical.
+**Scope:** Native URLs and manual instructions are not automated adapters. KSL and CarsForSale filter URLs were generated through live controls; other parameterized dealer links require validation when opened. Other sites use their own model inventory/search entry points and may require manual filters or login. Some entry points could not be accessed during the audit, as noted per source. Do not infer zero inventory from an error or external search result. Existing prior discovery statuses and check dates are historical.
 
-[Craigslist regional tracker](craigslist.md) — 412 native regional search links. The [seven Craigslist radius trackers](craigslist.md#broad-radius-trackers) are separate, overlapping native inventory searches.
+[Craigslist coverage](craigslist.md#broad-radius-trackers) — seven active overlapping native inventory searches.
 
 
 ## Private-party
@@ -48,8 +48,7 @@ Both outcomes replace all three fields. The default timestamp is now in UTC; `--
 | Tracker | Native search procedure |
 |---|---|
 | [Facebook Marketplace](https://www.facebook.com/marketplace/) | Close initial login modal if dismissible, click Search Marketplace, type Ford Transit Connect and press Enter. Public keyword results can render, but regional vehicle filters may require sign-in. Use authenticated native regional searches when available; verify year, mileage and all markets. |
-| [Craigslist](https://kidconcept.github.io/van/trackers/craigslist.html) | Native per-region car/truck search links; 412 mainland US and Alaska markets, query and numeric year/mileage filters; manual inspection only without permission for automation. |
-| [Craigslist — seven radius trackers](craigslist.md#broad-radius-trackers) | Native 1,000-mile searches at Sacramento, Salt Lake City, Dallas, Minneapolis, Atlanta, Philadelphia and Anchorage. Verify each search independently; deduplicate the overlapping listings and retain the regional tracker status separately. |
+| [Craigslist — seven radius trackers](craigslist.md#broad-radius-trackers) | Native 1,000-mile searches at Sacramento, Salt Lake City, Dallas, Minneapolis, Atlanta, Philadelphia and Anchorage. Verify each search independently; deduplicate overlapping listings and record its individual outcome. Do not run the retired per-market tracker. |
 | [OfferUp](https://offerup.com/) | Native search requires login per OfferUp support; search Ford Transit Connect in Cars & Trucks across regional markets; verify year and odometer in description (structured mileage may be inaccurate). Location control can fail with a client-side application error after hydration; if persistent after one reload, record failed rather than assuming nationwide coverage. |
 | [eBay Motors](https://www.ebay.com/b/Ford-Transit-Connect-Cars/6001/bn_24014322) | Model-specific Motors inventory; select all 2010–2013 model years and mileage range, include auction and fixed-price; check individual odometers. |
 | [PrivateAuto](https://privateauto.com/buy/) | Native All Locations inventory. Open Make and model, click Ford, check Transit Connect, click Apply and wait for model results. Open Filters, set Min year 2010, Max year 2013 and Max miles 49999, click Apply; wait for settled result count or explicit No Results. Reopen filters to verify values. URL does not retain selections; repeat these native controls on future runs. |

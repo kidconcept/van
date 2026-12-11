@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.mark_tracker_checked import CHECK_FIELDS, mark_checked, check_time
-from scripts.craigslist_tracker import FIELDS, record_run
+from urllib.parse import urlparse, parse_qs
 
 
 def write(path, fields, rows):
@@ -24,15 +24,9 @@ class TrackerOutcomes(unittest.TestCase):
         self.temp = TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.sources = Path(self.temp.name) / "sources.csv"
-        self.regions = Path(self.temp.name) / "regions.csv"
         write(self.sources, ("id", "homepage", *CHECK_FIELDS), [
             {"id": "ksl", "homepage": "https://example.com/ksl", "last_checked": "2026-12-09"},
-            {"id": "craigslist", "homepage": "https://example.com/cl", "last_checked": "2026-12-09"}
-        ])
-        self.urls = ["https://www.craigslist.org/area/auburn", "https://www.craigslist.org/area/bham"]
-        write(self.regions, FIELDS, [
-            {"state": "Alabama", "region": city, "url": url, "last_checked": "2026-12-09"}
-            for city, url in zip(("auburn", "birmingham"), self.urls)
+            {"id": "craigslist-radius-sacramento", "homepage": "https://example.com/cl", "last_checked": "2026-12-09"}
         ])
 
     def test_latest_outcome_replaces_previous(self):
@@ -56,31 +50,29 @@ class TrackerOutcomes(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_time("2026-12-10T04:00:00")
 
-    def test_partial_region_run_preserves_omitted_rows(self):
-        record_run(self.regions, [{"url": self.urls[0], "status": "complete", "reason": "Zero matches"}],
-                   "2026-12-10T03:00:00Z", self.sources)
-        first, second = read(self.regions)
-        self.assertEqual(first["last_check_status"], "complete")
-        self.assertEqual(second["last_check_status"], "")
-        self.assertEqual(second["last_checked"], "2026-12-09")
-        parent = read(self.sources)[1]
-        self.assertEqual(parent["last_check_status"], "failed")
-        self.assertIn("1 not checked", parent["last_check_reason"])
+    def test_seven_active_craigslist_radius_trackers(self):
+        registry = Path(__file__).resolve().parents[1] / "trackers/sources.csv"
+        rows = [r for r in read(registry) if r["id"].startswith("craigslist")]
+        self.assertEqual({r["id"] for r in rows}, {
+            "craigslist-radius-sacramento", "craigslist-radius-saltlakecity",
+            "craigslist-radius-dallas", "craigslist-radius-minneapolis",
+            "craigslist-radius-atlanta", "craigslist-radius-philadelphia",
+            "craigslist-radius-anchorage",
+        })
+        self.assertEqual(len(rows), 7)
+        for row in rows:
+            url = urlparse(row["homepage"])
+            query = parse_qs(url.query)
+            self.assertEqual(url.hostname, "www.craigslist.org")
+            self.assertEqual(query["radius"], ["1000"])
+            self.assertEqual(query["min_auto_year"], ["2010"])
+            self.assertEqual(query["max_auto_year"], ["2013"])
+            self.assertEqual(query["max_auto_miles"], ["49999"])
+            self.assertEqual(query["query"], ["Ford Transit Connect"])
+            self.assertTrue(query["postal"][0])
 
-    def test_full_run_with_failure_then_success(self):
-        run = [{"url": self.urls[0], "status": "complete", "reason": "Zero matches"},
-               {"url": self.urls[1], "status": "failed", "reason": "Timeout"}]
-        record_run(self.regions, run, None, self.sources)
-        self.assertEqual(read(self.sources)[1]["last_check_status"], "failed")
-        self.assertEqual(read(self.regions)[1]["last_check_status"], "failed")
-        run[1].update(status="complete", reason="Fully inspected")
-        record_run(self.regions, run, None, self.sources)
-        self.assertEqual(read(self.sources)[1]["last_check_status"], "complete")
-        self.assertIn("2/2 regions complete", read(self.sources)[1]["last_check_reason"])
-
-    def test_invalid_manifest_does_not_mutate(self):
-        before = self.regions.read_bytes(), self.sources.read_bytes()
-        for run in [[{"url": "unknown", "status": "complete", "reason": "Done"}], [self.urls[0], self.urls[0]]]:
-            with self.assertRaises(ValueError):
-                record_run(self.regions, run, None, self.sources)
-            self.assertEqual((self.regions.read_bytes(), self.sources.read_bytes()), before)
+    def test_radius_checks_are_independent(self):
+        mark_checked(self.sources, "craigslist-radius-sacramento", None, "complete", "Zero matches")
+        first, second = read(self.sources)
+        self.assertEqual(first["last_check_status"], "")
+        self.assertEqual(second["last_check_status"], "complete")

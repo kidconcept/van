@@ -33,6 +33,10 @@ Read [the tracker workflow](trackers/README.md) before running any vehicle searc
 - Record exact-year upcoming lots with unpublished mileage in [pending auction leads](trackers/pending-auctions.md) instead of importing invented mileage. Revisit before their auction dates; log confirmed rejections or import verified qualifying lots. If a significant set of exact-year candidates cannot yet be meaningfully screened, leave the check failed and explain the pending inspection reports.
 - Search results can briefly show unfiltered inventory during hydration, particularly GovPlanet/IronPlanet. Verify the settled query, year bucket and total before screening. Shared marketplaces may return the same underlying lot ID; audit aliases and VINs before recording distinct vehicles.
 
+## Craigslist coverage
+
+- Run only the seven active native 1,000-mile Craigslist radius trackers in [the coverage guide](trackers/craigslist.md#broad-radius-trackers); mark each outcome independently. Do not recreate or run the retired 412-market regional tracker. Deduplicate overlap and preserve existing Craigslist findings. Broad radius completion does not guarantee all ads are included.
+
 ## Mandatory duplicate audit before each tracker batch
 
 - Review the complete latest database, not only the new rows. Match known VINs first (case-insensitive, from the optional `vin` field or embedded in URLs), then exact year/location/odometer, then near matches. A missing price, changed price, changed URL, or a neighboring city name must never be treated as proof that a vehicle is new.
