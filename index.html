@@ -18,6 +18,13 @@
     .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;}
     table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;}
     #vans-table{min-width:690px;}
+    #vans-table[data-folder=pinned]{min-width:980px;}
+    [data-pinned-only][hidden]{display:none;}
+    .final-price{display:flex;align-items:center;gap:4px;white-space:nowrap;}
+    .final-price input{width:106px;max-width:100%;font:inherit;font-variant-numeric:tabular-nums;padding:5px 7px;border:1px solid var(--line);border-radius:5px;color:var(--ink);background:var(--bg);text-align:right;}
+    .final-price input:focus-visible{outline:2px solid var(--link);outline-offset:2px;}
+    .drive-distance{white-space:nowrap;}
+    .distance-edit{display:block;margin-top:5px;}
     .subtabs{display:flex;gap:16px;margin:0 0 16px;flex-wrap:wrap;}
     .subtabs button,.action{font:inherit;background:none;border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:6px 10px;cursor:pointer;}
     .subtabs button[aria-pressed=true]{background:var(--hover);border-color:var(--muted);font-weight:650;}
@@ -61,7 +68,7 @@
     <div id="save-message" role="status" aria-live="polite"></div>
     <div class="table-wrap">
       <table id="vans-table">
-        <thead><tr><th aria-sort="none"><button type="button" data-van-sort="title">Title <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="none"><button type="button" data-van-sort="year">Year <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="ascending"><button type="button" data-van-sort="mileage">Mileage <span aria-hidden="true">↑</span></button></th><th aria-sort="none"><button type="button" data-van-sort="location">Location <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="none"><button type="button" data-van-sort="price">Price <span aria-hidden="true">↕</span></button></th><th>Actions</th></tr></thead>
+        <thead><tr><th aria-sort="none"><button type="button" data-van-sort="title">Title <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="none"><button type="button" data-van-sort="year">Year <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="ascending"><button type="button" data-van-sort="mileage">Mileage <span aria-hidden="true">↑</span></button></th><th aria-sort="none"><button type="button" data-van-sort="location">Location <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="none"><button type="button" data-van-sort="price">Price <span aria-hidden="true">↕</span></button></th><th class="number" data-pinned-only hidden aria-sort="none"><button type="button" data-van-sort="finalPrice" title="Total out-the-door price in USD">Out-the-door price <span aria-hidden="true">↕</span></button></th><th class="number" data-pinned-only hidden aria-sort="none"><button type="button" data-van-sort="drivingMiles" title="One-way driving distance from the listing location to Santa Cruz, CA">Distance to Santa Cruz <span aria-hidden="true">↕</span></button></th><th>Actions</th></tr></thead>
         <tbody><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
       </table>
     </div>
@@ -75,7 +82,7 @@
     </div>
   </section>
 </main>
-<script src="vans.js?v=reviewed-duplicates-1"></script>
+<script src="vans.js?v=pinned-purchase-details-1"></script>
 <script src="trackers/status.js"></script>
 <script>
   const tabs = [...document.querySelectorAll('[role=tab]')];
@@ -123,11 +130,17 @@
   const intFmt = new Intl.NumberFormat('en-US');
   const priceFmt = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
   let database={review:[],pinned:[],trash:[]}, folder='review', loaded=false, dispositions={};
+  let pinnedDetails={}, distanceEstimates={};
   const status=document.getElementById('save-message');
   const folderButtons=[...document.querySelectorAll('[data-folder]')];
   folderButtons.forEach(btn=>btn.addEventListener('click',()=>{
     folder=btn.dataset.folder;
     folderButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+    if(folder!=='pinned'&&['finalPrice','drivingMiles'].includes(vanSort)){
+      vanSort='mileage';vanAscending=true;
+    }
+    updatePinnedColumns();
+    updateVanSortHeaders();
     if(loaded)renderVans();
   }));
   function actionButton(label,action,group){
@@ -136,18 +149,6 @@
     b.addEventListener('click',()=>perform(action,group));return b;
   }
   let vanSort='mileage', vanAscending=true;
-  function sortVanGroups(vans,key,ascending){
-    const numeric=['year','mileage','price'].includes(key);
-    return [...vans].sort((a,b)=>{
-      const value=row=>numeric?number(row[key]):key==='location'?locationText(row.location):clean(row[key]);
-      const av=value(a.row),bv=value(b.row);
-      const aMissing=av===null||av==='', bMissing=bv===null||bv==='';
-      if(aMissing!==bMissing)return aMissing?1:-1;
-      if(aMissing)return 0;
-      const cmp=numeric?av-bv:av.localeCompare(bv,undefined,{sensitivity:'base',numeric:true});
-      return (ascending?1:-1)*cmp;
-    });
-  }
   const vanSortButtons=[...document.querySelectorAll('[data-van-sort]')];
   for(const btn of vanSortButtons){
     btn.addEventListener('click',()=>{
@@ -165,12 +166,66 @@
       btn.querySelector('span').textContent=active?(vanAscending?'↑':'↓'):'↕';
     }
   }
+  function vanColumnCount(){return folder==='pinned'?8:6;}
+  function updatePinnedColumns(){
+    const table=document.getElementById('vans-table');
+    table.dataset.folder=folder;
+    table.querySelectorAll('[data-pinned-only]').forEach(th=>th.hidden=folder!=='pinned');
+    const empty=table.querySelector('tbody td.empty');
+    if(empty)empty.colSpan=vanColumnCount();
+  }
+  function persistPinnedField(group,field,value){
+    try{
+      const current=readLocalDispositions(localStorage);
+      const pinned=groups(database,'pinned',current).find(g=>g.key===group.key);
+      if(!pinned)throw Error('This van is no longer pinned.');
+      pinnedDetails=savePinnedDetail(localStorage,pinned,field,value,readPinnedDetails(localStorage));
+      status.textContent='Saved on this device.';
+    }catch(e){status.textContent=e.message;}
+    renderVans();
+  }
+  function finalPriceEditor(group){
+    const wrap=document.createElement('label');wrap.className='final-price';
+    const symbol=document.createElement('span');symbol.textContent='$';symbol.setAttribute('aria-hidden','true');
+    const input=document.createElement('input');input.type='number';input.min='0';input.step='0.01';
+    input.inputMode='decimal';input.placeholder='—';
+    input.setAttribute('aria-label','Out-the-door price in USD for '+group.row.title+' in '+locationText(group.row.location));
+    input.value=pinnedDetailsFor(group,pinnedDetails).finalPrice??'';
+    input.addEventListener('change',()=>{
+      if(!input.validity.valid){status.textContent='Enter a valid dollar amount with up to two decimal places.';input.value=pinnedDetailsFor(group,pinnedDetails).finalPrice??'';return;}
+      persistPinnedField(group,'finalPrice',input.value);
+    });
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();input.blur();}});
+    wrap.append(symbol,input);
+    return wrap;
+  }
+  function distanceCell(group){
+    const wrap=document.createElement('div');wrap.className='drive-distance';
+    const {miles,estimated}=driveDistance(group,pinnedDetails,distanceEstimates);
+    const route=directionsURL(group.row.location);
+    if(route){
+      const a=link(miles===null?'Driving route':(estimated?'~':'')+intFmt.format(miles)+' mi',route);
+      a.title=miles===null?'Open Google Maps driving directions':estimated?'Approximate city-to-city driving distance; open Google Maps for the route':'Saved driving distance; open Google Maps for the route';
+      wrap.append(a);
+    }else wrap.textContent=miles===null?'—':intFmt.format(miles)+' mi';
+    const edit=document.createElement('button');
+    edit.type='button';edit.className='action distance-edit';
+    edit.textContent=miles===null?'Set miles':'Edit miles';
+    edit.setAttribute('aria-label','Edit driving distance for '+group.row.title+' in '+locationText(group.row.location));
+    edit.addEventListener('click',()=>{
+      const value=prompt('One-way driving miles to Santa Cruz, CA. Leave blank to use the city estimate.',String(miles??''));
+      if(value!==null)persistPinnedField(group,'drivingMiles',value);
+    });
+    wrap.append(edit);
+    return wrap;
+  }
   function renderVans() {
     const body=document.querySelector('#vans-table tbody');
-    const vans=sortVanGroups(groups(database,folder,dispositions),vanSort,vanAscending);
+    const vans=sortVanGroups(groups(database,folder,dispositions),vanSort,vanAscending,pinnedDetails,distanceEstimates);
+    updatePinnedColumns();
     updateVanSortHeaders();
     body.replaceChildren();
-    if(!vans.length)return message(body,6,'No vans in '+folder+'.');
+    if(!vans.length)return message(body,vanColumnCount(),'No vans in '+folder+'.');
     for(const group of vans){
       const van=group.row,row=body.insertRow();
       const title=cell(row,link(van.title,van.url));
@@ -181,6 +236,10 @@
       cell(row,intFmt.format(number(van.mileage)),'number');
       cell(row,locationText(van.location)?link(locationText(van.location),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(locationText(van.location))):'—');
       cell(row,number(van.price)===null?'—':priceFmt.format(number(van.price)),'number');
+      if(folder==='pinned'){
+        cell(row,finalPriceEditor(group),'number');
+        cell(row,distanceCell(group),'number');
+      }
       const actions=document.createElement('div');actions.className='actions';
       if(folder==='review')actions.append(actionButton('Pin','pin',group),actionButton('Trash','trash',group));
       else if(folder==='pinned')actions.append(actionButton('Unpin','unpin',group),actionButton('Trash','trash',group));
@@ -200,17 +259,24 @@
     renderVans();
   }
   window.addEventListener('storage',event=>{
-    if(event.key!==LOCAL_ACTIONS_KEY&&event.key!==null)return;
-    try{dispositions=readLocalDispositions(localStorage);if(loaded)renderVans();}
+    if(![LOCAL_ACTIONS_KEY,PINNED_DETAILS_KEY,null].includes(event.key))return;
+    try{dispositions=readLocalDispositions(localStorage);pinnedDetails=readPinnedDetails(localStorage);if(loaded)renderVans();}
     catch(e){status.textContent=e.message;}
   });
   async function loadVans(){
     try{
       try{dispositions=readLocalDispositions(localStorage);}catch(e){status.textContent='Local actions are unavailable: '+e.message;}
+      try{pinnedDetails=readPinnedDetails(localStorage);}catch(e){status.textContent='Pinned details are unavailable: '+e.message;}
+      const estimates=fetch('config/driving-distances.json',{cache:'no-cache'}).then(async response=>{
+        if(!response.ok)return {};
+        const data=await response.json();
+        return data.destination===SANTA_CRUZ&&data.units==='mi'&&data.distances&&typeof data.distances==='object'?data.distances:{};
+      }).catch(()=>({}));
       try{database=(await getRemote()).db;}
       catch{const response=await fetch('findings/database.json',{cache:'no-cache'});if(!response.ok)throw Error();database=validateDB(await response.json());}
+      distanceEstimates=await estimates;
       loaded=true;renderVans();
-    }catch{message(document.querySelector('#vans-table tbody'),6,'Unable to load data. Refresh the page to try again.');}
+    }catch{message(document.querySelector('#vans-table tbody'),vanColumnCount(),'Unable to load data. Refresh the page to try again.');}
   }
   // RFC-style CSV quoting, including commas and escaped quotes.
   function parseCSV(text) {

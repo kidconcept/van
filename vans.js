@@ -70,6 +70,9 @@ function moveGroup(db,group,action){
 }
 function decode64(value){return new TextDecoder().decode(Uint8Array.from(atob(value.replace(/\s/g,'')),c=>c.charCodeAt(0)));}
 const LOCAL_ACTIONS_KEY='kidconcept/van:dispositions:v1';
+const PINNED_DETAILS_KEY='kidconcept/van:pinned-details:v1';
+const PINNED_FIELDS=['finalPrice','drivingMiles'];
+const SANTA_CRUZ='Santa Cruz, CA, USA';
 const LOCAL_TARGETS={pin:'pinned',unpin:'review',trash:'trash',delete:'deleted'};
 function readLocalDispositions(storage){
   const raw=storage.getItem(LOCAL_ACTIONS_KEY);
@@ -89,6 +92,79 @@ function saveLocalAction(storage,group,action,dispositions=readLocalDispositions
   catch{throw Error('Unable to save on this device. Check browser storage settings.');}
   return next;
 }
+// Pinned-only notes are local to this browser; never rewrite source asking prices.
+function pinnedFieldValue(field,value){
+  if(!PINNED_FIELDS.includes(field))throw Error('Unknown pinned field');
+  if(clean(value)==='')return null;
+  const n=number(value);
+  if(n===null || (field==='drivingMiles'&&!Number.isSafeInteger(n)) ||
+    (field==='finalPrice'&&(!Number.isSafeInteger(Math.round(n*100))||Math.abs(n*100-Math.round(n*100))>0.00001)))
+    throw Error(field==='finalPrice'?'Enter a valid dollar amount with up to two decimal places.':'Enter a nonnegative whole number of miles.');
+  return n;
+}
+function readPinnedDetails(storage){
+  const raw=storage.getItem(PINNED_DETAILS_KEY);
+  if(raw===null)return {};
+  let data;
+  try{data=JSON.parse(raw);}catch{throw Error('Saved pinned details could not be read.');}
+  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid saved pinned details.');
+  const details={};
+  for(const [key,record] of Object.entries(data)){
+    if(!key.startsWith('[')||!record||typeof record!=='object'||Array.isArray(record))continue;
+    const fields={};
+    for(const field of PINNED_FIELDS)if(Object.hasOwn(record,field)){
+      try{fields[field]=pinnedFieldValue(field,record[field]);}catch{}
+    }
+    if(Object.keys(fields).length)details[key]=fields;
+  }
+  return details;
+}
+function pinnedDetailsFor(group,details={}){
+  const result={};
+  for(const key of new Set([group.key,...(group.keys??[])])){
+    for(const field of PINNED_FIELDS){
+      if(!Object.hasOwn(result,field)&&Object.hasOwn(details[key]??{},field))result[field]=details[key][field];
+    }
+  }
+  return result;
+}
+function savePinnedDetail(storage,group,field,value,details=readPinnedDetails(storage)){
+  if(group.folder!=='pinned')throw Error('Only pinned vans have editable purchase details.');
+  const record={...pinnedDetailsFor(group,details),[field]:pinnedFieldValue(field,value)};
+  const next={...details};
+  for(const key of new Set([group.key,...(group.keys??[])]))next[key]={...record};
+  try{storage.setItem(PINNED_DETAILS_KEY,JSON.stringify(next));}
+  catch{throw Error('Unable to save on this device. Check browser storage settings.');}
+  return next;
+}
+function driveDistance(group,details={},estimates={}){
+  const manual=pinnedDetailsFor(group,details).drivingMiles;
+  if(manual!=null)return {miles:manual,estimated:false};
+  const value=estimates[locationText(group.row.location).toLowerCase()];
+  const miles=number(value);
+  return {miles:miles!==null&&Number.isSafeInteger(miles)?miles:null,estimated:true};
+}
+function directionsURL(location){
+  const origin=locationText(location);
+  if(!origin)return null;
+  const url=new URL('https://www.google.com/maps/dir/');
+  url.search=new URLSearchParams({api:'1',origin,destination:SANTA_CRUZ,travelmode:'driving'}).toString();
+  return url.href;
+}
+function sortVanGroups(vans,key,ascending,details={},estimates={}){
+  const numeric=['year','mileage','price','finalPrice','drivingMiles'].includes(key);
+  const value=g=>key==='finalPrice'?(pinnedDetailsFor(g,details).finalPrice??null):
+    key==='drivingMiles'?driveDistance(g,details,estimates).miles:
+    numeric?number(g.row[key]):key==='location'?locationText(g.row.location):clean(g.row[key]);
+  return [...vans].sort((a,b)=>{
+    const av=value(a),bv=value(b);
+    const aMissing=av===null||av==='',bMissing=bv===null||bv==='';
+    if(aMissing!==bMissing)return aMissing?1:-1;
+    if(aMissing)return 0;
+    const cmp=numeric?av-bv:av.localeCompare(bv,undefined,{sensitivity:'base',numeric:true});
+    return (ascending?1:-1)*cmp;
+  });
+}
 function validateDB(db){if(!db||FOLDERS.some(f=>!Array.isArray(db[f])))throw Error('Invalid database');return db;}
 async function getRemote(){
   const res=await fetch(DB_API+'?ref=main',{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
@@ -96,4 +172,6 @@ async function getRemote(){
   const data=await res.json();
   return {db:validateDB(JSON.parse(decode64(data.content))),sha:data.sha};
 }
-if(typeof module!=='undefined')module.exports={groups,groupKey,moveGroup,qualifies,readLocalDispositions,saveLocalAction,LOCAL_ACTIONS_KEY};
+if(typeof module!=='undefined')module.exports={groups,groupKey,moveGroup,qualifies,readLocalDispositions,saveLocalAction,LOCAL_ACTIONS_KEY,
+  PINNED_DETAILS_KEY,readPinnedDetails,pinnedDetailsFor,savePinnedDetail,driveDistance,directionsURL,sortVanGroups};
+
