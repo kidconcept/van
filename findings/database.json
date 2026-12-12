@@ -815,7 +815,7 @@
       "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS6AN7DT148166",
       "year": 2013,
       "mileage": 35317,
-      "location": "Pittstown, NY",
+      "location": "Hoosick Falls, NY",
       "price": 11595,
       "vin": "NM0LS6AN7DT148166"
     },
@@ -969,7 +969,7 @@
       "year": 2013,
       "mileage": 49046,
       "location": "Slatington, PA",
-      "price": 10426,
+      "price": 9426,
       "vin": "NM0LS7CN9DT142193"
     },
     {
@@ -978,7 +978,7 @@
       "year": 2013,
       "mileage": 49046,
       "location": "Slatington, PA",
-      "price": 10426,
+      "price": 9426,
       "vin": "NM0LS7CN9DT142193"
     },
     {
@@ -1169,6 +1169,33 @@
       "location": "Chicago, IL",
       "price": 15900,
       "vin": null
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo XLT FWD with Side and Rear Glass",
+      "url": "https://www.cargurus.com/details/466588380",
+      "year": 2012,
+      "mileage": 26500,
+      "location": "Chantilly, VA",
+      "price": 12998,
+      "vin": "NM0LS6BN9CT094480"
+    },
+    {
+      "title": "2012 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6BN9CT094480/?radius=6000",
+      "year": 2012,
+      "mileage": 26500,
+      "location": "Chantilly, VA",
+      "price": 12399,
+      "vin": "NM0LS6BN9CT094480"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-NM0LS6BN9CT094480",
+      "year": 2012,
+      "mileage": 26500,
+      "location": "Chantilly, VA",
+      "price": 12998,
+      "vin": "NM0LS6BN9CT094480"
     }
   ],
   "pinned": [],
@@ -2063,6 +2090,24 @@
       "location": "San Antonio, TX",
       "price": 10995,
       "vin": null
+    },
+    {
+      "title": "2012 Ford Transit Connect XL, Only 48 K Miles, Clean Title, Read Ad",
+      "url": "https://www.craigslist.org/view/d/sugar-land-2012-ford-transit-connect-xl/e8goDPzuXE3ey32KhREh3G",
+      "year": 2012,
+      "mileage": 48000,
+      "location": "Sugar Land, TX",
+      "price": 7400,
+      "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect💥41Kmiles+💥 ELECTRIC BATTERY CHARGE",
+      "url": "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/f3aHgpu3w9LVT46mnA6RZ1",
+      "year": 2010,
+      "mileage": 41715,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": null
     }
   ],
   "duplicate_groups": [
@@ -2362,7 +2407,8 @@
         "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/4p4fa35uQWYCbHf9YQAfM8",
         "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/jdJCawfx6mnWQvcQkep67W",
         "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/sBYBtGKAqZSzFWdPP42w3L",
-        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/v2pK2zY59GLDt8vgkwfegq"
+        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/v2pK2zY59GLDt8vgkwfegq",
+        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/f3aHgpu3w9LVT46mnA6RZ1"
       ],
       "keys": [
         "[\"san antonio, tx\",2010,41708,10995]",
@@ -2591,6 +2637,18 @@
       "keys": [
         "[\"https://www.copart.com/lot/73846246/salvage-2010-ford-transit-connect-xl-va-richmond\"]",
         "[\"https://abetter.bid/en/1073846245-2010-ford-transit_connect\"]"
+      ]
+    },
+    {
+      "key": "[\"chantilly, va\",2012,26500,12399]",
+      "urls": [
+        "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6BN9CT094480/?radius=6000",
+        "https://www.cargurus.com/details/466588380",
+        "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-NM0LS6BN9CT094480"
+      ],
+      "keys": [
+        "[\"chantilly, va\",2012,26500,12399]",
+        "[\"chantilly, va\",2012,26500,12998]"
       ]
     }
   ]

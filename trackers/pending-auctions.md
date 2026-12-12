@@ -8,7 +8,7 @@ Not qualifying findings until a credible odometer under 50,000 miles is publishe
 |---|---|---|---|
 | [15266676](https://www.govplanet.com/for-sale/Vans-2011-Ford-Transit-Connect-Cargo-Van-California/15266676) | 2011, Tustin, CA | Dec 21, time TBD | Inspection report and photos coming soon; mileage unverified. IAA syndicated card exposes S7D partial VIN (original rear glass, current configuration unverified). |
 | [16387645](https://www.govplanet.com/for-sale/Vans-2012-Ford-Transit-Connect-XLT-Cargo-Van-Ohio/16387645) | 2012, Grafton, OH | Dec 21, time TBD | Exterior photos show rear glass and solid sides; IAA syndicated card exposes S7D partial VIN. Inspection details and odometer not yet published. |
-| [10695131](https://www.govplanet.com/for-sale/Vans-2013-Ford-Transit-Connect-Cargo-Van-Florida/10695131) | 2013, Ocoee, FL | Dec 17, time TBD | VIN NM0LS7CN2DT128250 (S7C), exterior photos show rear glass and solid sides; mileage field blank. |
+| [10695131](https://www.govplanet.com/for-sale/Vans-2013-Ford-Transit-Connect-Cargo-Van-Florida/10695131) | 2013, Ocoee, FL | Dec 21, time TBD (verified Dec 12) | VIN NM0LS7CN2DT128250 (S7C), exterior photos show rear glass and solid sides; mileage field blank. |
 
 No qualifying imports yet; all six native result cards checked and remaining three ruled out by year/mileage.
 
@@ -22,3 +22,9 @@ The verified year/make/model search returned 130 records. Four had actual positi
 ## IAA — December 10, 2026
 
 [Anchorage AK stock 46817686](https://www.iaai.com/VehicleDetail/47318561~US), 2010 XLT S6B, left-side collision, no mileage or auction date displayed; recheck. IAA syndicates the same GovPlanet three pending lots via Ritchie Bros.; do not duplicate them. Explicit Not Actual or Inoperable Digital Dash readings are not verified miles.
+
+## December 12 refresh
+
+GovPlanet settled at 5 US results; Tustin 15266676 still has no inspection report; Ocoee 10695131 still has no mileage and date moved to Dec 21. Grafton 16387645 no longer appears in the native search; direct page did not render, so current disposition is unverified. Ritchie Bros. North East MD lot 16241837 (2010 XL, inoperable) explicitly has a Not Actual odometer and no credible mileage; do not import.
+
+HiBid [Dallas lot 335867351](https://hibid.com/lot/335867351/2013-ford-transit-has-key-has-title-runsanddrives), 2013, closes Dec 14, auctioneer reports unknown mileage; published VIN NM0LS7ANSDT172111 has invalid check digit character and S7A body code. Do not store as a verified VIN or import without credible odometer and glass verification. Other Batavia OH 2012 lots 334464944, 334464945, 334464946 list readings 116,567, 136,262 and 195,456 under Hours, not miles.
