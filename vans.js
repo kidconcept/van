@@ -73,6 +73,9 @@ const LOCAL_ACTIONS_KEY='kidconcept/van:dispositions:v1';
 const PINNED_DETAILS_KEY='kidconcept/van:pinned-details:v1';
 const PINNED_FIELDS=['finalPrice','drivingMiles'];
 const SANTA_CRUZ='Santa Cruz, CA, USA';
+// Planning estimate, not a dealer quote or DMV invoice. Rates verified 2026-12-12.
+const OTD_TAX_RATE=0.0975, OTD_VLF_RATE=0.0065, OTD_REGISTRATION_ALLOWANCE=250;
+const OTD_CA_DEALER_ALLOWANCE=85, OTD_OTHER_DEALER_ALLOWANCE=500;
 const LOCAL_TARGETS={pin:'pinned',unpin:'review',trash:'trash',delete:'deleted'};
 function readLocalDispositions(storage){
   const raw=storage.getItem(LOCAL_ACTIONS_KEY);
@@ -144,6 +147,35 @@ function driveDistance(group,details={},estimates={}){
   const miles=number(value);
   return {miles:miles!==null&&Number.isSafeInteger(miles)?miles:null,estimated:true};
 }
+function outTheDoorPrice(group,details={},feeRecords={}){
+  const manual=pinnedDetailsFor(group,details).finalPrice;
+  if(manual!=null)return {amount:manual,estimated:false};
+  const price=number(group.row.price), title=clean(group.row.title);
+  // A live auction bid is not a purchase price; unknown auction fees can be large.
+  if(price===null||price<=0||/\b(?:current|opening|minimum|high)\s+bid\b/i.test(title))
+    return {amount:null,estimated:true,reason:'No fixed purchase price is available.'};
+  const state=locationText(group.row.location).match(/,\s*([A-Z]{2})$/i)?.[1]?.toUpperCase();
+  // Only use a fee observation when its asking-price basis still matches the displayed vehicle.
+  const evidence=[...new Set([group.key,...(group.keys??[])])]
+    .map(k=>feeRecords[k]).find(r=>r&&number(r.asking_price)===price&&validURL(r.source));
+  const auction=/\bauction\b/i.test(title);
+  let subtotal,feeType,fee;
+  if(evidence?.kind==='included'&&number(evidence.subtotal)!==null&&number(evidence.subtotal)>0){
+    subtotal=number(evidence.subtotal);feeType='included';fee=null;
+  }else if(evidence?.kind==='additional'&&number(evidence.fee)!==null){
+    fee=number(evidence.fee);subtotal=price+fee;feeType='additional';
+  }else if(evidence?.kind==='private'){
+    fee=0;subtotal=price;feeType='private';
+  }else if(auction){
+    return {amount:null,estimated:true,reason:'Auction buyer fees depend on buyer type and payment; no verified total.'};
+  }else{
+    fee=state==='CA'?OTD_CA_DEALER_ALLOWANCE:OTD_OTHER_DEALER_ALLOWANCE;
+    subtotal=price+fee;feeType='allowance';
+  }
+  const tax=subtotal*OTD_TAX_RATE, vlf=price*OTD_VLF_RATE, registration=OTD_REGISTRATION_ALLOWANCE;
+  return {amount:Math.round(subtotal+tax+vlf+registration),estimated:true,subtotal,fee,feeType,
+    tax,vlf,registration,askingPrice:price,evidence:evidence??null};
+}
 function directionsURL(location){
   const origin=locationText(location);
   if(!origin)return null;
@@ -151,9 +183,9 @@ function directionsURL(location){
   url.search=new URLSearchParams({api:'1',origin,destination:SANTA_CRUZ,travelmode:'driving'}).toString();
   return url.href;
 }
-function sortVanGroups(vans,key,ascending,details={},estimates={}){
+function sortVanGroups(vans,key,ascending,details={},estimates={},feeRecords={}){
   const numeric=['year','mileage','price','finalPrice','drivingMiles'].includes(key);
-  const value=g=>key==='finalPrice'?(pinnedDetailsFor(g,details).finalPrice??null):
+  const value=g=>key==='finalPrice'?outTheDoorPrice(g,details,feeRecords).amount:
     key==='drivingMiles'?driveDistance(g,details,estimates).miles:
     numeric?number(g.row[key]):key==='location'?locationText(g.row.location):clean(g.row[key]);
   return [...vans].sort((a,b)=>{
@@ -173,5 +205,5 @@ async function getRemote(){
   return {db:validateDB(JSON.parse(decode64(data.content))),sha:data.sha};
 }
 if(typeof module!=='undefined')module.exports={groups,groupKey,moveGroup,qualifies,readLocalDispositions,saveLocalAction,LOCAL_ACTIONS_KEY,
-  PINNED_DETAILS_KEY,readPinnedDetails,pinnedDetailsFor,savePinnedDetail,driveDistance,directionsURL,sortVanGroups};
+  PINNED_DETAILS_KEY,readPinnedDetails,pinnedDetailsFor,savePinnedDetail,driveDistance,directionsURL,sortVanGroups,outTheDoorPrice};
 

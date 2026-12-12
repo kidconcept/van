@@ -1,0 +1,122 @@
+{
+  "checked_on": "2026-12-12",
+  "records": {
+    "[\"sacramento, ca\",2013,20949,18116]": {
+      "asking_price": 18116,
+      "kind": "included",
+      "subtotal": 18116,
+      "seller": "Okaidi Auto Sales",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7CN0DT126092&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"salisbury, ma\",2012,24696,12995]": {
+      "asking_price": 12995,
+      "kind": "included",
+      "subtotal": 13294,
+      "seller": "Bridge Road Auto",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN2CT121504&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"cleveland, oh\",2010,24967,10990]": {
+      "asking_price": 10990,
+      "kind": "included",
+      "subtotal": 11388,
+      "seller": "Dams Auto LLC",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN5AT041287&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"chantilly, va\",2012,26500,12399]": {
+      "asking_price": 12399,
+      "kind": "included",
+      "subtotal": 12998,
+      "seller": "CarPalace",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN9CT094480&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"columbia, pa\",2011,35311,14995]": {
+      "asking_price": 14995,
+      "kind": "included",
+      "subtotal": 15345,
+      "seller": "Joe and Paul Crouse Inc.",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0KS9BN1BT051490&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"breckenridge hills, mo\",2011,40492,8500]": {
+      "asking_price": 8500,
+      "kind": "included",
+      "subtotal": 8999,
+      "seller": "Hollywood",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DNXBT066348&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"fraser, mi\",2012,41360,12900]": {
+      "asking_price": 12900,
+      "kind": "included",
+      "subtotal": 12995,
+      "seller": "Motor City Auto Auction",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DN4CT121961&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"cohasset, ma\",2012,42604,11490]": {
+      "asking_price": 11490,
+      "kind": "included",
+      "subtotal": 11490,
+      "seller": "Cohasset Auto Sales",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN9CT114471&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"kansas city, mo\",2013,46544,12995]": {
+      "asking_price": 12781,
+      "kind": "included",
+      "subtotal": 13180,
+      "seller": "Gladstone Auto Sales",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0KS9CN7DT151059&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+    },
+    "[\"fitchburg, wi\",2012,48355,8830]": {
+      "asking_price": 8830,
+      "kind": "included",
+      "subtotal": 8830,
+      "seller": "German Auto House LLC",
+      "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DN6CT080054&year_max=2013&year_min=2010",
+      "checked_on": "2026-12-12",
+      "note": "AutoList explicitly states no additional dealer fees."
+    },
+    "[\"webster, tx\",2013,44095,13999]": {
+      "asking_price": 13999,
+      "checked_on": "2026-12-12",
+      "kind": "additional",
+      "fee": 1220,
+      "seller": "Emmons Motor Company",
+      "source": "https://www.kbb.com/dealers/webster-tx/emmonscompany/598860/",
+      "note": "Dealer disclaimer adds $225 documentation, $497 anti-theft etching, and $498 dealer service fees. AutoList lists $13,999 with fees not disclosed; CARFAX lists $15,219 for the same VIN."
+    },
+    "[\"slatington, pa\",2013,49046,9999]": {
+      "asking_price": 8999,
+      "checked_on": "2026-12-12",
+      "kind": "additional",
+      "fee": 427,
+      "seller": "Kyles Kars Sales And Service",
+      "source": "https://kyleskarssalesandservice.com/newandusedcars",
+      "listing": "https://kyleskarssalesandservice.com/vdp/24409960/Used-2013-Ford-Transit-Connect-1146-XL-wrear-door-privacy-glass-for-sale-in-Slatington-PA-18080",
+      "note": "Exact vehicle VIN NM0LS7CN9DT142193, dealer inventory shows $427 doc fee; current detail price $8,999. Edmunds and J.D. Power both report $9,426."
+    },
+    "[\"chicago, il\",2010,15281,17000]": {
+      "asking_price": 15100,
+      "checked_on": "2026-12-12",
+      "kind": "undisclosed",
+      "seller": "Feng Auto Sales",
+      "source": "https://www.autotrader.com/car-dealers/chicago-il/1390850/feng-auto-sales",
+      "note": "Dealer disclaimer excludes documentation fee, but amount not published. The Craigslist primary listing and dealer listing prices differ; fallback is only an allowance."
+    }
+  }
+}

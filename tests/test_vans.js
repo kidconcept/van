@@ -77,3 +77,36 @@ details=savePinnedDetail(storage,pinned,'finalPrice','');
 assert.equal(pinnedDetailsFor(pinned,readPinnedDetails(storage)).finalPrice,null);
 console.log('Pinned price, driving distance, route-link and sorting tests passed.');
 
+
+// OTD estimates use sourced dealer fees without double-counting, plus CA tax and DMV allowance.
+const {outTheDoorPrice}=require('../vans.js');
+const feeRecord=(g,changes)=>({[g.key]:{asking_price:g.row.price,source:'https://example.com/dealer',...changes}});
+const ca={key:'ca',row:record('https://example.com/ca',{price:10000})};
+const tx={key:'tx',row:record('https://example.com/tx',{price:10000,location:'Dallas, TX'})};
+const expected=(price,subtotal)=>Math.round(subtotal*1.0975+price*.0065+250);
+assert.equal(outTheDoorPrice(ca).amount,expected(10000,10085));
+assert.equal(outTheDoorPrice(tx).amount,expected(10000,10500));
+assert.equal(outTheDoorPrice(ca).feeType,'allowance');
+const included=feeRecord(tx,{kind:'included',subtotal:10350});
+assert.equal(outTheDoorPrice(tx,{},included).amount,expected(10000,10350));
+assert.equal(outTheDoorPrice(tx,{},included).feeType,'included');
+assert.equal(outTheDoorPrice(tx,{},feeRecord(tx,{kind:'additional',fee:1220})).amount,expected(10000,11220));
+assert.equal(outTheDoorPrice(tx,{},feeRecord(tx,{kind:'private'})).amount,expected(10000,10000));
+assert.equal(outTheDoorPrice({...tx,row:{...tx.row,price:9000}}, {}, included).amount,expected(9000,9500));
+assert.equal(outTheDoorPrice({...tx,row:{...tx.row,title:'2013 Ford Transit Connect (auction; current bid)'}}).amount,null);
+assert.equal(outTheDoorPrice({...tx,row:{...tx.row,title:'2013 Ford Transit Connect (auction; Buy Now)'}}).amount,null);
+assert.equal(outTheDoorPrice({...tx,row:{...tx.row,price:null}}).amount,null);
+assert.deepEqual(outTheDoorPrice(tx,{tx:{finalPrice:9999}},included),{amount:9999,estimated:false});
+assert.deepEqual(sortVanGroups([tx,ca],'finalPrice',true,{}, {}, included).map(g=>g.key),['ca','tx']);
+// Validate the fee cache; stale observations must not be applied to changed prices.
+const feeData=require('../config/dealer-fees.json').records;
+const currentDB=require('../findings/database.json');
+const currentGroups=['review','pinned','trash'].flatMap(f=>groups(currentDB,f));
+for(const [key,evidence] of Object.entries(feeData)){
+  const g=currentGroups.find(g=>g.key===key);
+  assert.ok(Number.isFinite(evidence.asking_price)&&evidence.asking_price>0);
+  assert.ok(['included','additional','private','undisclosed'].includes(evidence.kind));
+  assert.ok(new URL(evidence.source).protocol==='https:');
+  if(g&&g.row.price===evidence.asking_price&&evidence.kind!=='undisclosed')assert.equal(outTheDoorPrice(g,{},feeData).feeType,evidence.kind);
+}
+console.log('Dealer fee evidence and out-the-door calculation tests passed.');
