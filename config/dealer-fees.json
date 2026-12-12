@@ -26,7 +26,18 @@
       "seller": "Dams Auto LLC",
       "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN5AT041287&year_max=2013&year_min=2010",
       "checked_on": "2026-12-12",
-      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+      "note": "AutoList explicitly labels $11,388 for this VIN as fee-inclusive. The difference from the $10,990 asking price is $398, matching Ohio’s 2026 maximum documentation charge. This is strong evidence of a $398 doc fee but not an itemized dealer quote. No additional dealer-fee allowance is added to the fee-inclusive subtotal.",
+      "label": "Fees included; likely $398 doc",
+      "related_sources": [
+        {
+          "label": "Ohio official 2026 documentary fee cap",
+          "url": "https://autodealers.ohio.gov/resources-for-dealers/resources/documentary-service-charge?search_query=2026"
+        },
+        {
+          "label": "Dealer fee disclaimer",
+          "url": "https://www.autotrader.com/car-dealers/brunswick-oh/73500097/dams-auto-llc"
+        }
+      ]
     },
     "[\"chantilly, va\",2012,26500,12399]": {
       "asking_price": 12399,
@@ -113,10 +124,22 @@
     "[\"chicago, il\",2010,15281,17000]": {
       "asking_price": 15100,
       "checked_on": "2026-12-12",
-      "kind": "undisclosed",
+      "kind": "estimated",
       "seller": "Feng Auto Sales",
       "source": "https://www.autotrader.com/car-dealers/chicago-il/1390850/feng-auto-sales",
-      "note": "Dealer disclaimer excludes documentation fee, but amount not published. The Craigslist primary listing and dealer listing prices differ; fallback is only an allowance."
+      "note": "Feng Auto’s dealer disclaimer excludes a documentary service fee but does not state the amount. Illinois Automobile Dealers Association reports a 2026 maximum of $377.63 for documentary fees under the retail installment sales law. This is a planning estimate, not a dealer quote or a cap on all possible fees. Craigslist primary price $15,100 differs from dealer website $17,000; confirm cash price and all charges.",
+      "fee": 377.63,
+      "label": "Est. doc fee $377.63 (cap)",
+      "related_sources": [
+        {
+          "label": "Illinois 2026 documentary fee cap",
+          "url": "https://illinoisdealers.com/significant-dealer-issues/"
+        },
+        {
+          "label": "Dealer inventory",
+          "url": "https://fengauto.com/ford-and-lincoln"
+        }
+      ]
     },
     "[\"winchester, ky\",2013,15191,11900]": {
       "asking_price": 11900,
@@ -124,7 +147,14 @@
       "seller": "Town & Country Auto Sales",
       "source": "https://www.tcvehicles.com/vdp/24418366/Used-2013-Ford-Transit-Connect-XLT-for-sale-in-Winchester-KY-40391",
       "checked_on": "2026-12-12",
-      "note": "Exact dealer listing says dealer documentary fee is additional to advertised price, but does not disclose amount. Use planning allowance until written quote."
+      "note": "Exact dealer listing states the documentation fee is extra but gives no amount. The same dealer’s KBB disclaimer says all dealer fees are included. Keep the $500 planning allowance pending an itemized written quote; do not assume $0.",
+      "label": "Conflicting fees; est. $500",
+      "related_sources": [
+        {
+          "label": "Dealer KBB disclaimer (fees included)",
+          "url": "https://www.kbb.com/dealers/winchester-ky/town--country-auto-sales/46753553/"
+        }
+      ]
     }
   }
 }

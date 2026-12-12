@@ -72,7 +72,7 @@
       <button type="button" data-folder="trash" aria-pressed="false">Trash</button>
     </div>
     <div id="save-message" role="status" aria-live="polite"></div>
-    <p id="otd-note" data-pinned-only hidden>~ Estimated with Santa Cruz city tax (9.75%), dealer fees and California registration. Undisclosed fees use a planning allowance ($85 in CA / $500 elsewhere); actual totals may differ.</p>
+    <p id="otd-note" data-pinned-only hidden>~ Estimated with Santa Cruz city tax (9.75%), dealer fees and California registration. Undisclosed fees are estimated (usually $85 in CA / $500 elsewhere); actual totals may differ.</p>
     <div class="table-wrap">
       <table id="vans-table">
         <thead><tr><th aria-sort="none"><button type="button" data-van-sort="title">Title <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="none"><button type="button" data-van-sort="year">Year <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="ascending"><button type="button" data-van-sort="mileage">Mileage <span aria-hidden="true">↑</span></button></th><th aria-sort="none"><button type="button" data-van-sort="location">Location <span aria-hidden="true">↕</span></button></th><th class="number" aria-sort="none"><button type="button" data-van-sort="price">Price <span aria-hidden="true">↕</span></button></th><th class="number" data-pinned-only hidden aria-sort="none"><button type="button" data-van-sort="finalPrice" title="Total out-the-door price in USD">Out-the-door price <span aria-hidden="true">↕</span></button></th><th class="number" data-pinned-only hidden aria-sort="none"><button type="button" data-van-sort="drivingMiles" title="One-way driving distance from the listing location to Santa Cruz, CA">Distance to Santa Cruz <span aria-hidden="true">↕</span></button></th><th>Actions</th></tr></thead>
@@ -89,7 +89,7 @@
     </div>
   </section>
 </main>
-<script src="vans.js?v=pinned-purchase-costs-2"></script>
+<script src="vans.js?v=pinned-purchase-costs-3"></script>
 <script src="trackers/status.js"></script>
 <script>
   const tabs = [...document.querySelectorAll('[role=tab]')];
@@ -209,9 +209,9 @@
       detail.textContent=cost.reason;
       description=cost.reason;
     }else{
-      const feeText=cost.feeType==='included'?'Fees included in '+priceFmt.format(cost.subtotal):
+      const feeText=cost.evidence?.label??(cost.feeType==='included'?'Fees included in '+priceFmt.format(cost.subtotal):
         cost.feeType==='additional'?'Disclosed fees '+priceFmt.format(cost.fee):
-        cost.feeType==='private'?'Private seller; no dealer fee':'Est. dealer fees '+priceFmt.format(cost.fee);
+        cost.feeType==='private'?'Private seller; no dealer fee':'Est. dealer fees '+priceFmt.format(cost.fee));
       if(cost.evidence){
         const a=link(feeText,cost.evidence.source);a.title=cost.evidence.seller+': '+cost.evidence.note+' (checked '+cost.evidence.checked_on+')';
         detail.append(a);

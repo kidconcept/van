@@ -91,6 +91,8 @@ const included=feeRecord(tx,{kind:'included',subtotal:10350});
 assert.equal(outTheDoorPrice(tx,{},included).amount,expected(10000,10350));
 assert.equal(outTheDoorPrice(tx,{},included).feeType,'included');
 assert.equal(outTheDoorPrice(tx,{},feeRecord(tx,{kind:'additional',fee:1220})).amount,expected(10000,11220));
+assert.equal(outTheDoorPrice(tx,{},feeRecord(tx,{kind:'estimated',fee:377.63})).amount,expected(10000,10377.63));
+assert.equal(outTheDoorPrice(tx,{},feeRecord(tx,{kind:'estimated',fee:377.63})).feeType,'estimated');
 assert.equal(outTheDoorPrice(tx,{},feeRecord(tx,{kind:'private'})).amount,expected(10000,10000));
 assert.equal(outTheDoorPrice({...tx,row:{...tx.row,price:9000}}, {}, included).amount,expected(9000,9500));
 assert.equal(outTheDoorPrice({...tx,row:{...tx.row,title:'2013 Ford Transit Connect (auction; current bid)'}}).amount,null);
@@ -105,7 +107,7 @@ const currentGroups=['review','pinned','trash'].flatMap(f=>groups(currentDB,f));
 for(const [key,evidence] of Object.entries(feeData)){
   const g=currentGroups.find(g=>g.key===key);
   assert.ok(Number.isFinite(evidence.asking_price)&&evidence.asking_price>0);
-  assert.ok(['included','additional','private','undisclosed'].includes(evidence.kind));
+  assert.ok(['included','additional','private','undisclosed','estimated'].includes(evidence.kind));
   assert.ok(new URL(evidence.source).protocol==='https:');
   if(g&&g.row.price===evidence.asking_price&&evidence.kind!=='undisclosed')assert.equal(outTheDoorPrice(g,{},feeData).feeType,evidence.kind);
 }

@@ -164,6 +164,8 @@ function outTheDoorPrice(group,details={},feeRecords={}){
     subtotal=number(evidence.subtotal);feeType='included';fee=null;
   }else if(evidence?.kind==='additional'&&number(evidence.fee)!==null){
     fee=number(evidence.fee);subtotal=price+fee;feeType='additional';
+  }else if(evidence?.kind==='estimated'&&number(evidence.fee)!==null&&!auction){
+    fee=number(evidence.fee);subtotal=price+fee;feeType='estimated';
   }else if(evidence?.kind==='private'){
     fee=0;subtotal=price;feeType='private';
   }else if(auction){
