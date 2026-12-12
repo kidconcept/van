@@ -1196,6 +1196,15 @@
       "location": "Chantilly, VA",
       "price": 12998,
       "vin": "NM0LS6BN9CT094480"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.carstory.com/inventory/ford-transit-connect-2012-NM0LS6BN9CT094480?range=2001&zip=11377",
+      "year": 2012,
+      "mileage": 26500,
+      "location": "Chantilly, VA",
+      "price": 12399,
+      "vin": "NM0LS6BN9CT094480"
     }
   ],
   "pinned": [],
@@ -2108,6 +2117,15 @@
       "location": "San Antonio, TX",
       "price": 10995,
       "vin": null
+    },
+    {
+      "title": "2013 Ford Transit Connect",
+      "url": "https://fleetbid.co/lot/2013-ford-transit-connect-a526b35d-324b-4e07-ba52-9b135e595b3b",
+      "year": 2013,
+      "mileage": 39147,
+      "location": "South Beloit, IL",
+      "price": null,
+      "vin": null
     }
   ],
   "duplicate_groups": [
@@ -2530,12 +2548,14 @@
       "urls": [
         "https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389",
         "https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30",
-        "https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170"
+        "https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170",
+        "https://fleetbid.co/lot/2013-ford-transit-connect-a526b35d-324b-4e07-ba52-9b135e595b3b"
       ],
       "keys": [
         "[\"https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389\"]",
         "[\"https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30\"]",
-        "[\"https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170\"]"
+        "[\"https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170\"]",
+        "[\"https://fleetbid.co/lot/2013-ford-transit-connect-a526b35d-324b-4e07-ba52-9b135e595b3b\"]"
       ]
     },
     {
@@ -2644,7 +2664,8 @@
       "urls": [
         "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6BN9CT094480/?radius=6000",
         "https://www.cargurus.com/details/466588380",
-        "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-NM0LS6BN9CT094480"
+        "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-NM0LS6BN9CT094480",
+        "https://www.carstory.com/inventory/ford-transit-connect-2012-NM0LS6BN9CT094480?range=2001&zip=11377"
       ],
       "keys": [
         "[\"chantilly, va\",2012,26500,12399]",
