@@ -3,8 +3,8 @@
   "records": {
     "[\"winchester, ky\",2013,15191,11900]": {
       "vin": "NM0LS6BN6DT147489",
-      "summary": "Town & Country Auto Sales confirms $11,900 and 15,191 mi; older records show 15,140 mi. Listed since Oct 21 (~52 days). Gas XLT cargo van with factory side/rear glass (S6B); advertised 3-month/3,000-mile warranty, subject to terms. Dealer site excludes an unspecified doc fee; its KBB disclaimer says dealer fees are included. Conflicting disclosures; $500 fee allowance is only an estimate. Title, accidents, ownership, recalls and service history unverified.",
-      "ask": "Request full history, maintenance/ATF records, written warranty coverage, actual doc fee and itemized quote; cold/warm transmission test and underbody inspection.",
+      "summary": "Town & Country Auto Sales confirms $11,900 and 15,191 mi; older records show 15,140 mi. Listed since Oct 21 (~52 days). Gas XLT cargo van with factory side/rear glass (S6B); advertised 3-month/3,000-mile warranty, subject to terms. Dealer site excludes an unspecified doc fee; its KBB disclaimer says dealer fees are included. Conflicting disclosures; $500 fee allowance is only an estimate. Edmunds’ VIN-specific AutoCheck summary: clean title, 0 reported accidents, 1 owner, corporate fleet use. NHTSA VIN lookup: 0 unrepaired recalls (Dec 12). AutoCheck finds 45 historical records; dated maintenance/ATF records are not publicly visible; full report is paid. These are history-database summaries, not original title or service documents; NHTSA may omit some recalls >15 years old.",
+      "ask": "Request complete AutoCheck/CARFAX and fleet service/ATF records, written warranty coverage, actual doc fee and itemized quote; cold/warm transmission test and underbody inspection.",
       "sources": [
         {
           "label": "Dealer listing & disclaimer",
@@ -21,13 +21,29 @@
         {
           "label": "Contradictory fee disclaimer (KBB)",
           "url": "https://www.kbb.com/dealers/winchester-ky/town--country-auto-sales/46753553/"
+        },
+        {
+          "label": "AutoCheck history summary (Edmunds)",
+          "url": "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6BN6DT147489/?radius=6000#history"
+        },
+        {
+          "label": "AutoCheck full report (45 historical records; paid)",
+          "url": "https://www.autocheck.com/vehiclehistory/landing?siteID=3402&vin=NM0LS6BN6DT147489&franchiseId=1879011"
+        },
+        {
+          "label": "NHTSA VIN recall lookup",
+          "url": "https://www.nhtsa.gov/recalls?vymm=NM0LS6BN6DT147489"
+        },
+        {
+          "label": "Dated listing observations (not ownership records)",
+          "url": "https://vehileaks.com/vehicle/2013-Ford-Transit-Connect-XLT-NM0LS6BN6DT147489"
         }
       ]
     },
     "[\"chicago, il\",2010,15281,17000]": {
       "vin": "NM0KS9BN3AT030431",
-      "summary": "Feng Auto's own site asks $17,000 for the wheelchair-ramp XLT; grouped Craigslist listings show $15,100/$15,900 and 16,000 mi, versus the VIN-matched OfferUp listing at 15,281 mi. OfferUp reports clean title and no accident/salvage records in its brief VinAudit summary. Doc fee extra, amount undisclosed; $377.63 estimated using Illinois’s 2026 documentary-fee limit, not a dealer quote or all-fees cap. Factory window wagon (S9B) modified for wheelchair access; conversion details and service history unknown.",
-      "ask": "Confirm VIN, actual odometer and cash price and itemized fees in writing; request conversion builder/records, photos of lowered floor, structural welds, fuel tank, clearance and rust, plus full history and inspection.",
+      "summary": "Feng Auto's own site asks $17,000 for the wheelchair-ramp XLT; grouped Craigslist listings show $15,100/$15,900 and 16,000 mi, versus the VIN-matched OfferUp listing at 15,281 mi. Autotrader’s VIN-specific AutoCheck summary: clean title, no reported accident/damage, multiple owners; OfferUp/VinAudit also reports no salvage record. NHTSA VIN lookup (Dec 12): 1 incomplete recall, Ford 10C13/NHTSA 10V316000, headliner pushpins at both B-pillars (increased crash injury risk; Ford repair free). Doc fee extra, amount undisclosed; $377.63 estimated using Illinois’s 2026 documentary-fee limit, not a dealer quote or all-fees cap. Factory window wagon (S9B) modified for wheelchair access; conversion builder and service history unknown. AutoCheck finds 39 historical records; detailed timeline is paid and no dated service records were publicly visible. These are history-database summaries, not original title or service documents; NHTSA may omit some recalls >15 years old.",
+      "ask": "Require recall 10C13 completion before purchase; confirm VIN, odometer, cash price and fees in writing. Request full history/maintenance and conversion records, photos of lowered floor, structural welds, fuel tank, clearance and rust; get independent inspection.",
       "sources": [
         {
           "label": "Dealer listing",
@@ -48,17 +64,29 @@
         {
           "label": "Illinois 2026 documentation fee cap",
           "url": "https://illinoisdealers.com/significant-dealer-issues/"
+        },
+        {
+          "label": "AutoCheck history summary (Autotrader)",
+          "url": "https://www.autotrader.com/cars-for-sale/vehicle/793902338"
+        },
+        {
+          "label": "AutoCheck full report (39 historical records; paid)",
+          "url": "https://www.autocheck.com/vehiclehistory/?vin=NM0KS9BN3AT030431&retail=true&siteId=7101"
+        },
+        {
+          "label": "NHTSA: unrepaired recall 10C13 / 10V316000",
+          "url": "https://www.nhtsa.gov/recalls?vymm=NM0KS9BN3AT030431"
         }
       ]
     },
     "[\"cleveland, oh\",2010,24967,10990]": {
       "vin": "NM0LS6AN5AT041287",
-      "summary": "DAMS Auto: $10,990 base; fee-inclusive AutoList observation $11,388; the $398 difference matches Ohio’s 2026 doc-fee limit (likely doc fee, not itemized confirmation). AutoCheck summary reports clean title, one owner, non-personal use, no reported accidents/damage or open recalls. Matching GovDeals auction ended June 5 in Fredonia, NY at 24,961 mi (now 24,967); sale price/condition unavailable. Factory S6A side/rear glass. CARFAX dealer reviews 3.5/5 (26), BBB C−; mixed experiences are a dealer risk, not proof of a van defect.",
-      "ask": "Request original auction condition report and fleet service records, underbody/rust photos, independent lift inspection, cold/warm transmission test and written fee-inclusive price before travel.",
+      "summary": "DAMS Auto: $10,990 base; fee-inclusive AutoList observation $11,388; the $398 difference matches Ohio’s 2026 doc-fee limit (likely doc fee, not itemized confirmation). Cars.com’s VIN-specific AutoCheck summary: clean title, 1 owner, non-personal use, no reported accidents/damage. NHTSA VIN lookup independently reports 0 unrepaired recalls (Dec 12). AutoCheck finds 18 historical records; maintenance timeline not publicly visible. Matching GovDeals auction ended June 5 in Fredonia, NY at 24,961 mi (now 24,967); sale price/condition unavailable. Factory S6A side/rear glass. CARFAX dealer reviews 3.5/5 (26), BBB C−; mixed experiences are a dealer risk, not proof of a van defect. These are history-database summaries, not original title or service documents; NHTSA may omit some recalls >15 years old.",
+      "ask": "Request full AutoCheck/CARFAX, original auction condition report and fleet service/ATF records, underbody/rust photos, independent lift inspection, cold/warm transmission test and written fee-inclusive price before travel.",
       "sources": [
         {
-          "label": "AutoCheck summary (Cars.com)",
-          "url": "https://www.cars.com/shopping/ford-transit_connect-2010/"
+          "label": "AutoCheck history summary (exact Cars.com listing)",
+          "url": "https://www.cars.com/vehicledetail/e08f9fe0-79f0-45be-99be-f3827092e75f/"
         },
         {
           "label": "Auction history",
@@ -83,6 +111,14 @@
         {
           "label": "Dealer fee disclaimer",
           "url": "https://www.autotrader.com/car-dealers/brunswick-oh/73500097/dams-auto-llc"
+        },
+        {
+          "label": "AutoCheck full report (18 historical records; paid)",
+          "url": "https://www.autocheck.com/vehiclehistory/carscom?vin=NM0LS6AN5AT041287&siteID=7071"
+        },
+        {
+          "label": "NHTSA VIN recall lookup",
+          "url": "https://www.nhtsa.gov/recalls?vymm=NM0LS6AN5AT041287"
         }
       ]
     }
