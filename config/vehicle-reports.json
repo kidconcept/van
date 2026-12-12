@@ -1,0 +1,74 @@
+{
+  "checked_on": "2026-12-12",
+  "records": {
+    "[\"winchester, ky\",2013,15191,11900]": {
+      "vin": "NM0LS6BN6DT147489",
+      "summary": "Town & Country Auto Sales confirms $11,900 and 15,191 mi; older records show 15,140 mi. Listed since Oct 21 (~52 days). Gas XLT cargo van with factory side/rear glass (S6B); advertised 3-month/3,000-mile warranty, subject to terms. Dealer adds a documentary fee but does not state the amount. Title, accidents, ownership, recalls and service history unverified.",
+      "ask": "Request full history, maintenance/ATF records, written warranty coverage, actual doc fee and itemized quote; cold/warm transmission test and underbody inspection.",
+      "sources": [
+        {
+          "label": "Dealer listing & disclaimer",
+          "url": "https://www.tcvehicles.com/vdp/24418366/Used-2013-Ford-Transit-Connect-XLT-for-sale-in-Winchester-KY-40391"
+        },
+        {
+          "label": "Edmunds listing date",
+          "url": "https://www.edmunds.com/used-2012-ford-transit-connect-cincinnati-oh/"
+        },
+        {
+          "label": "Earlier mileage",
+          "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XLT-NM0LS6BN6DT147489"
+        }
+      ]
+    },
+    "[\"chicago, il\",2010,15281,17000]": {
+      "vin": "NM0KS9BN3AT030431",
+      "summary": "Feng Auto's own site asks $17,000 for the wheelchair-ramp XLT; grouped Craigslist listings show $15,100/$15,900 and 16,000 mi, versus the VIN-matched OfferUp listing at 15,281 mi. OfferUp reports clean title and no accident/salvage records in its brief VinAudit summary. Documentary fee extra, amount undisclosed. Factory window wagon (S9B) modified for wheelchair access; conversion details and service history unknown.",
+      "ask": "Confirm VIN, actual odometer and cash price in writing; request conversion builder/records, photos of lowered floor, structural welds, fuel tank, clearance and rust, plus full history and inspection.",
+      "sources": [
+        {
+          "label": "Dealer listing",
+          "url": "https://fengauto.com/ford-and-lincoln"
+        },
+        {
+          "label": "VIN & history summary",
+          "url": "https://offerup.com/item/detail/83b6530a-860d-3438-be95-81b069c5e0ba"
+        },
+        {
+          "label": "Dealer fee disclaimer",
+          "url": "https://www.autotrader.com/car-dealers/chicago-il/1390850/feng-auto-sales"
+        },
+        {
+          "label": "Lower-priced grouped ad",
+          "url": "https://www.craigslist.org/view/d/chicago-2010-ford-transit-connect-low/8WFH2GtkTpFApvTT1y7rEK"
+        }
+      ]
+    },
+    "[\"cleveland, oh\",2010,24967,10990]": {
+      "vin": "NM0LS6AN5AT041287",
+      "summary": "DAMS Auto: $10,990 base; fee-inclusive AutoList observation $11,388 (exact separate fees unconfirmed). AutoCheck summary reports clean title, one owner, non-personal use, no reported accidents/damage or open recalls. Matching GovDeals auction ended June 5 in Fredonia, NY at 24,961 mi (now 24,967); sale price/condition unavailable. Factory S6A side/rear glass. CARFAX dealer reviews 3.5/5 (26), BBB C−; mixed experiences are a dealer risk, not proof of a van defect.",
+      "ask": "Request original auction condition report and fleet service records, underbody/rust photos, independent lift inspection, cold/warm transmission test and written fee-inclusive price before travel.",
+      "sources": [
+        {
+          "label": "AutoCheck summary (Cars.com)",
+          "url": "https://www.cars.com/shopping/ford-transit_connect-2010/"
+        },
+        {
+          "label": "Auction history",
+          "url": "https://www.auctionvalues.com/listings/ford-transit-connect-trucks-auction-results-in-new-york/?Category=16000&ListingType=Auction+Results&Manufacturer=FORD&Model=TRANSIT+CONNECT&ScopeCategoryIDs=27&State=NEW+YORK"
+        },
+        {
+          "label": "Dealer reviews",
+          "url": "https://www.carfax.com/Reviews-Dams-Auto-LLC-Cleveland-OH_GHAS1EWDTM"
+        },
+        {
+          "label": "BBB profile",
+          "url": "https://www.bbb.org/us/oh/cleveland/profile/used-car-dealers/dams-auto-llc-0312-92051041"
+        },
+        {
+          "label": "Fee-inclusive listing",
+          "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN5AT041287&year_max=2013&year_min=2010"
+        }
+      ]
+    }
+  }
+}

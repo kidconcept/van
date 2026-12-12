@@ -110,3 +110,15 @@ for(const [key,evidence] of Object.entries(feeData)){
   if(g&&g.row.price===evidence.asking_price&&evidence.kind!=='undisclosed')assert.equal(outTheDoorPrice(g,{},feeData).feeType,evidence.kind);
 }
 console.log('Dealer fee evidence and out-the-door calculation tests passed.');
+
+// Purchase reports use reviewed stable groups without changing local pins.
+const reportData=require('../config/vehicle-reports.json');
+assert.equal(Object.keys(reportData.records).length,3);
+for(const [key,report] of Object.entries(reportData.records)){
+  const group=groups(currentDB,'review').find(g=>g.key===key);
+  assert.ok(group,key);
+  assert.ok(currentDB.review.some(row=>group.urls.includes(row.url)&&row.vin===report.vin));
+  assert.ok(report.summary&&report.ask&&report.sources.length>0);
+  assert.ok(report.sources.every(source=>new URL(source.url).protocol==='https:'));
+  assert.equal(groups(currentDB,'pinned',{[key]:'pinned'}).find(g=>g.key===key).key,key);
+}

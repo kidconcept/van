@@ -46,6 +46,11 @@
     a{color:var(--link);text-decoration:none;}
     a:hover{text-decoration:underline;}
     .duplicate{margin-left:7px;font-weight:600;white-space:nowrap;}
+    .van-report{margin-top:8px;max-width:280px;font-size:13px;line-height:1.45;}
+    .van-report summary{cursor:pointer;color:var(--link);font-weight:600;width:max-content;}
+    .van-report p{margin:8px 0;}
+    .van-report small{color:var(--muted);display:block;overflow-wrap:anywhere;}
+    .van-report ul{margin:6px 0;padding-left:18px;}
     .empty{color:var(--muted);padding:24px 14px;text-align:center;}
     #trackers-table td:first-child{overflow-wrap:anywhere;}
     th button{font:inherit;color:inherit;padding:0;border:0;background:transparent;cursor:pointer;text-align:left;white-space:nowrap;}
@@ -132,7 +137,7 @@
   const intFmt = new Intl.NumberFormat('en-US');
   const priceFmt = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
   let database={review:[],pinned:[],trash:[]}, folder='review', loaded=false, dispositions={};
-  let pinnedDetails={}, distanceEstimates={}, dealerFeeRecords={};
+  let pinnedDetails={}, distanceEstimates={}, dealerFeeRecords={}, vehicleReports={};
   const status=document.getElementById('save-message');
   const folderButtons=[...document.querySelectorAll('[data-folder]')];
   folderButtons.forEach(btn=>btn.addEventListener('click',()=>{
@@ -235,6 +240,24 @@
     }else wrap.textContent=miles===null?'—':intFmt.format(miles)+' mi';
     return wrap;
   }
+  function vehicleReport(group){
+    const report=vehicleReports[group.key];
+    if(!report||!report.summary||!report.ask)return null;
+    const details=document.createElement('details');details.className='van-report';
+    const summary=document.createElement('summary');summary.textContent='Report';
+    const meta=document.createElement('small');meta.textContent='Checked '+report.checked_on+' · VIN '+report.vin;
+    const findings=document.createElement('p');findings.textContent=report.summary;
+    const ask=document.createElement('p');
+    const label=document.createElement('strong');label.textContent='Ask: ';
+    ask.append(label,report.ask);
+    const sources=document.createElement('ul');
+    for(const source of report.sources??[]){
+      if(!validURL(source.url))continue;
+      const li=document.createElement('li');li.append(link(source.label,source.url));sources.append(li);
+    }
+    details.append(summary,meta,findings,ask,sources);
+    return details;
+  }
   function renderVans() {
     const body=document.querySelector('#vans-table tbody');
     const vans=sortVanGroups(groups(database,folder,dispositions),vanSort,vanAscending,pinnedDetails,distanceEstimates,dealerFeeRecords);
@@ -248,6 +271,10 @@
       group.urls.filter(url=>url!==van.url).forEach((url,i)=>{
         const a=link(String(i+1),url);a.className='duplicate';title.append(' ',a);
       });
+      if(folder==='pinned'){
+        const report=vehicleReport(group);
+        if(report)title.append(report);
+      }
       cell(row,van.year,'number');
       cell(row,intFmt.format(number(van.mileage)),'number');
       cell(row,locationText(van.location)?link(locationText(van.location),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(locationText(van.location))):'—');
@@ -293,9 +320,14 @@
         const data=await response.json();
         return data.records&&typeof data.records==='object'&&!Array.isArray(data.records)?data.records:{};
       }).catch(()=>({}));
+      const reports=fetch('config/vehicle-reports.json',{cache:'no-cache'}).then(async response=>{
+        if(!response.ok)return {};
+        const data=await response.json();
+        return data.records&&typeof data.records==='object'&&!Array.isArray(data.records)?Object.fromEntries(Object.entries(data.records).map(([key,record])=>[key,{...record,checked_on:data.checked_on}])):{};
+      }).catch(()=>({}));
       try{database=(await getRemote()).db;}
       catch{const response=await fetch('findings/database.json',{cache:'no-cache'});if(!response.ok)throw Error();database=validateDB(await response.json());}
-      [distanceEstimates,dealerFeeRecords]=await Promise.all([estimates,fees]);
+      [distanceEstimates,dealerFeeRecords,vehicleReports]=await Promise.all([estimates,fees,reports]);
       loaded=true;renderVans();
     }catch{message(document.querySelector('#vans-table tbody'),vanColumnCount(),'Unable to load data. Refresh the page to try again.');}
   }

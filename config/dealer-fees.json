@@ -117,6 +117,14 @@
       "seller": "Feng Auto Sales",
       "source": "https://www.autotrader.com/car-dealers/chicago-il/1390850/feng-auto-sales",
       "note": "Dealer disclaimer excludes documentation fee, but amount not published. The Craigslist primary listing and dealer listing prices differ; fallback is only an allowance."
+    },
+    "[\"winchester, ky\",2013,15191,11900]": {
+      "asking_price": 11900,
+      "kind": "undisclosed",
+      "seller": "Town & Country Auto Sales",
+      "source": "https://www.tcvehicles.com/vdp/24418366/Used-2013-Ford-Transit-Connect-XLT-for-sale-in-Winchester-KY-40391",
+      "checked_on": "2026-12-12",
+      "note": "Exact dealer listing says dealer documentary fee is additional to advertised price, but does not disclose amount. Use planning allowance until written quote."
     }
   }
 }
