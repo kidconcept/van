@@ -33,3 +33,10 @@ HiBid [Dallas lot 335867351](https://hibid.com/lot/335867351/2013-ford-transit-h
 
 - Copart native exact-model/year inventory: 131 lots (100+31). The four previously verified Actual low-mileage lots remain known; the fifteen unscheduled zero-without-status lots remain unverified. New [Dayton OH lot 81244846](https://www.copart.com/lot/81244846/2012-ford-transit-connect-xl-oh-dayton), 2012 XL, advertises 49,010 mi but has no odometer status and is not assigned to auction. Partial VIN NM0LS7AN7CT****** (S7A, factory solid rear doors); current door configuration unverified. Front-end and side damage. Recheck if sale and actual mileage are published; no qualifying import yet.
 - IAA native 112 lots: Anchorage 46817686 now 150,714 mi (closed out). Syndicated Tustin and Ocoee show zero as placeholder; original inspection reports still pending. Grafton absent from syndicated results.
+
+### December 12 second recheck
+
+- IronPlanet native details for Tustin 15266676 and Ocoee 10695131 still explicitly say inspection report/details Coming Soon; both display Dec 21, time TBD. GovPlanet and Ritchie Bros. show these same lots; do not redouble them across syndicators. Grafton remains absent.
+- Copart Dayton 81244846 native detail still reports 49,010 mi without Actual status and is an Upcoming lot not yet assigned to auction. No verified mileage yet.
+- HiBid 334929645 (Calgary, 243,987 odometer) and 334285948 (123,298 miles) now load and can be excluded. Oakville 335232649 advertises 160,917 miles (Exempt). Batavia 334464943 has a separate published Hours reading of 116,453, not miles; joins 334464944–46 as pending credible odometer. Dallas 335867351 still lacks mileage.
+- A Better Bid completed all 47 cards across two pages: all seven Unknown odometers resolve to explicit Not Actual or Exempt at native detail; three verified sub-50k lots are already grouped with Copart. AutoBidMaster 44 results, 32 distinct screened via ascending/descending sale-date sort and Clean Title quick filter; page 2 does not advance and Salvage Title filter did not apply. Remaining 12 broker cards unverified.

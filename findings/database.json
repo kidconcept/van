@@ -150,7 +150,7 @@
       "year": 2013,
       "mileage": 46544,
       "location": "Kansas City, MO",
-      "price": 12995,
+      "price": 12781,
       "vin": "NM0KS9CN7DT151059"
     },
     {
@@ -960,7 +960,7 @@
       "year": 2013,
       "mileage": 49046,
       "location": "Slatington, PA",
-      "price": 9999,
+      "price": 8999,
       "vin": "NM0LS7CN9DT142193"
     },
     {
@@ -1205,6 +1205,15 @@
       "location": "Chantilly, VA",
       "price": 12399,
       "vin": "NM0LS6BN9CT094480"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN9CT094480&year_max=2013&year_min=2010",
+      "year": 2012,
+      "mileage": 26500,
+      "location": "Chantilly, VA",
+      "price": 12998,
+      "vin": "NM0LS6BN9CT094480"
     }
   ],
   "pinned": [],
@@ -1348,7 +1357,7 @@
       "title": "2013 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
       "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7BN4DT136013/2013-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-phoenix-az",
       "year": 2013,
-      "mileage": 45282,
+      "mileage": 45340,
       "location": "Phoenix, AZ",
       "price": 12999,
       "vin": "NM0LS7BN4DT136013"
@@ -2665,7 +2674,8 @@
         "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6BN9CT094480/?radius=6000",
         "https://www.cargurus.com/details/466588380",
         "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-NM0LS6BN9CT094480",
-        "https://www.carstory.com/inventory/ford-transit-connect-2012-NM0LS6BN9CT094480?range=2001&zip=11377"
+        "https://www.carstory.com/inventory/ford-transit-connect-2012-NM0LS6BN9CT094480?range=2001&zip=11377",
+        "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN9CT094480&year_max=2013&year_min=2010"
       ],
       "keys": [
         "[\"chantilly, va\",2012,26500,12399]",
