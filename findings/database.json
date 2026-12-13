@@ -609,7 +609,7 @@
       "year": 2013,
       "mileage": 46544,
       "location": "Kansas City, MO",
-      "price": 12995,
+      "price": 12781,
       "vin": "NM0KS9CN7DT151059"
     },
     {
@@ -1214,6 +1214,141 @@
       "location": "Chantilly, VA",
       "price": 12998,
       "vin": "NM0LS6BN9CT094480"
+    },
+    {
+      "title": "2010 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.jimclicknissan.com/used-Tucson-2010-Ford-Transit+Connect-XLT-NM0LS7DNXAT024096",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.autotrader.com/cars-for-sale/vehicle/798485204",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.kbb.com/cars-for-sale/vehicle/798485204",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.cargurus.com/details/466705023",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.cars.com/vehicledetail/f5c63567-b828-40b1-9a6c-4e53740659a8/",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect Cargo Van XLT",
+      "url": "https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS7DNXAT024096/?radius=6000",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0LS7DNXAT024096",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DNXAT024096&year_max=2013&year_min=2010",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.carstory.com/inventory/ford-transit-connect-2010-NM0LS7DNXAT024096?range=2001&zip=11377",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://www.jdpower.com/inventory/2010/ford/transit-connect/tucson-az/nm0ls7dnxat024096?dealercode=484061",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Premium",
+      "url": "https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867",
+      "year": 2012,
+      "mileage": 42212,
+      "location": "Jacksonville, FL",
+      "price": null,
+      "vin": "NM0KS9CN1CT108867"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Wagon Premium",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN1CT108867/2012-ford-transit-connect-xlt-wagon-premium-jacksonville-fl",
+      "year": 2012,
+      "mileage": 42212,
+      "location": "Jacksonville, FL",
+      "price": null,
+      "vin": "NM0KS9CN1CT108867"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Van 4D in Chantilly, VA",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN9CT094480/2012-ford-transit-connect-xlt-van-4d-in-chantilly-va-chantilly-va",
+      "year": 2012,
+      "mileage": 26500,
+      "location": "Chantilly, VA",
+      "price": 12399,
+      "vin": "NM0LS6BN9CT094480"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.carfax.com/vehicle/NM0LS6BN9CT094480",
+      "year": 2012,
+      "mileage": 26500,
+      "location": "Chantilly, VA",
+      "price": 12399,
+      "vin": "NM0LS6BN9CT094480"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT Premium",
+      "url": "https://gladstoneautosales.com/vehicle-details/used-2013-ford-transit-connect-xlt-premium-nm0ks9cn7dt151059-in-kansas-city-mo/",
+      "year": 2013,
+      "mileage": 46544,
+      "location": "Kansas City, MO",
+      "price": 12781,
+      "vin": "NM0KS9CN7DT151059"
     }
   ],
   "pinned": [],
@@ -2144,6 +2279,15 @@
       "location": "Dayton, OH",
       "price": null,
       "vin": null
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT ELECTRIC VAN/ NO FUEL",
+      "url": "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit-connect/aOWhBk328RG9H55Mb95sGg",
+      "year": 2010,
+      "mileage": 41708,
+      "location": "San Antonio, TX",
+      "price": 10995,
+      "vin": "NM0LS6BN5AT019739"
     }
   ],
   "duplicate_groups": [
@@ -2272,6 +2416,7 @@
     {
       "key": "[\"kansas city, mo\",2013,46544,12995]",
       "urls": [
+        "https://gladstoneautosales.com/vehicle-details/used-2013-ford-transit-connect-xlt-premium-nm0ks9cn7dt151059-in-kansas-city-mo/",
         "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN7DT151059/2013-ford-transit-connect-xlt-wagon-premium-kansas-city-mo",
         "https://www.cars.com/vehicledetail/c6b90a9f-f743-41e1-988a-c676d944af09/",
         "https://www.carfax.com/vehicle/NM0KS9CN7DT151059",
@@ -2444,7 +2589,8 @@
         "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/jdJCawfx6mnWQvcQkep67W",
         "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/sBYBtGKAqZSzFWdPP42w3L",
         "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/v2pK2zY59GLDt8vgkwfegq",
-        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/f3aHgpu3w9LVT46mnA6RZ1"
+        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit/f3aHgpu3w9LVT46mnA6RZ1",
+        "https://www.craigslist.org/view/d/san-antonio-2010-ford-transit-connect/aOWhBk328RG9H55Mb95sGg"
       ],
       "keys": [
         "[\"san antonio, tx\",2010,41708,10995]",
@@ -2684,11 +2830,51 @@
         "https://www.cargurus.com/details/466588380",
         "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-NM0LS6BN9CT094480",
         "https://www.carstory.com/inventory/ford-transit-connect-2012-NM0LS6BN9CT094480?range=2001&zip=11377",
-        "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN9CT094480&year_max=2013&year_min=2010"
+        "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6BN9CT094480&year_max=2013&year_min=2010",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6BN9CT094480/2012-ford-transit-connect-xlt-van-4d-in-chantilly-va-chantilly-va",
+        "https://www.carfax.com/vehicle/NM0LS6BN9CT094480"
       ],
       "keys": [
         "[\"chantilly, va\",2012,26500,12399]",
         "[\"chantilly, va\",2012,26500,12998]"
+      ]
+    },
+    {
+      "key": "[\"https://www.jimclicknissan.com/used-Tucson-2010-Ford-Transit+Connect-XLT-NM0LS7DNXAT024096\"]",
+      "urls": [
+        "https://www.jimclicknissan.com/used-Tucson-2010-Ford-Transit+Connect-XLT-NM0LS7DNXAT024096",
+        "https://www.autotrader.com/cars-for-sale/vehicle/798485204",
+        "https://www.kbb.com/cars-for-sale/vehicle/798485204",
+        "https://www.cargurus.com/details/466705023",
+        "https://www.cars.com/vehicledetail/f5c63567-b828-40b1-9a6c-4e53740659a8/",
+        "https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS7DNXAT024096/?radius=6000",
+        "https://www.carfax.com/vehicle/NM0LS7DNXAT024096",
+        "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DNXAT024096&year_max=2013&year_min=2010",
+        "https://www.carstory.com/inventory/ford-transit-connect-2010-NM0LS7DNXAT024096?range=2001&zip=11377",
+        "https://www.jdpower.com/inventory/2010/ford/transit-connect/tucson-az/nm0ls7dnxat024096?dealercode=484061"
+      ],
+      "keys": [
+        "[\"https://www.jimclicknissan.com/used-Tucson-2010-Ford-Transit+Connect-XLT-NM0LS7DNXAT024096\"]",
+        "[\"https://www.autotrader.com/cars-for-sale/vehicle/798485204\"]",
+        "[\"https://www.kbb.com/cars-for-sale/vehicle/798485204\"]",
+        "[\"https://www.cargurus.com/details/466705023\"]",
+        "[\"https://www.cars.com/vehicledetail/f5c63567-b828-40b1-9a6c-4e53740659a8/\"]",
+        "[\"https://www.edmunds.com/ford/transit-connect/2010/vin/NM0LS7DNXAT024096/?radius=6000\"]",
+        "[\"https://www.carfax.com/vehicle/NM0LS7DNXAT024096\"]",
+        "[\"https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DNXAT024096&year_max=2013&year_min=2010\"]",
+        "[\"https://www.carstory.com/inventory/ford-transit-connect-2010-NM0LS7DNXAT024096?range=2001&zip=11377\"]",
+        "[\"https://www.jdpower.com/inventory/2010/ford/transit-connect/tucson-az/nm0ls7dnxat024096?dealercode=484061\"]"
+      ]
+    },
+    {
+      "key": "[\"https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867\"]",
+      "urls": [
+        "https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN1CT108867/2012-ford-transit-connect-xlt-wagon-premium-jacksonville-fl"
+      ],
+      "keys": [
+        "[\"https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867\"]",
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN1CT108867/2012-ford-transit-connect-xlt-wagon-premium-jacksonville-fl\"]"
       ]
     }
   ]
