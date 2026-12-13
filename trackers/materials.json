@@ -79,6 +79,7 @@
     "freight_from_ft": 8,
     "products": [
       {"inches": [0.25, 0.25, 0.0625], "description": "6061-T6 · Mill · 1/16″ radius", "url": "https://orangealuminum.com/ar610250063/", "prices": {"4": 2.74, "6": 3.76, "8": 5.45, "12": 6.95}},
+      {"inches": [0.25, 0.25, 0.0625], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/a630250063/", "prices": {"4": 2.62, "6": 3.77, "8": 4.82, "12": 6.96}},
       {"inches": [0.375, 0.375, 0.0625], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/a630375063/", "prices": {"4": 4.19, "6": 6.03, "8": 7.72, "12": 11.13}},
       {"inches": [0.5, 0.375, 0.0625], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/au6305000375063/", "prices": {"4": 5.03, "6": 6.89, "8": 9.25, "12": 14.80}},
       {"inches": [0.5, 0.5, 0.0625], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/a630500063/", "prices": {"4": 6.23, "6": 9.53, "8": 11.55, "12": 21.81}},
@@ -357,6 +358,160 @@
     "shipping": "Sold in multiples of two at $8.39 each. The listed pair costs $16.78. Check shipping at checkout.",
     "products": [
       {"inches":[1,1,0.0625],"description":"6063-T52 · Mill · G816313162","pieces":2,"prices":{"1":16.78}}
+    ]
+  },
+  {
+    "name": "Bobco Metals",
+    "url": "https://www.bobcometal.com/metals/aluminum/6063-aluminum/6063-aluminum-angles.html?___store=default",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.bobcometal.com/faq",
+    "shipping": "Select 1″ × 1″ × 1/16″ and a stock or cut length. Los Angeles pickup available. Check delivery and fees for a full 16 ft bar.",
+    "products": [
+      {"inches":[1,1,0.0625],"description":"6063-T5 · ALAN1X1X.063X16","fulfillment":"Confirm","prices":{"1":10.58,"2":12.41,"4":16.06,"6":19.72,"8":23.38,"10":27.03,"12":30.69,"16":23.4}}
+    ]
+  },
+  {
+    "name": "Cut2Size Metals",
+    "url": "https://cut2sizemetals.com/products/aluminum-angle/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://cut2sizemetals.com/shipping-information",
+    "shipping": "Single-piece calculator prices for 72″ and 192″. UPS charges extra for packages 6 ft or longer. Packages over 9 ft require freight.",
+    "oversize_from_ft": 6,
+    "freight_from_ft": 10,
+    "products": [
+      {"inches":[0.5,0.5,0.125],"description":"6063-T52 · Mill","prices":{"6":28.8,"16":43.11}},
+      {"inches":[0.75,0.75,0.0625],"description":"6063-T52 · Mill","prices":{"6":34.55,"16":47.81}}
+    ]
+  },
+  {
+    "name": "Midwest Steel & Aluminum",
+    "url": "https://www.midweststeelsupply.com/store/6063aluminumarchitecturalangleequalleg",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.midweststeelsupply.com/store/index.php",
+    "shipping": "Choose 72″ for a cut piece or 192″ for one stock bar. Freight estimate in cart.",
+    "products": [
+      {"inches":[0.75,0.75,0.0625],"description":"6063-T52 · Architectural","fulfillment":"Confirm","prices":{"6":27.61,"16":46.62}},
+      {"inches":[0.5,0.5,0.125],"description":"6063-T52 · Architectural","fulfillment":"Confirm","prices":{"6":29.93,"16":52.83}}
+    ]
+  },
+  {
+    "name": "Dunn Lumber",
+    "url": "https://www.dunnlumber.com/stanley-extruded-aluminum-angle-stock-1-2-x-48-mill-finish-stann247262.html",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.dunnlumber.com/shipping-policy",
+    "shipping": "STANN247262 is sold individually. Check pickup stock and delivery options at your branch.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"Stanley · Mill · N247-262","fulfillment":"Local","prices":{"4":6.18}}
+    ]
+  },
+  {
+    "name": "Fastenal",
+    "url": "https://www.fastenal.com/product/Raw%20Materials/Metal/Metal%20Angles",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.fastenal.com/fast/services-and-solutions/locker-pickup",
+    "shipping": "Online prices per piece. Confirm local branch inventory and delivery options before ordering.",
+    "products": [
+      {"inches":[1,1,0.125],"description":"6061 · ASTM B221 · 0953311","url":"https://www.fastenal.com/product/details/0953311","fulfillment":"Confirm","prices":{"6":23.38}},
+      {"inches":[1.5,1.5,0.125],"description":"6061 · ASTM B221 · 0953312","url":"https://www.fastenal.com/product/details/0953312","fulfillment":"Confirm","prices":{"6":28.34}}
+    ]
+  },
+  {
+    "name": "Grainger",
+    "url": "https://www.grainger.com/category/raw-materials/metals/aluminum/aluminum-angles-channels/inch-aluminum-angle-stock?cpnuser=false",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.grainger.com/content/mc/policies/delivery",
+    "shipping": "Web price per piece. Availability and delivery depend on the branch and address. Check for special freight charges.",
+    "products": [
+      {"inches":[0.75,0.75,0.0625],"description":"6063-T52 · Mill · 897KC4","url":"https://www.grainger.com/product/Aluminum-Angle-6063-897KC4","fulfillment":"Confirm","prices":{"4":21.46}},
+      {"inches":[0.75,0.75,0.0625],"description":"6063-T52 · Mill · 897KC7","url":"https://www.grainger.com/product/Aluminum-Angle-6063-897KC7","fulfillment":"Confirm","prices":{"7":27.57}},
+      {"inches":[1,1,0.0625],"description":"6063-T52 · Mill · 897KD2","url":"https://www.grainger.com/product/Aluminum-Angle-6063-897KD2","fulfillment":"Confirm","prices":{"4":25}},
+      {"inches":[1,1,0.0625],"description":"6063-T52 · Mill · 897KD4","url":"https://www.grainger.com/product/Aluminum-Angle-6063-897KD4","fulfillment":"Confirm","prices":{"6":29.99}},
+      {"inches":[1,1,0.0625],"description":"6063-T52 · Mill · 897KD5","url":"https://www.grainger.com/product/Aluminum-Angle-6063-897KD5","fulfillment":"Confirm","prices":{"7":35.2}}
+    ]
+  },
+  {
+    "name": "McMaster-Carr",
+    "url": "https://www.mcmaster.com/products/aluminum-angles/architectural-6063-aluminum-90-angles~~/?s=aluminum-angles",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.mcmaster.com/info/delivery/",
+    "shipping": "In the architectural 6063 chart, select the item number for the correct length. Delivery charges appear as you build the order.",
+    "products": [
+      {"inches":[0.25,0.25,0.0625],"description":"6063-T5 · 88805K134 / 88805K138","fulfillment":"Confirm","prices":{"4":4.23,"8":5.87}},
+      {"inches":[0.375,0.375,0.046875],"description":"6063-T5 · 88805K267 / 88805K268","fulfillment":"Confirm","prices":{"4":4.78,"8":6.64}}
+    ]
+  },
+  {
+    "name": "Menards",
+    "url": "https://www.menards.com/main/hardware/sheet-metal-rods/steelworks-1-2-x-96-aluminum-angle/11365/p-1444432409150-c-9215.htm",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.menards.com/main/footer/help-center/orders-shipping/c-19280.htm",
+    "shipping": "Regular price for one 96″ bar, excluding rebates. Westover, WV store view. Check local pickup and delivery.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"6063-T5 · SteelWorks · 11365","fulfillment":"Local","prices":{"8":11.48}}
+    ]
+  },
+  {
+    "name": "Tampa Steel & Supply",
+    "url": "https://tampasteel.com/product/aluminum-angle/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://tampasteel.com/shipping-and-delivery/",
+    "shipping": "Select the ⅛″ × 2″ 6063 option for the 20 ft length. Pick up in Tampa. Call for cuts or delivery.",
+    "products": [
+      {"inches":[2,2,0.125],"description":"6063 · ALAN125200","fulfillment":"Pickup","prices":{"20":98.8}}
+    ]
+  },
+  {
+    "name": "Tractor Supply",
+    "url": "https://www.tractorsupply.com/tsc/product/national-hardware-4203bc-1-2-in-x-1-16-in-x-48-in-solid-angle-mill-red-3501217",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.tractorsupply.com/tsc/cms/policies-information/customer-solutions/terms-and-conditions-of-use",
+    "shipping": "Franklin, TN area store listings. Check your store for pickup or delivery. The ¾″ bar had stock at a nearby store.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"SteelWorks · 3501217","url":"https://www.tractorsupply.com/tsc/product/national-hardware-4203bc-1-2-in-x-1-16-in-x-48-in-solid-angle-mill-red-3501217","fulfillment":"Local","prices":{"4":8.99}},
+      {"inches":[0.75,0.75,0.0625],"description":"SteelWorks · 3501267","url":"https://www.tractorsupply.com/tsc/product/national-hardware-4203bc-3-4-in-x-1-16-in-x-72-in-solid-angle-mill-red-3501267","fulfillment":"Local","prices":{"6":17.99}}
+    ]
+  },
+  {
+    "name": "Ryerson",
+    "url": "https://www.ryerson.com/store/products/41e3995e-6b1e-4253-9455-5aa82fa4c893/?altPartNumber=160001553",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.ryerson.com/store/aluminum/structural/angle?page=1&view=guided",
+    "shipping": "Location-specific example for the site’s default ZIP 10009. The calculator showed $409.55 for one full 192″ bar, with price subject to change in cart. Reprice locally before ordering.",
+    "products": [
+      {"inches":[0.75,0.75,0.0625],"description":"6063-T52 · 160001553 · ZIP 10009","fulfillment":"Confirm","prices":{"16":409.55}}
+    ]
+  },
+  {
+    "name": "Bronson Metals & Supply",
+    "url": "https://www.bronsonmetals.com/collections/aluminum-angle-stock/products/1-2-x-1-2-x-1-8-aluminum-angle",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.bronsonmetals.com/collections/aluminum-angle-stock/products/1-2-x-1-2-x-1-8-aluminum-angle",
+    "shipping": "The selector lists 1, 2 and 3 ft cuts. Entire Stick means one 25 ft bar. Confirm shipping or pickup before ordering.",
+    "products": [
+      {"inches":[0.75,0.75,0.125],"description":"6061-T6 · Equal angle","fulfillment":"Confirm","prices":{"1":2,"2":4,"3":6,"25":35}}
+    ]
+  },
+  {
+    "name": "Do it Best",
+    "url": "https://www.doitbest.com/product/766031/hillman-steelworks-milled-1-2-in-x-8-ft-1-16-in-aluminum-solid-angle-766031/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.doitbest.com/global/faqs/",
+    "shipping": "Nuñez Depot Hardware in the Bronx, NY. Home delivery offered for 4 and 6 ft. The 8 ft bar is pickup or ship-to-store only. Check your store.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"SteelWorks · Mill · 11364","url":"https://www.doitbest.com/product/766869/hillman-steelworks-milled-1-2-in-x-4-ft-1-16-in-aluminum-solid-angle-766869/","fulfillment":"Confirm","prices":{"4":8.99}},
+      {"inches":[0.5,0.5,0.0625],"description":"SteelWorks · Mill · 11346","url":"https://www.doitbest.com/product/766022/hillman-steelworks-milled-1-2-in-x-6-ft-1-16-in-aluminum-solid-angle-766022/","fulfillment":"Confirm","prices":{"6":10.49}},
+      {"inches":[0.5,0.5,0.0625],"description":"SteelWorks · Mill · 11365","url":"https://www.doitbest.com/product/766031/hillman-steelworks-milled-1-2-in-x-8-ft-1-16-in-aluminum-solid-angle-766031/","fulfillment":"Pickup","prices":{"8":13.99}}
+    ]
+  },
+  {
+    "name": "True Value",
+    "url": "https://www.truevalue.com/product/766022/hillman-steelworks-milled-1-2-in-x-6-ft-1-16-in-aluminum-solid-angle-766022/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.truevalue.com/global/faqs/#shipping-and-delivery--options",
+    "shipping": "Harrys Paint & Hardware in Middle Village, NY. Delivery available on the 4 and 6 ft lengths. Verify prices for your address.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"SteelWorks · Mill · 11364","url":"https://www.truevalue.com/product/766869/hillman-steelworks-milled-1-2-in-x-4-ft-1-16-in-aluminum-solid-angle-766869/","fulfillment":"Confirm","prices":{"4":8.99}},
+      {"inches":[0.5,0.5,0.0625],"description":"SteelWorks · Mill · 11346","url":"https://www.truevalue.com/product/766022/hillman-steelworks-milled-1-2-in-x-6-ft-1-16-in-aluminum-solid-angle-766022/","fulfillment":"Confirm","prices":{"6":11.99}}
     ]
   }
 ]

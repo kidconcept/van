@@ -38,6 +38,8 @@ assert.equal(live.find(r => r.name === 'Orange Aluminum' && r.feet === 6 &&
 assert.equal(ouncesPerFoot([0.5, 0.5, 0.0625]), 1.096875);
 assert.equal(angleSize([0.5, 0.375, 0.0625]), '½ × ⅜ × 1/16');
 
+assert.equal(angleSize([0.375, 0.375, 3/64]), '⅜ × ⅜ × 3/64');
+
 const small = [0.25, 0.25, 0.0625], large = [1, 1, 0.05];
 const rows = materialOffers([{name:'Sample', freight_from_ft:10, oversize_from_ft:8, products:[
   {inches:small, prices:{4:4, 6:5, 8:6, 12:7}},

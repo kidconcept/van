@@ -26,6 +26,8 @@ Store pricing progress for each supplier in [the directory](trackers/suppliers.j
 | Unavailable | `unavailable` | The selected item is unavailable. Recheck before importing. |
 | Priced | `priced` | At least one imported angle has a numeric price per foot. This does not guarantee current availability or cover every product. |
 
+Compare the cost of buying one bar at a time. Use quantity one in product calculators and skip bulk discounts. Record store or ZIP-specific pricing in the supplier notes.
+
 For each refresh, check the supplier’s own product and shipping pages. Confirm the exact finish, bar length, piece count, sale price and availability before updating the supplier’s date. Keep quote-only prices as JSON null. Record both legs and the wall in inches. Use `prices` for the total USD price by individual bar length in feet, with `pieces` for packs. For per-foot listings use `per_ft` with `lengths_ft`. The site calculates USD per linear foot before shipping and taxes. Weights use nominal cross sections and a density of 0.0975 lb/in³ for [6061](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061T6) and [6063](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6063T5). For irregular offcuts, divide exact inches by 12 before storing the length. Keep pickup-only items out of parcel results. Run `node tests/test_materials.js` and `node tests/test_suppliers.js` after changes.
 
 ## Findings database

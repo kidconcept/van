@@ -4,7 +4,7 @@ function ouncesPerFoot([a, b, wall]) {
 }
 
 function angleSize(inches) {
-  const labels = {0.25: '¼', 0.375: '⅜', 0.5: '½', 0.75: '¾', 1.5: '1½', 0.125: '⅛', 0.0625: '1/16', 0.05: '1/20'};
+  const labels = {0.25: '¼', 0.375: '⅜', 0.5: '½', 0.75: '¾', 1.5: '1½', 0.125: '⅛', 0.0625: '1/16', 0.05: '1/20', 0.046875: '3/64'};
   return inches.map(n => labels[n] || String(n)).join(' × ');
 }
 
