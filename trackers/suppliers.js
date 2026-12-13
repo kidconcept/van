@@ -179,6 +179,7 @@ function renderSuppliers(suppliers, priceSources = []) {
     const code = location.hash.split('/')[1] || '';
     if (state.value !== code) {
       form.reset();
+      order = 0;
       setStates();
       state.value = code;
     }
@@ -200,11 +201,14 @@ function renderSuppliers(suppliers, priceSources = []) {
     if (e.target !== query) update();
   });
   form.addEventListener('input', e => { if (e.target === query) draw(); });
-  form.addEventListener('reset', () => queueMicrotask(() => {
+  // The native reset event fires before the controls change. Redraw only after reset() returns.
+  form.querySelector('button[type="reset"]').addEventListener('click', event => {
+    event.preventDefault();
+    form.reset();
     order = 0;
     setStates();
     update();
-  }));
+  });
   window.addEventListener('hashchange', syncHash);
   form.hidden = false;
   setStates();
