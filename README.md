@@ -4,7 +4,7 @@ A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect
 
 ## Review
 
-The web view is in [index.html](index.html). It reads the repository data directly and provides two tabs: Vans and Trackers. To preview locally, run `python -m http.server 8000` from the repository root and open http://localhost:8000.
+Open the [live van finder](https://kidconcept.github.io/van/) or view its [HTML source](index.html). It reads the repository data directly and provides two tabs: Vans and Trackers. To preview locally, run `python -m http.server 8000` from the repository root and open http://localhost:8000.
 
 - [Trackers](trackers/README.md) — vehicle sources and latest check outcomes.
 - [Trackers → Materials](https://kidconcept.github.io/van/#materials) — US suppliers, shipping policies and aluminum angle prices.
