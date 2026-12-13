@@ -13,9 +13,20 @@ Open the [live van finder](https://kidconcept.github.io/van/) or view its [HTML 
 
 ## Materials
 
-[Materials](trackers/materials.json) is a separate list of US suppliers and selected aluminum angle offers. Expand **US suppliers & shipping** for direct links, shipping terms and check dates. **Best $/ft** shows the lowest observed rate per product after filters. Choose **All lengths** to see each individual offer. **Parcel only** excludes oversize and freight lengths. Shipping classes assume a small order and actual delivery costs depend on order size and destination.
+[Materials](trackers/materials.json) is a separate list of US suppliers and selected aluminum angle offers. Open [US suppliers](https://kidconcept.github.io/van/#suppliers) to filter by pricing progress, delivery and business location. Sort by **Progress** to group similar checks. Choose **Without price** to see every supplier that still needs a rate. **Best $/ft** shows the lowest observed rate per product after filters. Choose **All lengths** to see each individual offer. **Parcel only** excludes oversize and freight lengths. Shipping classes assume a small order and actual delivery costs depend on order size and destination.
 
-For each refresh, check the supplier’s own product and shipping pages. Confirm the exact finish, bar length, piece count, sale price and availability before updating the supplier’s date. Keep quote-only prices as JSON null. Record both legs and the wall in inches. Use `prices` for the total USD price by individual bar length in feet, with `pieces` for packs. For per-foot listings use `per_ft` with `lengths_ft`. The site calculates USD per linear foot before shipping and taxes. Weights use nominal cross sections and a density of 0.0975 lb/in³ for [6061](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061T6) and [6063](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6063T5). Run `node tests/test_materials.js` after changes.
+Store pricing progress for each supplier in [the directory](trackers/suppliers.json). Use `pricing_status`, `pricing_checked` (YYYY-MM-DD, omitted until the first attempt) and a short `pricing_note` describing any unresolved step. Keep `last_checked` for the directory listing. Update prices and progress together, matching the supplier name exactly.
+
+| Progress | Stored value | When to use it |
+| --- | --- | --- |
+| Not started | `pending` | The directory entry has no pricing check yet. |
+| Needs review | `review` | The unit, stock, access or price still needs verification. |
+| Catalog only | `catalog` | The checked catalog lists stock or capabilities without a usable selling price. |
+| Quote needed | `quote` | The next step is a quote or a call to sales. No request is implied. |
+| Unavailable | `unavailable` | The selected item is unavailable. Recheck before importing. |
+| Priced | `priced` | At least one imported angle has a numeric price per foot. This does not guarantee current availability or cover every product. |
+
+For each refresh, check the supplier’s own product and shipping pages. Confirm the exact finish, bar length, piece count, sale price and availability before updating the supplier’s date. Keep quote-only prices as JSON null. Record both legs and the wall in inches. Use `prices` for the total USD price by individual bar length in feet, with `pieces` for packs. For per-foot listings use `per_ft` with `lengths_ft`. The site calculates USD per linear foot before shipping and taxes. Weights use nominal cross sections and a density of 0.0975 lb/in³ for [6061](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061T6) and [6063](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6063T5). For irregular offcuts, divide exact inches by 12 before storing the length. Keep pickup-only items out of parcel results. Run `node tests/test_materials.js` and `node tests/test_suppliers.js` after changes.
 
 ## Findings database
 

@@ -148,5 +148,215 @@
       {"inches":[0.75,0.75,0.063],"description":"Wichita, KS · A-A0000001","per_ft":0.73,"unitOnly":true,"fulfillment":"Confirm"},
       {"inches":[1,1,0.063],"description":"Wichita, KS · A-A0000003","per_ft":1.09,"unitOnly":true,"fulfillment":"Confirm"}
     ]
+  },
+  {
+    "name": "Ace Hardware",
+    "url": "https://www.acehardware.com/departments/hardware/angles-braces-and-brackets/metal-angles/51711",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.acehardware.com/customer-service-center/pickup-delivery-shipping",
+    "shipping": "Ace lists a price for one 96″ bar. Select a store to check local stock, pricing and pickup or delivery.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"SteelWorks 11365 · #51711","fulfillment":"Local","prices":{"8":11.99}}
+    ]
+  },
+  {
+    "name": "Aircraft Spruce",
+    "url": "https://www.aircraftspruce.com/catalog/mepages/alumangle3.php",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.aircraftspruce.com/terms_conditions.php",
+    "shipping": "Select the part number and length. Rates are per foot. Expect extra handling above 60″ and confirm long-bar freight before ordering.",
+    "oversize_from_ft": 6,
+    "products": [
+      {"inches":[0.75,0.75,0.062],"description":"6061-T6 · 03-00185","per_ft":2.84,"lengths_ft":[1,3,6,12]},
+      {"inches":[1,1,0.062],"description":"6061-T6 · 03-00187","per_ft":3.35,"lengths_ft":[1,3,6,12]},
+      {"inches":[0.75,0.75,0.125],"description":"6061-T6 · 03-47900","per_ft":1.85,"lengths_ft":[1,2,3,4,5,6,7,8,9,10,11,12]},
+      {"inches":[1,1,0.125],"description":"6061-T6 · 03-48000","per_ft":3.5,"lengths_ft":[1,2,3,4,5,6,7,8,9,10,11,12]}
+    ]
+  },
+  {
+    "name": "Alcobra Metals",
+    "url": "https://alcobrametals.com/product/1-2-x-1-2-x-1-16-6063t52-alngle/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://alcobrametals.com/shipping-policy/",
+    "shipping": "Select Bandsaw. A separate $25 cutting fee appears for one bar, excluded from the material rate. UPS depends on size and weight.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"6063-T52 · Add $25 bandsaw fee","prices":{"4":3.89,"6":5.83}}
+    ]
+  },
+  {
+    "name": "All Metals Inc.",
+    "url": "https://allmetalsinc.com/products/aluminum-angle-1-2-x-1-2-x-1-8-grade-6063",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://allmetalsinc.com/pages/shipping-returns",
+    "shipping": "Choose a whole-inch length with no extra fraction. UPS shipping or free local pickup. Confirm oversize fees on 96″ cuts.",
+    "oversize_from_ft": 8,
+    "products": [
+      {"inches":[0.5,0.5,0.125],"description":"6063 · Cut to size","prices":{"4":10.57,"6":12.99,"8":15.42}}
+    ]
+  },
+  {
+    "name": "Angeles Millwork",
+    "url": "https://angelesmillwork.com/products/hardware/flat-angle-bar-rod-stock/angle-u-channel/hillman-steelworks-2-in-x-8-ft-aluminum-solid-angle",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://angelesmillwork.com/about-us/terms-and-conditions",
+    "shipping": "Check stock in Port Angeles, WA. The store notes a $20 fuel surcharge on shipped orders. Confirm service for 96″ bars.",
+    "products": [
+      {"inches":[2,2,0.0625],"description":"Hillman Steelworks · #754089","fulfillment":"Local","prices":{"8":39.99}}
+    ]
+  },
+  {
+    "name": "Busy Beaver",
+    "url": "https://busybeaver.com/p/aluminum-angle-053538564247",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://busybeaver.com/p/aluminum-angle-053538564247",
+    "shipping": "Delmont, PA showed two pieces with local pickup or delivery and a limit of two. Check stock at your selected store.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"Steelworks 11346 · Delmont, PA","fulfillment":"Local","prices":{"6":11.99}}
+    ]
+  },
+  {
+    "name": "Des Moines Steel",
+    "url": "https://dmsteel.com/products/3-4-x-3-4-aluminum-angle-6063-thickness-1-8",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://dmsteel.com/pages/delivery",
+    "shipping": "Single pieces. US shipping calculated at checkout, with pickup in Des Moines. Check local order minimums for truck delivery.",
+    "products": [
+      {"inches":[0.75,0.75,0.125],"description":"Real Steel · Equal leg","prices":{"3":7.3,"4":8.9,"5":10.5,"6":12.1}}
+    ]
+  },
+  {
+    "name": "Gunter Metals",
+    "url": "https://guntermetals.com/products/1-1-2-1-1-2-aluminum-angle-6061",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://guntermetals.com/products/1-1-2-1-1-2-aluminum-angle-6061",
+    "shipping": "Cut to length in Dickson, TN. Pickup only. The per-foot rate includes cuts.",
+    "products": [
+      {"inches":[1.5,1.5,0.125],"description":"6061 · Cuts included","fulfillment":"Pickup","per_ft":6.81,"unitOnly":true}
+    ]
+  },
+  {
+    "name": "Home Depot",
+    "url": "https://www.homedepot.com/p/Everbilt-1-2-in-x-4-ft-1-16-in-Thick-Aluminum-Angle-Metal-Stock-6443/340451538",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.homedepot.com/c/delivery",
+    "shipping": "Local price and availability may vary. Check your ZIP for store pickup and delivery.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"Everbilt 6443 · 6063-T5","fulfillment":"Local","prices":{"4":7.26}}
+    ]
+  },
+  {
+    "name": "Metals4U / Westbrook Metals",
+    "url": "https://www.metals4uonline.com/aluminum-angle-6063-1halfx1halfx1_16th/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.metals4uonline.com/ShippingPolicy/",
+    "shipping": "Choose 48″ or 72″ for one piece, or 10pcs @ 48″ for the full pack. Cut items are nonreturnable. Verify shipping at checkout.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"6063-T5 · AAN631212116","fulfillment":"Confirm","prices":{"4":8.85,"6":10.85}},
+      {"inches":[0.5,0.5,0.0625],"description":"6063-T5 · 10-pack","pieces":10,"fulfillment":"Confirm","prices":{"4":77.5}}
+    ]
+  },
+  {
+    "name": "New York Metal",
+    "url": "https://www.newyorkmetal.com/c-68-angles.aspx",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.newyorkmetal.com/t-shipping.aspx",
+    "shipping": "Mill finish. $100 minimum to ship, plus $25 packing below $250. Over 92″ requires a truck unless cut. The $5 option is only 47″ long.",
+    "freight_from_ft": 8,
+    "products": [
+      {"inches":[0.8125,0.8125,0.0625],"description":"#136 · Mill","url":"https://www.newyorkmetal.com/p-24-136-1316-x-1316-x-116angle.aspx","prices":{"12":13.5}},
+      {"inches":[0.25,0.5,0.0625],"description":"#149 · Mill","url":"https://www.newyorkmetal.com/p-17-149-14-x-12-x-116angle-unequal-legs.aspx","prices":{"12":26.0}},
+      {"inches":[0.5,0.5,0.0625],"description":"#269 · Mill","url":"https://www.newyorkmetal.com/p-20-269-12-x-12-x-116-angle.aspx","prices":{"12":20.0}},
+      {"inches":[0.75,0.75,0.0625],"description":"#369 · Mill","url":"https://www.newyorkmetal.com/p-138-369-34-x-34-x-116angle.aspx","prices":{"3.9166666666666665":5.0,"12":28.0}},
+      {"inches":[1,1,0.0625],"description":"#469 · Mill","url":"https://www.newyorkmetal.com/p-68-469-1-x-1-x-116angle.aspx","prices":{"12":35.0}}
+    ]
+  },
+  {
+    "name": "Online Metal Supply",
+    "url": "https://onlinemetalsupply.com/2-x-2-x-1-16-6063-t52-aluminum-angle/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://onlinemetalsupply.com/shipping/",
+    "shipping": "Select the exact length and pack size. Prices include standard shipping in the lower 48. Only lengths showing available inventory are included.",
+    "products": [
+      {"inches":[2,2,0.0625],"description":"6063-T52 · Single","prices":{"1":19.16,"1.5":19.94,"2":22.64,"3":25.18,"3.75":28.29,"6":65.43}},
+      {"inches":[2,2,0.0625],"description":"6063-T52 · 3-pack","pieces":3,"prices":{"1":24.03,"1.5":24.62,"2":30.23,"3":36.68,"6":79.92}}
+    ]
+  },
+  {
+    "name": "Shapiro Metal Supply",
+    "url": "https://www.shapirosupply.com/aluminum?cat=659",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.shapirosupply.com/about-shapiro-metal-supply",
+    "shipping": "Choose the .065″ wall listing with the stated length. Confirm carrier and long-item rates before ordering.",
+    "products": [
+      {"inches":[1,1,0.065],"description":"6063-T52 · Architectural","fulfillment":"Confirm","prices":{"3":10.8,"4":13.4,"5":16.0,"6":17.4,"7.5":21.0}}
+    ]
+  },
+  {
+    "name": "Space Coast Steel",
+    "url": "https://spacecoaststeel.com/product/aluminum-angle-6063-t5/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://spacecoaststeel.com/product/aluminum-angle-6063-t5/",
+    "shipping": "Pickup only for these offcuts in Cocoa, FL. Confirm each exact length with the seller. The 8 ft piece with 1½″ legs was sold out.",
+    "products": [
+      {"inches":[0.75,0.75,0.125],"description":"6063-T5 · 89⅝″ remnant","fulfillment":"Pickup","prices":{"7.46875":7.55}},
+      {"inches":[1.5,1.5,0.0625],"description":"6063-T5 · 51¾″ remnant","fulfillment":"Pickup","prices":{"4.3125":4.73}},
+      {"inches":[2,2,0.0625],"description":"6063-T5 · 74″ remnant","fulfillment":"Pickup","prices":{"6.166666666666667":9.04}},
+      {"inches":[2,2,0.125],"description":"6061-T6 · Offcuts","fulfillment":"Pickup","prices":{"8":23.52,"10":29.4}}
+    ]
+  },
+  {
+    "name": "St. Peters Hardware",
+    "url": "https://stpetershardware.com/collections/hardware-metal-stock/products/aluminum-angle-1-8-x-1-5-x-48-in",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://stpetershardware.com/collections/hardware-metal-stock/products/aluminum-angle-1-8-x-1-5-x-48-in",
+    "shipping": "Confirm pickup or shipping and stock with the store for SKU 134541.",
+    "products": [
+      {"inches":[1.5,1.5,0.125],"description":"6063-T5 · #134541","fulfillment":"Confirm","prices":{"4":34.99}}
+    ]
+  },
+  {
+    "name": "Steel Supply LP",
+    "url": "https://www.steelsupplylp.com/stores/search-results?page=0&q=aluminum&store=Steel-Supply-Store",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.steelsupplylp.com/sku/154885",
+    "shipping": "Single full bars ship by freight. Confirm lead time and the freight quote. Cut charges are extra.",
+    "freight_from_ft": 1,
+    "products": [
+      {"inches":[1,1,0.188],"description":"6061-T6 · #154885","url":"https://www.steelsupplylp.com/sku/154885","prices":{"25":64.54}},
+      {"inches":[2,2,0.125],"description":"6061-T6 · #103419","url":"https://www.steelsupplylp.com/sku/103419","prices":{"25":94.85}}
+    ]
+  },
+  {
+    "name": "Stock Car Steel & Aluminum",
+    "url": "https://www.stockcarsteel.com/6063-Aluminum-Angle",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.stockcarsteel.com/faqs",
+    "shipping": "Select 0.5″ height, 0.5″ width and 0.063″ thickness. Enter cut length in inches, up to 94″. The listed $0.06/in equals $0.72/ft. Confirm cutting fees and shipping.",
+    "products": [
+      {"inches":[0.5,0.5,0.063],"description":"6063 · $0.06/in · Custom cuts","fulfillment":"Confirm","per_ft":0.72,"lengths_ft":[1,2,3,4,5,6,7]}
+    ]
+  },
+  {
+    "name": "Wheeler Metals",
+    "url": "https://wheelermetals.com/store/products/cat/100/angle",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://wheelermetals.com/pages/delivery",
+    "shipping": "12 ft 6 in bars. Check regional truck routes. The seller lists a $100 drop charge with no minimum order.",
+    "products": [
+      {"inches":[1,1,0.125],"description":"Aluminum · #18813","url":"https://wheelermetals.com/store/products/d/18813/1-inch-x-1-inch-x-one-eighth-inch-Aluminim-Angle-12-ft6-inch","fulfillment":"Regional","prices":{"12.5":25.0}},
+      {"inches":[1,1,0.1875],"description":"Aluminum · #18814","url":"https://wheelermetals.com/store/products/d/18814/1-inch-x-1-inch-x-three-sixteenths-inch-Aluminum-Angle-12-ft6-inch","fulfillment":"Regional","prices":{"12.5":31.05}},
+      {"inches":[1.5,1.5,0.125],"description":"Aluminum · #18816","url":"https://wheelermetals.com/store/products/d/18816/one-and-one-half-inch-x-one-and-one-half-inch-x-one-and-one-eighth-inch-Aluminum-Angle-12-ft6-inch","fulfillment":"Regional","prices":{"12.5":32.85}},
+      {"inches":[2,2,0.125],"description":"Aluminum · #18818","url":"https://wheelermetals.com/store/products/d/18818/2-inch-x-2-inch-x-one-eighth-inch-Aluminum-Angle-12-ft6-inch","fulfillment":"Regional","prices":{"12.5":44.6}}
+    ]
+  },
+  {
+    "name": "Zoro",
+    "url": "https://www.zoro.com/zoro-select-aluminum-angle-aa606311065-12/i/G816313162/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.zoro.com/shipping/",
+    "shipping": "Sold in multiples of two at $8.39 each. The listed pair costs $16.78. Check shipping at checkout.",
+    "products": [
+      {"inches":[1,1,0.0625],"description":"6063-T52 · Mill · G816313162","pieces":2,"prices":{"1":16.78}}
+    ]
   }
 ]

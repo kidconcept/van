@@ -11,9 +11,22 @@
 #supplier-count { font-size:13px; margin:10px 0; }
 #suppliers-table { font-size:14px; }
 #suppliers-table th { background:var(--hover); padding-block:9px; }
-#suppliers-table .supplier-name { width:23%; }
-#suppliers-table .supplier-cities { width:24%; }
-#suppliers-table .supplier-service { width:16%; }
+#suppliers-table .supplier-name { width:19%; }
+#suppliers-table .supplier-cities { width:19%; }
+#suppliers-table .supplier-service { width:14%; }
+#progress-mobile { display:none; }
+#progress-sort { min-height:28px; }
+#suppliers-table .supplier-progress { white-space:nowrap; }
+.supplier-progress span { display:inline-block; padding:2px 7px; border-radius:5px; background:var(--hover); font-size:12px; font-weight:600; }
+.supplier-progress [data-status=priced] { background:#dcfce7; color:#166534; }
+.supplier-progress [data-status=review] { background:#fef3c7; color:#854d0e; }
+.supplier-progress [data-status=quote] { background:#dbeafe; color:#1e40af; }
+.pricing-note { margin-top:4px; font-size:13px; }
+@media(prefers-color-scheme:dark) {
+  .supplier-progress [data-status=priced] { background:#123c2c; color:#a7f3d0; }
+  .supplier-progress [data-status=review] { background:#422e15; color:#fde68a; }
+  .supplier-progress [data-status=quote] { background:#1e3256; color:#bfdbfe; }
+}
 #suppliers-table .supplier-cities a { display:block; font-size:13px; }
 #suppliers-table summary { color:var(--link); cursor:pointer; width:fit-content; }
 #suppliers-table strong { display:block; font-size:13px; font-weight:600; }
@@ -27,10 +40,12 @@
   #suppliers-table thead { position:absolute; clip-path:inset(50%); height:1px; width:1px; overflow:hidden; }
   #suppliers-table tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 8px; padding:14px; }
   #suppliers-table tr+tr { border-top:1px solid var(--line); }
-  #suppliers-table tr td { border:0; padding:0; width:auto; overflow-wrap:anywhere; }
-  #suppliers-table .supplier-service { grid-area:1/2; text-align:right; max-width:100px; font-size:13px; }
+  #suppliers-table tr td[class] { border:0; padding:0; width:auto; overflow-wrap:anywhere; }
+  #progress-mobile { display:block; padding-inline:5px; min-height:40px; }
+  #suppliers-table .supplier-progress { grid-area:1/2; text-align:right; }
+  #suppliers-table .supplier-service { grid-area:2/2; text-align:right; max-width:116px; font-size:13px; }
   #suppliers-table .supplier-name { font-size:16px; }
-  #suppliers-table .supplier-cities, #suppliers-table .supplier-notes, #suppliers-table .empty { grid-column:1 / -1; }
+  #suppliers-table .supplier-notes, #suppliers-table .empty { grid-column:1 / -1; }
   #suppliers-table .supplier-cities a { display:inline-block; margin-left:6px; }
   #suppliers-table .supplier-cities details { display:inline-block; }
   #suppliers-table .supplier-cities { color:var(--muted); font-size:13px; }

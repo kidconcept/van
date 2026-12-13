@@ -26,28 +26,43 @@ function supplierHash() {
   return 'suppliers' + (state ? '/' + state : '');
 }
 
-function findSuppliers(suppliers, {state, region, delivery, query = ''} = {}) {
+const pricingLabels = {
+  pending: 'Not started', review: 'Needs review', catalog: 'Catalog only',
+  quote: 'Quote needed', unavailable: 'Unavailable', priced: 'Priced'
+};
+
+function findSuppliers(suppliers, {state, region, delivery, progress, order = 0, query = ''} = {}) {
   const terms = query.trim().toLowerCase().replaceAll('1/2', '½').replaceAll('3/4', '¾')
     .replaceAll('1/4', '¼').replaceAll('3/8', '⅜').split(/\s+/);
   const matches = [];
   for (const s of suppliers) {
     if (delivery && s.delivery !== delivery) continue;
+    if (progress === 'unpriced' && s.pricing_status === 'priced') continue;
+    if (progress && progress !== 'unpriced' && s.pricing_status !== progress) continue;
     const cities = s.locations.filter(city => {
       const code = city.slice(-2);
       return (!state || code === state) && (!region || supplierRegions[region].includes(code));
     });
     if ((state || region) && !cities.length) continue;
     const locations = cities.map(c => c + ' ' + supplierStates[c.slice(-2)]);
-    const text = [s.name, s.notes, ...locations].join(' ').toLowerCase();
+    const text = [s.name, s.notes, s.pricing_note, ...locations].join(' ').toLowerCase();
     if (!terms.every(t => text.includes(t))) continue;
     matches.push({...s, locations:cities});
+  }
+  if (order) {
+    const statuses = Object.keys(pricingLabels);
+    matches.sort((a, b) => order * (statuses.indexOf(a.pricing_status) - statuses.indexOf(b.pricing_status))
+      || a.name.localeCompare(b.name));
   }
   return matches;
 }
 
 function renderSuppliers(suppliers, priceSources = []) {
   const form = document.getElementById('supplier-filters');
-  const {query, region, state, delivery} = form.elements;
+  const {query, region, state, delivery, progress} = form.elements;
+  const sort = document.getElementById('progress-sort');
+  const mobileSort = document.getElementById('progress-mobile');
+  let order = 0;
   const count = document.getElementById('supplier-count');
   const body = document.querySelector('#suppliers-table tbody');
   const prices = new Map(priceSources.map(s => [s.name, s]));
@@ -60,9 +75,20 @@ function renderSuppliers(suppliers, priceSources = []) {
   const covered = new Set(suppliers.flatMap(s => s.locations.map(c => c.slice(-2))));
   const ships = suppliers.filter(s => s.delivery === 'Ships').length;
   document.getElementById('source-count').textContent = '(' + suppliers.length + ')';
+  const totals = new Map();
+  for (const s of suppliers) {
+    const status = s.pricing_status;
+    totals.set(status, (totals.get(status) || 0) + 1);
+  }
+  const pricedTotal = totals.get('priced') || 0;
+  progress.add(new Option('Without price (' + (suppliers.length - pricedTotal) + ')', 'unpriced'));
+  for (const [key, label] of Object.entries(pricingLabels)) {
+    if (totals.has(key)) progress.add(new Option(label + ' (' + totals.get(key) + ')', key));
+  }
   document.getElementById('supplier-summary').textContent =
-    covered.size + ' states · ' + ships + ' offer shipping. Filter by supplier location. ' +
-    'Locations include offices and selected branches. Confirm stock, bar length and delivery to your ZIP.';
+    pricedTotal + ' of ' + suppliers.length + ' suppliers priced · ' + covered.size + ' states · ' +
+    ships + ' offer shipping. Priced means at least one product has a rate per foot. ' +
+    'Rates exclude extra fees, shipping and tax. Confirm stock and delivery with the seller.';
   for (const name of Object.keys(supplierRegions)) region.add(new Option(name, name));
 
   function setStates() {
@@ -85,19 +111,37 @@ function renderSuppliers(suppliers, priceSources = []) {
 
   function draw() {
     const rows = findSuppliers(suppliers, {
-      region:region.value, state:state.value, delivery:delivery.value, query:query.value
+      region:region.value, state:state.value, delivery:delivery.value, query:query.value,
+      progress:progress.value, order
     });
+    sort.closest('th').setAttribute('aria-sort', order === 0 ? 'none' : order === 1 ? 'ascending' : 'descending');
+    for (const button of [sort, mobileSort]) {
+      button.querySelector('span').textContent = order === 0 ? '↕' : order === 1 ? '↑' : '↓';
+    }
     const priced = rows.filter(s => best.has(s.name)).length;
     count.textContent = rows.length + (rows.length === 1 ? ' supplier' : ' suppliers') +
-      (prices.size ? ' · ' + priced + ' with prices per foot before shipping and tax' : '');
+      (prices.size ? ' · ' + priced + ' priced · ' + (rows.length - priced) + ' without prices' :
+        ' · Price table unavailable');
     body.replaceChildren();
-    if (!rows.length) return message(body, 4, 'No matches. Clear filters or try another state.');
+    if (!rows.length) return message(body, 5, 'No matches. Clear filters or try another state.');
     for (const s of rows) {
       const row = body.insertRow();
       const vendor = cell(row, link(s.name, s.url), 'supplier-name');
-      const checked = document.createElement('small');
-      checked.textContent = (s.catalog_check === 'indexed' ? 'Search listing only · ' : 'Checked ') + s.last_checked;
-      vendor.append(checked);
+      if (s.catalog_check === 'indexed' || s.last_checked !== s.pricing_checked) {
+        const checked = document.createElement('small');
+        checked.textContent = (s.catalog_check === 'indexed' ? 'Search listing · ' : 'Directory check · ') + s.last_checked;
+        vendor.append(checked);
+      }
+      const progressCell = cell(row, '', 'supplier-progress');
+      const badge = document.createElement('span');
+      badge.dataset.status = s.pricing_status;
+      badge.textContent = pricingLabels[s.pricing_status];
+      progressCell.append(badge);
+      if (s.pricing_checked) {
+        const date = document.createElement('small');
+        date.textContent = s.pricing_checked;
+        progressCell.append(date);
+      }
       const locations = cell(row, '', 'supplier-cities');
       if (s.locations.length > 3) {
         detail(locations, s.locations.length + ' locations', s.locations.join(' · '));
@@ -111,11 +155,18 @@ function renderSuppliers(suppliers, priceSources = []) {
         s.delivery === 'Confirm' ? 'Confirm delivery' : s.delivery;
       cell(row, s.shipping_url ? link(service, s.shipping_url) : service, 'supplier-service');
       const notes = cell(row, s.notes, 'supplier-notes');
+      if (s.pricing_note) {
+        const note = document.createElement('div');
+        note.className = 'pricing-note';
+        note.textContent = s.pricing_note;
+        notes.append(note);
+      }
       const offer = best.get(s.name);
       if (offer) {
         const rate = document.createElement('strong');
-        rate.textContent = 'From $' + offer.rate.toFixed(2) + '/ft · ' + offer.size + ' in' +
-          (offer.item.unitOnly ? '' : ' · ' + (offer.pieces > 1 ? offer.pieces + ' × ' : '') + offer.feet + ' ft');
+        const label = 'From $' + offer.rate.toFixed(2) + '/ft · ' + offer.size + ' in' +
+          (offer.item.unitOnly ? '' : ' · ' + (offer.pieces > 1 ? offer.pieces + ' × ' : '') + barLength(offer.feet));
+        rate.append(link(label, offer.item.url || offer.source.url));
         notes.prepend(rate);
       }
       const source = prices.get(s.name);
@@ -137,6 +188,12 @@ function renderSuppliers(suppliers, priceSources = []) {
     history.replaceState(null, '', '#' + supplierHash());
     draw();
   }
+  for (const button of [sort, mobileSort]) {
+    button.addEventListener('click', () => {
+      order = order === 1 ? -1 : 1;
+      draw();
+    });
+  }
   form.addEventListener('submit', e => e.preventDefault());
   form.addEventListener('change', e => {
     if (e.target === region) setStates();
@@ -144,6 +201,7 @@ function renderSuppliers(suppliers, priceSources = []) {
   });
   form.addEventListener('input', e => { if (e.target === query) draw(); });
   form.addEventListener('reset', () => queueMicrotask(() => {
+    order = 0;
     setStates();
     update();
   }));
@@ -154,4 +212,4 @@ function renderSuppliers(suppliers, priceSources = []) {
   else draw();
 }
 
-if (typeof module !== 'undefined') module.exports = {findSuppliers, supplierStates, supplierRegions};
+if (typeof module !== 'undefined') module.exports = {findSuppliers, supplierStates, supplierRegions, pricingLabels};

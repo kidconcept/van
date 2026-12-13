@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Transit Connect Finder</title>
   <link rel="stylesheet" href="trackers/status.css">
-  <link rel="stylesheet" href="trackers/materials.css?v=directory">
+  <link rel="stylesheet" href="trackers/materials.css?v=progress">
   <style>
     :root {color-scheme:light dark; --bg:#fff; --ink:#18181b; --muted:#71717a; --line:#e4e4e7; --hover:#f4f4f5; --link:#1762ad;}
     @media(prefers-color-scheme:dark){:root{--bg:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#3f3f46;--hover:#27272a;--link:#93c5fd;}}
@@ -105,6 +105,7 @@
         <p id="supplier-summary"></p>
         <form id="supplier-filters" hidden>
           <input type="search" name="query" aria-label="Search suppliers, cities, or product notes" placeholder="Supplier, city, alloy or size">
+          <select name="progress" aria-label="Pricing progress"><option value="">All progress</option></select>
           <select name="region" aria-label="Supplier region"><option value="">All regions</option></select>
           <select name="state" aria-label="Supplier state"><option value="">All states</option></select>
           <select name="delivery" aria-label="Delivery method">
@@ -115,13 +116,16 @@
             <option value="Check store">Check store</option>
             <option value="Confirm">Confirm with seller</option>
           </select>
+          <button type="button" class="action" id="progress-mobile">Sort by progress <span aria-hidden="true">↕</span></button>
           <button type="reset" class="action">Clear</button>
         </form>
         <div id="supplier-count" role="status"></div>
         <div class="table-wrap">
           <table id="suppliers-table" aria-label="US aluminum angle suppliers">
-            <thead><tr><th>Supplier</th><th>Locations</th><th>Delivery</th><th>Stock and ordering notes</th></tr></thead>
-            <tbody><tr><td class="empty" colspan="4">Loading…</td></tr></tbody>
+            <thead><tr><th>Supplier</th>
+              <th scope="col" aria-sort="none"><button type="button" id="progress-sort">Progress <span aria-hidden="true">↕</span></button></th>
+              <th>Locations</th><th>Delivery</th><th>Stock and ordering notes</th></tr></thead>
+            <tbody><tr><td class="empty" colspan="5">Loading…</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -157,8 +161,8 @@
 </main>
 <script src="vans.js?v=pinned-purchase-costs-3"></script>
 <script src="trackers/status.js"></script>
-<script src="trackers/materials.js?v=directory"></script>
-<script src="trackers/suppliers.js"></script>
+<script src="trackers/materials.js?v=progress"></script>
+<script src="trackers/suppliers.js?v=progress"></script>
 <script>
   function selectTab(tab, updateUrl=true) {
     for (const item of tab.parentElement.children) {
@@ -504,7 +508,7 @@
   loadVans();
   load('trackers/sources.csv','csv',renderTrackers,'#trackers-table',3);
   const priceData=load('trackers/materials.json','json',renderMaterials,'#materials-table',5);
-  load('trackers/suppliers.json','json',async rows => renderSuppliers(rows,await priceData),'#suppliers-table',4);
+  load('trackers/suppliers.json','json',async rows => renderSuppliers(rows,await priceData),'#suppliers-table',5);
 </script>
 </body>
 </html>

@@ -8,6 +8,11 @@ function angleSize(inches) {
   return inches.map(n => labels[n] || String(n)).join(' × ');
 }
 
+// Show odd-length stock in inches while keeping rates and filters in feet.
+function barLength(feet) {
+  return Number.isInteger(feet * 2) ? feet + ' ft' : Number((feet * 12).toFixed(4)) + ' in';
+}
+
 function materialOffers(suppliers) {
   const offers = [];
   for (const source of suppliers) {
@@ -74,7 +79,7 @@ function renderMaterials(suppliers) {
   });
   for (const label of new Set(bySize.map(r => r.size))) size.add(new Option(label, label));
   for (const feet of [...new Set(offers.map(r => r.feet).filter(Boolean))].sort((a,b) => a-b)) {
-    length.add(new Option(feet + ' ft', feet));
+    length.add(new Option(barLength(feet), feet));
   }
   filters.hidden = false;
 
@@ -101,7 +106,7 @@ function renderMaterials(suppliers) {
       const price = cell(row, r.rate == null ? 'Quote' : money.format(r.rate), 'number rate');
       const unit = r.pieces > 1 ? r.pieces + ' × ' : '';
       detail(price, r.item.unitOnly ? 'Per foot' :
-        (r.price == null ? '' : money.format(r.price) + ' / ') + unit + r.feet + ' ft');
+        (r.price == null ? '' : money.format(r.price) + ' / ') + unit + barLength(r.feet));
       const weight = cell(row, r.weight.toFixed(2), 'number');
       const shipping = link(r.shipping, r.source.shipping_url);
       shipping.title = r.source.shipping;
@@ -122,4 +127,4 @@ function renderMaterials(suppliers) {
   draw();
 }
 
-if (typeof module !== 'undefined') module.exports = {ouncesPerFoot, angleSize, materialOffers, compareOffers};
+if (typeof module !== 'undefined') module.exports = {ouncesPerFoot, angleSize, barLength, materialOffers, compareOffers};
