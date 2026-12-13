@@ -1,0 +1,36 @@
+.subtabs[role=tablist] { border:0; gap:10px; }
+#materials-panel h2 { font-size:20px; margin:0; letter-spacing:-.025em; }
+#materials-panel p, #material-count { font-size:13px; color:var(--muted); margin:6px 0 10px; }
+#material-sources { margin:0 0 14px; font-size:14px; }
+#material-sources summary { cursor:pointer; color:var(--link); font-weight:600; width:fit-content; padding:4px 0; }
+#material-sources ul { list-style:none; padding:0; margin:8px 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); column-gap:24px; }
+#material-sources li { border-top:1px solid var(--line); padding:12px 0; font-size:13px; }
+#material-sources li a:first-child, #materials-table td:first-child a { font-weight:600; }
+#materials-panel small { display:block; font-size:12px; font-weight:400; color:var(--muted); margin-top:2px; }
+#material-sources small { margin:2px 0 5px; }
+#material-filters:not([hidden]) { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+#material-filters select { border:1px solid var(--line); border-radius:6px; min-height:40px; padding:5px 8px; font:inherit; color:var(--ink); background:var(--bg); }
+#material-filters label { display:flex; align-items:center; cursor:pointer; min-height:40px; }
+#material-filters input { width:17px; height:17px; accent-color:var(--link); margin:0 6px 0 0; }
+#materials-table .profile { color:var(--ink); font-size:14px; white-space:nowrap; }
+#materials-table .rate { font-weight:650; }
+#materials-table .compact { display:none; }
+#materials-table th button { min-height:28px; }
+#materials-table th { background:var(--hover); padding-block:6px; }
+#materials-table th[aria-sort=ascending], #materials-table th[aria-sort=descending] { color:var(--ink); }
+@media(max-width:740px) {
+  #materials-table .wide { display:none; }
+  #materials-table td .compact { display:block; }
+  #materials-table th .compact { display:inline; }
+  #materials-table td.number a { font-size:12px; margin-top:2px; }
+  #materials-table td:first-child { overflow-wrap:anywhere; }
+  #materials-table td, #materials-table th { padding-inline:8px; }
+  #material-filters:not([hidden]) { gap:4px 8px; font-size:14px; }
+  #material-filters select { padding-inline:4px; }
+}
+@media(max-width:420px) {
+  #materials-table { font-size:14px; }
+  #materials-table td, #materials-table th { padding-inline:6px; }
+  #materials-table small, #materials-table th { font-size:11.5px; }
+  #material-filters select { flex:auto; }
+}

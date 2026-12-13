@@ -1,0 +1,100 @@
+[
+  {
+    "name": "Brunner Enterprises",
+    "url": "https://brunnerent.com/product/a208-1-2-x-1-16-in/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://brunnerent.com/help/",
+    "shipping": "UPS through 8 ft. Surcharges start at 8 ft. Longer bars ship by Estes freight. Select Bronze Anodized for the A208 sale price.",
+    "oversize_from_ft": 8,
+    "freight_from_ft": 9,
+    "products": [
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T5 · Bronze anodized · Sale", "prices": {"4": 3.33, "6": 4.99, "12": 9.99}},
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T5 · Satin anodized", "prices": {"4": 5.44, "6": 7.62, "8": 9.92}}
+    ]
+  },
+  {
+    "name": "Direct Metal Supply",
+    "url": "https://directmetalsupply.com/product/1-2-x-1-2-x-1-16-aluminum-angle-6063-t5-square-corner/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://directmetalsupply.com/product/1-2-x-1-2-x-1-16-aluminum-angle-6063-t5-square-corner/",
+    "shipping": "Ground shipping in the continental US. Select a single length or the ten-piece pack.",
+    "products": [
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T5 · Square corner", "prices": {"4": 12.64, "6": 15.50}},
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T5 · 10-pack", "pieces": 10, "prices": {"4": 110.71}}
+    ]
+  },
+  {
+    "name": "Eagle Aluminum",
+    "url": "https://eagle-aluminum.com/product/aluminum-angle-equal-leg-38-x-38-x-116/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://eagle-aluminum.com/shipping/",
+    "shipping": "Request a quote for ANG-102. The 12 ft bar ships by freight. Ask about cuts to 93 inches or less for UPS or FedEx.",
+    "freight_from_ft": 8,
+    "products": [
+      {"inches": [0.375, 0.375, 0.0625], "description": "ANG-102 · Square corner", "prices": {"12": null}}
+    ]
+  },
+  {
+    "name": "Metals Depot",
+    "url": "https://www.metalsdepot.com/aluminum-products/aluminum-angle-6063",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.metalsdepot.com/shipping-info",
+    "shipping": "UPS or FedEx ground up to 8 ft and under 100 lb. Choose A312116-6063 and select the length to see the unit price.",
+    "freight_from_ft": 9,
+    "products": [
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T52 · Sharp corner", "prices": {"4": 10.76, "6": 15.64, "8": 16.32}}
+    ]
+  },
+  {
+    "name": "MyAluminumSupply",
+    "url": "https://www.myaluminumsupply.com/cart/index.php?cPath=14&main_page=index",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.myaluminumsupply.com/cart/returns.php",
+    "shipping": "UPS or FedEx from Orlando for packages up to 108 inches and 150 lb, subject to girth limits. Cart mixes with large items can trigger freight. Prices are per foot.",
+    "freight_from_ft": 10,
+    "products": [
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T5 · Square corner", "per_ft": 0.91, "lengths_ft": [4, 6, 8, 12]},
+      {"inches": [0.75, 0.75, 0.0625], "description": "6063-T5 · Square corner", "per_ft": 1.18, "lengths_ft": [4, 6, 8, 12]},
+      {"inches": [1, 1, 0.0625], "description": "6063-T5 · Square corner", "per_ft": 1.31, "lengths_ft": [4, 6, 8, 12]}
+    ]
+  },
+  {
+    "name": "Online Metals",
+    "url": "https://www.onlinemetals.com/en/buy/aluminum-angle-6063",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.onlinemetals.com/en/shipping-process",
+    "shipping": "UPS for bars under 96 inches. Check the surcharge or freight cost for 8 ft bars. Select part 17854.",
+    "oversize_from_ft": 8,
+    "freight_from_ft": 9,
+    "products": [
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T52 · #17854", "url": "https://www.onlinemetals.com/en/buy/aluminum/0-5-x-0-5-x-0-062-aluminum-angle-6063-t52/pid/17854", "prices": {"4": 8.08, "6": 8.86, "8": 14.24}}
+    ]
+  },
+  {
+    "name": "Orange Aluminum",
+    "url": "https://orangealuminum.com/bar-stock/profile-bars/angles/",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://orangealuminum.com/shipping-information",
+    "shipping": "UPS Ground under 96 inches and 150 lb. Eligible lower 48 orders of $250 or more ship free. Freight starts at 8 ft. Select Mill Finish and the listed length.",
+    "freight_from_ft": 8,
+    "products": [
+      {"inches": [0.25, 0.25, 0.0625], "description": "6061-T6 · Mill · 1/16″ radius", "url": "https://orangealuminum.com/ar610250063/", "prices": {"4": 2.74, "6": 3.76, "8": 5.45, "12": 6.95}},
+      {"inches": [0.375, 0.375, 0.0625], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/a630375063/", "prices": {"4": 4.19, "6": 6.03, "8": 7.72, "12": 11.13}},
+      {"inches": [0.5, 0.375, 0.0625], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/au6305000375063/", "prices": {"4": 5.03, "6": 6.89, "8": 9.25, "12": 14.80}},
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/a630500063/", "prices": {"4": 6.23, "6": 9.53, "8": 11.55, "12": 21.81}},
+      {"inches": [0.75, 0.75, 0.05], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/a630750050/", "prices": {"4": 6.95, "6": 10.50, "8": 14.14, "12": 22.68}},
+      {"inches": [0.75, 0.75, 0.0625], "description": "6063-T5 · Mill", "url": "https://orangealuminum.com/a630750063/", "prices": {"4": 8.49, "6": 12.24, "8": 17.64, "12": 22.73}}
+    ]
+  },
+  {
+    "name": "Speedy Metals",
+    "url": "https://www.speedymetals.com/c-8345-6063.aspx",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.speedymetals.com/t-shipping.aspx",
+    "shipping": "Online orders ship via FedEx. Handling fees can apply. Use the standard length price in the product table.",
+    "products": [
+      {"inches": [0.5, 0.5, 0.0625], "description": "6063-T52 · Extruded", "url": "https://www.speedymetals.com/pc-2514-8345-12-x-12-x-116-angle-6063-t52-aluminum-extruded.aspx", "prices": {"4": 4.84, "6": 6.05}},
+      {"inches": [1, 1, 0.0625], "description": "6063-T52 · Extruded", "url": "https://www.speedymetals.com/pc-2515-8345-1-x-1-x-116-angle-6063-t52-aluminum-extruded.aspx", "prices": {"4": 7.80, "6": 9.75}}
+    ]
+  }
+]

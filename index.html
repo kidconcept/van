@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Transit Connect Finder</title>
   <link rel="stylesheet" href="trackers/status.css">
+  <link rel="stylesheet" href="trackers/materials.css">
   <style>
     :root {color-scheme:light dark; --bg:#fff; --ink:#18181b; --muted:#71717a; --line:#e4e4e7; --hover:#f4f4f5; --link:#1762ad;}
     @media(prefers-color-scheme:dark){:root{--bg:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#3f3f46;--hover:#27272a;--link:#93c5fd;}}
@@ -28,7 +29,7 @@
     #otd-note{font-size:12px;color:var(--muted);margin:0 0 8px;}
     .subtabs{display:flex;gap:16px;margin:0 0 16px;flex-wrap:wrap;}
     .subtabs button,.action{font:inherit;background:none;border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:6px 10px;cursor:pointer;}
-    .subtabs button[aria-pressed=true]{background:var(--hover);border-color:var(--muted);font-weight:650;}
+    .subtabs button[aria-pressed=true],.subtabs button[aria-selected=true]{background:var(--hover);border-color:var(--muted);font-weight:650;}
     .actions{white-space:nowrap;display:flex;gap:6px;}
     .action{font-size:12px;padding:5px 8px;}
     .action:disabled{opacity:.5;cursor:wait;}
@@ -82,36 +83,86 @@
     </div>
   </section>
   <section id="trackers" role="tabpanel" aria-labelledby="trackers-tab" hidden>
-    <div class="table-wrap">
+    <div class="subtabs" role="tablist" aria-label="Tracker types">
+      <button id="vehicle-sources-tab" role="tab" type="button" aria-selected="true" aria-controls="vehicle-sources">Vehicles</button>
+      <button id="materials-tab" role="tab" type="button" aria-selected="false" aria-controls="materials-panel" tabindex="-1">Materials</button>
+    </div>
+    <div class="table-wrap" id="vehicle-sources" role="tabpanel" aria-labelledby="vehicle-sources-tab">
       <table id="trackers-table">
         <thead><tr><th aria-sort="none"><button type="button" data-tracker-sort="homepage">Tracker URL <span aria-hidden="true">↕</span></button></th><th aria-sort="ascending"><button type="button" data-tracker-sort="last_checked">Last checked <span aria-hidden="true">↑</span></button></th><th aria-sort="none"><button type="button" data-tracker-sort="last_check_status">Status <span aria-hidden="true">↕</span></button></th></tr></thead>
         <tbody><tr><td colspan="3" class="empty">Loading…</td></tr></tbody>
       </table>
     </div>
+    <section id="materials-panel" role="tabpanel" aria-labelledby="materials-tab" hidden>
+      <h2>Aluminum angle</h2>
+      <p>Sizes in inches (leg × leg × wall). Prices exclude shipping and tax.</p>
+      <details id="material-sources" hidden>
+        <summary>US suppliers &amp; shipping <span id="source-count"></span></summary>
+        <ul></ul>
+      </details>
+      <div id="material-filters" hidden>
+        <select id="material-size" aria-label="Dimensions in inches">
+          <option value="">All sizes</option>
+        </select>
+        <select id="material-length" aria-label="Bar length">
+          <option value="best">Best $/ft</option>
+          <option value="all">All lengths</option>
+        </select>
+        <label><input id="material-parcel" type="checkbox"> Parcel only</label>
+      </div>
+      <div id="material-count" role="status"></div>
+      <div class="table-wrap">
+        <table id="materials-table" aria-label="Aluminum angle comparison">
+          <thead><tr>
+            <th scope="col"><button type="button" data-material-sort="name">Supplier<span class="compact"> &amp; size</span> <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" class="wide">Leg × leg × wall (in)</th>
+            <th scope="col" class="number" aria-sort="ascending"><button type="button" data-material-sort="rate">$/ft <span aria-hidden="true">↑</span></button></th>
+            <th scope="col" class="number"><button type="button" data-material-sort="weight" aria-label="Estimated ounces per foot">Est. oz/ft <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" class="wide">Shipping</th>
+          </tr></thead>
+          <tbody><tr><td class="empty" colspan="5">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p>Weight estimates use nominal dimensions and an aluminum density of 0.0975 lb/in³. Corner radii and manufacturing tolerances can change actual weight.</p>
+    </section>
   </section>
 </main>
 <script src="vans.js?v=pinned-purchase-costs-3"></script>
 <script src="trackers/status.js"></script>
+<script src="trackers/materials.js"></script>
 <script>
-  const tabs = [...document.querySelectorAll('[role=tab]')];
-  function selectTab(tab) {
-    for (const item of tabs) {
+  function selectTab(tab, updateUrl=true) {
+    for (const item of tab.parentElement.children) {
       const selected = item === tab;
       item.setAttribute('aria-selected', selected);
       item.tabIndex = selected ? 0 : -1;
       document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
     }
+    if (updateUrl) {
+      const view = !document.getElementById('vans').hidden ? 'vans' :
+        document.getElementById('materials-panel').hidden ? 'trackers' : 'materials';
+      history.replaceState(null, '', '#' + view);
+    }
   }
-  tabs.forEach((tab, i) => {
+  document.querySelectorAll('[role=tab]').forEach(tab => {
     tab.addEventListener('click', () => selectTab(tab));
     tab.addEventListener('keydown', e => {
       if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
       e.preventDefault();
+      const tabs = [...tab.parentElement.children], i = tabs.indexOf(tab);
       const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length-1 :
         (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
       selectTab(tabs[next]); tabs[next].focus();
     });
   });
+  function openView() {
+    const materials = location.hash === '#materials';
+    const trackers = materials || location.hash === '#trackers';
+    selectTab(document.getElementById(trackers ? 'trackers-tab' : 'vans-tab'), false);
+    selectTab(document.getElementById(materials ? 'materials-tab' : 'vehicle-sources-tab'), false);
+  }
+  openView();
+  window.addEventListener('hashchange', openView);
 
   function link(label, url) {
     const a = document.createElement('a');
@@ -418,6 +469,7 @@
   }
   loadVans();
   load('trackers/sources.csv','csv',renderTrackers,'#trackers-table',3);
+  load('trackers/materials.json','json',renderMaterials,'#materials-table',5);
 </script>
 </body>
 </html>

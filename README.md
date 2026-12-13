@@ -6,9 +6,16 @@ A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect
 
 The web view is in [index.html](index.html). It reads the repository data directly and provides two tabs: Vans and Trackers. To preview locally, run `python -m http.server 8000` from the repository root and open http://localhost:8000.
 
-- [Trackers](trackers/README.md) — source inventory and latest check outcomes.
+- [Trackers](trackers/README.md) — vehicle sources and latest check outcomes.
+- [Trackers → Materials](https://kidconcept.github.io/van/#materials) — US suppliers, shipping policies and aluminum angle prices.
 - [Findings](findings/README.md) — deduplicated table of qualifying vehicles with listing and map links.
 - [Search criteria](config/search.json) — editable search rules.
+
+## Materials
+
+[Materials](trackers/materials.json) is a separate list of US suppliers and selected aluminum angle offers. Expand **US suppliers & shipping** for direct links, shipping terms and check dates. **Best $/ft** shows the lowest observed rate per product after filters. Choose **All lengths** to see each individual offer. **Parcel only** excludes oversize and freight lengths. Shipping classes assume a small order and actual delivery costs depend on order size and destination.
+
+For each refresh, check the supplier’s own product and shipping pages. Confirm the exact finish, bar length, piece count, sale price and availability before updating the supplier’s date. Keep quote-only prices as JSON null. Record both legs and the wall in inches. Use `prices` for the total USD price by individual bar length in feet, with `pieces` for packs. For per-foot listings use `per_ft` with `lengths_ft`. The site calculates USD per linear foot before shipping and taxes. Weights use nominal cross sections and a density of 0.0975 lb/in³ for [6061](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6061T6) and [6063](https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=MA6063T5). Run `node tests/test_materials.js` after changes.
 
 ## Findings database
 
