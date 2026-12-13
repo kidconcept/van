@@ -46,6 +46,7 @@
     a{color:var(--link);text-decoration:none;}
     a:hover{text-decoration:underline;}
     .duplicate{margin-left:7px;font-weight:600;white-space:nowrap;}
+    .gallery-link{display:block;margin-top:8px;font-size:13px;font-weight:600;width:max-content;}
     .van-report{margin-top:8px;max-width:280px;font-size:13px;line-height:1.45;}
     .van-report summary{cursor:pointer;color:var(--link);font-weight:600;width:max-content;}
     .van-report p{margin:8px 0;}
@@ -137,7 +138,7 @@
   const intFmt = new Intl.NumberFormat('en-US');
   const priceFmt = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
   let database={review:[],pinned:[],trash:[]}, folder='review', loaded=false, dispositions={};
-  let pinnedDetails={}, distanceEstimates={}, dealerFeeRecords={}, vehicleReports={};
+  let pinnedDetails={}, distanceEstimates={}, dealerFeeRecords={}, vehicleReports={}, vehicleGalleries={};
   const status=document.getElementById('save-message');
   const folderButtons=[...document.querySelectorAll('[data-folder]')];
   folderButtons.forEach(btn=>btn.addEventListener('click',()=>{
@@ -271,6 +272,12 @@
       group.urls.filter(url=>url!==van.url).forEach((url,i)=>{
         const a=link(String(i+1),url);a.className='duplicate';title.append(' ',a);
       });
+      if(vehicleGalleries[group.key]){
+        const gallery=document.createElement('a');gallery.className='gallery-link';
+        gallery.href='gallery.html?key='+encodeURIComponent(group.key);
+        gallery.target='_blank';gallery.rel='noopener';gallery.textContent='Gallery';
+        title.append(gallery);
+      }
       if(folder==='pinned'){
         const report=vehicleReport(group);
         if(report)title.append(report);
@@ -325,9 +332,14 @@
         const data=await response.json();
         return data.records&&typeof data.records==='object'&&!Array.isArray(data.records)?Object.fromEntries(Object.entries(data.records).map(([key,record])=>[key,{...record,checked_on:data.checked_on}])):{};
       }).catch(()=>({}));
+      const galleries=fetch('config/vehicle-galleries.json',{cache:'no-cache'}).then(async response=>{
+        if(!response.ok)return {};
+        const data=await response.json();
+        return data.records&&typeof data.records==='object'&&!Array.isArray(data.records)?data.records:{};
+      }).catch(()=>({}));
       try{database=(await getRemote()).db;}
       catch{const response=await fetch('findings/database.json',{cache:'no-cache'});if(!response.ok)throw Error();database=validateDB(await response.json());}
-      [distanceEstimates,dealerFeeRecords,vehicleReports]=await Promise.all([estimates,fees,reports]);
+      [distanceEstimates,dealerFeeRecords,vehicleReports,vehicleGalleries]=await Promise.all([estimates,fees,reports,galleries]);
       loaded=true;renderVans();
     }catch{message(document.querySelector('#vans-table tbody'),vanColumnCount(),'Unable to load data. Refresh the page to try again.');}
   }
