@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Transit Connect Finder</title>
   <link rel="stylesheet" href="trackers/status.css">
-  <link rel="stylesheet" href="trackers/materials.css">
+  <link rel="stylesheet" href="trackers/materials.css?v=directory">
   <style>
     :root {color-scheme:light dark; --bg:#fff; --ink:#18181b; --muted:#71717a; --line:#e4e4e7; --hover:#f4f4f5; --link:#1762ad;}
     @media(prefers-color-scheme:dark){:root{--bg:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#3f3f46;--hover:#27272a;--link:#93c5fd;}}
@@ -94,42 +94,71 @@
       </table>
     </div>
     <section id="materials-panel" role="tabpanel" aria-labelledby="materials-tab" hidden>
-      <h2>Aluminum angle</h2>
-      <p>Sizes in inches (leg × leg × wall). Prices exclude shipping and tax.</p>
-      <details id="material-sources" hidden>
-        <summary>US suppliers &amp; shipping <span id="source-count"></span></summary>
-        <ul></ul>
-      </details>
-      <div id="material-filters" hidden>
-        <select id="material-size" aria-label="Dimensions in inches">
-          <option value="">All sizes</option>
-        </select>
-        <select id="material-length" aria-label="Bar length">
-          <option value="best">Best $/ft</option>
-          <option value="all">All lengths</option>
-        </select>
-        <label><input id="material-parcel" type="checkbox"> Parcel only</label>
+      <div class="material-heading">
+        <h2>Aluminum angle</h2>
+        <div role="tablist" aria-label="Aluminum angle">
+          <button type="button" role="tab" id="prices-tab" aria-selected="true" aria-controls="material-prices">Prices</button>
+          <button type="button" role="tab" id="suppliers-tab" aria-selected="false" aria-controls="supplier-directory" tabindex="-1">US suppliers <span id="source-count"></span></button>
+        </div>
       </div>
-      <div id="material-count" role="status"></div>
-      <div class="table-wrap">
-        <table id="materials-table" aria-label="Aluminum angle comparison">
-          <thead><tr>
-            <th scope="col"><button type="button" data-material-sort="name">Supplier<span class="compact"> &amp; size</span> <span aria-hidden="true">↕</span></button></th>
-            <th scope="col" class="wide">Leg × leg × wall (in)</th>
-            <th scope="col" class="number" aria-sort="ascending"><button type="button" data-material-sort="rate">$/ft <span aria-hidden="true">↑</span></button></th>
-            <th scope="col" class="number"><button type="button" data-material-sort="weight" aria-label="Estimated ounces per foot">Est. oz/ft <span aria-hidden="true">↕</span></button></th>
-            <th scope="col" class="wide">Shipping</th>
-          </tr></thead>
-          <tbody><tr><td class="empty" colspan="5">Loading…</td></tr></tbody>
-        </table>
-      </div>
-      <p>Weight estimates use nominal dimensions and an aluminum density of 0.0975 lb/in³. Corner radii and manufacturing tolerances can change actual weight.</p>
+      <section id="supplier-directory" role="tabpanel" aria-labelledby="suppliers-tab" hidden>
+        <p id="supplier-summary"></p>
+        <form id="supplier-filters" hidden>
+          <input type="search" name="query" aria-label="Search suppliers, cities, or product notes" placeholder="Supplier, city, alloy or size">
+          <select name="region" aria-label="Supplier region"><option value="">All regions</option></select>
+          <select name="state" aria-label="Supplier state"><option value="">All states</option></select>
+          <select name="delivery" aria-label="Delivery method">
+            <option value="">All delivery options</option>
+            <option value="Ships">Offers shipping</option>
+            <option value="Regional">Regional delivery</option>
+            <option value="Pickup">Pickup</option>
+            <option value="Check store">Check store</option>
+            <option value="Confirm">Confirm with seller</option>
+          </select>
+          <button type="reset" class="action">Clear</button>
+        </form>
+        <div id="supplier-count" role="status"></div>
+        <div class="table-wrap">
+          <table id="suppliers-table" aria-label="US aluminum angle suppliers">
+            <thead><tr><th>Supplier</th><th>Locations</th><th>Delivery</th><th>Stock and ordering notes</th></tr></thead>
+            <tbody><tr><td class="empty" colspan="4">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="material-prices" role="tabpanel" aria-labelledby="prices-tab">
+        <p>Sizes in inches (leg × leg × wall). Prices exclude shipping and tax. Store prices vary by location.</p>
+        <div id="material-filters" hidden>
+          <select id="material-size" aria-label="Dimensions in inches">
+            <option value="">All sizes</option>
+          </select>
+          <select id="material-length" aria-label="Bar length">
+            <option value="best">Best $/ft</option>
+            <option value="all">All lengths</option>
+          </select>
+          <label><input id="material-parcel" type="checkbox"> Parcel only</label>
+        </div>
+        <div id="material-count" role="status"></div>
+        <div class="table-wrap">
+          <table id="materials-table" aria-label="Aluminum angle comparison">
+            <thead><tr>
+              <th scope="col"><button type="button" data-material-sort="name">Supplier<span class="compact"> &amp; size</span> <span aria-hidden="true">↕</span></button></th>
+              <th scope="col" class="wide">Leg × leg × wall (in)</th>
+              <th scope="col" class="number" aria-sort="ascending"><button type="button" data-material-sort="rate">$/ft <span aria-hidden="true">↑</span></button></th>
+              <th scope="col" class="number"><button type="button" data-material-sort="weight" aria-label="Estimated ounces per foot">Est. oz/ft <span aria-hidden="true">↕</span></button></th>
+              <th scope="col" class="wide">Shipping</th>
+            </tr></thead>
+            <tbody><tr><td class="empty" colspan="5">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <p>Weight estimates use nominal dimensions and an aluminum density of 0.0975 lb/in³. Corner radii and manufacturing tolerances can change actual weight.</p>
+      </section>
     </section>
   </section>
 </main>
 <script src="vans.js?v=pinned-purchase-costs-3"></script>
 <script src="trackers/status.js"></script>
-<script src="trackers/materials.js"></script>
+<script src="trackers/materials.js?v=directory"></script>
+<script src="trackers/suppliers.js"></script>
 <script>
   function selectTab(tab, updateUrl=true) {
     for (const item of tab.parentElement.children) {
@@ -140,7 +169,8 @@
     }
     if (updateUrl) {
       const view = !document.getElementById('vans').hidden ? 'vans' :
-        document.getElementById('materials-panel').hidden ? 'trackers' : 'materials';
+        document.getElementById('materials-panel').hidden ? 'trackers' :
+        document.getElementById('supplier-directory').hidden ? 'materials' : supplierHash();
       history.replaceState(null, '', '#' + view);
     }
   }
@@ -156,10 +186,12 @@
     });
   });
   function openView() {
-    const materials = location.hash === '#materials';
+    const suppliers = /^#suppliers(\/[A-Z]{2})?$/.test(location.hash);
+    const materials = suppliers || location.hash === '#materials';
     const trackers = materials || location.hash === '#trackers';
     selectTab(document.getElementById(trackers ? 'trackers-tab' : 'vans-tab'), false);
     selectTab(document.getElementById(materials ? 'materials-tab' : 'vehicle-sources-tab'), false);
+    selectTab(document.getElementById(suppliers ? 'suppliers-tab' : 'prices-tab'), false);
   }
   openView();
   window.addEventListener('hashchange', openView);
@@ -462,14 +494,17 @@
     try {
       const res=await fetch(path,{cache:'no-cache'});
       if(!res.ok)throw new Error('Unable to load data');
-      render(kind==='json'?await res.json():parseCSV(await res.text()));
+      const data=kind==='json'?await res.json():parseCSV(await res.text());
+      await render(data);
+      return data;
     } catch {
       message(document.querySelector(table+' tbody'),columns,'Unable to load data. Refresh the page to try again.');
     }
   }
   loadVans();
   load('trackers/sources.csv','csv',renderTrackers,'#trackers-table',3);
-  load('trackers/materials.json','json',renderMaterials,'#materials-table',5);
+  const priceData=load('trackers/materials.json','json',renderMaterials,'#materials-table',5);
+  load('trackers/suppliers.json','json',async rows => renderSuppliers(rows,await priceData),'#suppliers-table',4);
 </script>
 </body>
 </html>

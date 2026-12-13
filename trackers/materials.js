@@ -4,7 +4,7 @@ function ouncesPerFoot([a, b, wall]) {
 }
 
 function angleSize(inches) {
-  const labels = {0.25: '¼', 0.375: '⅜', 0.5: '½', 0.75: '¾', 0.0625: '1/16', 0.05: '1/20'};
+  const labels = {0.25: '¼', 0.375: '⅜', 0.5: '½', 0.75: '¾', 1.5: '1½', 0.125: '⅛', 0.0625: '1/16', 0.05: '1/20'};
   return inches.map(n => labels[n] || String(n)).join(' × ');
 }
 
@@ -13,15 +13,16 @@ function materialOffers(suppliers) {
   for (const source of suppliers) {
     for (const item of source.products) {
       const pieces = item.pieces || 1;
-      const lengths = item.lengths_ft || Object.keys(item.prices).map(Number);
+      // A per-foot listing can be useful even when no stock lengths are published.
+      const lengths = item.unitOnly ? [null] : item.lengths_ft || Object.keys(item.prices).map(Number);
       for (const feet of lengths) {
-        const price = item.prices ? item.prices[feet] : item.per_ft * feet;
-        const shipping = feet >= source.freight_from_ft ? 'Freight' :
-          feet >= source.oversize_from_ft ? 'Oversize' : 'Parcel';
+        const price = item.unitOnly ? null : item.prices ? item.prices[feet] : item.per_ft * feet;
+        const shipping = item.fulfillment || (feet >= source.freight_from_ft ? 'Freight' :
+          feet >= source.oversize_from_ft ? 'Oversize' : 'Parcel');
         offers.push({
           name: source.name, source, item, feet, pieces, price, shipping,
           size: angleSize(item.inches), weight: ouncesPerFoot(item.inches),
-          rate: price == null ? null : item.per_ft ?? price / (pieces * feet)
+          rate: item.per_ft ?? (price == null ? null : price / (pieces * feet))
         });
       }
     }
@@ -52,8 +53,6 @@ function compareOffers(offers, {size, length, parcel, sort = 'rate', ascending =
 function renderMaterials(suppliers) {
   const offers = materialOffers(suppliers);
   const money = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
-  const registry = document.getElementById('material-sources');
-  const list = registry.querySelector('ul');
   const filters = document.getElementById('material-filters');
   const size = document.getElementById('material-size');
   const length = document.getElementById('material-length');
@@ -69,24 +68,15 @@ function renderMaterials(suppliers) {
     small.textContent = text;
     parent.append(small);
   }
-  document.getElementById('source-count').textContent = '(' + suppliers.length + ')';
-  for (const s of suppliers) {
-    const li = document.createElement('li');
-    li.append(link(s.name, s.url), ' · ', link('Shipping', s.shipping_url));
-    detail(li, 'Checked ' + s.last_checked + (s.products.every(item =>
-      item.prices && Object.values(item.prices).every(p => p == null)) ? ' · Quote required' : ''));
-    li.append(s.shipping);
-    list.append(li);
-  }
   const bySize = [...offers].sort((x, y) => {
     const a = x.item.inches, b = y.item.inches;
     return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
   });
   for (const label of new Set(bySize.map(r => r.size))) size.add(new Option(label, label));
-  for (const feet of [...new Set(offers.map(r => r.feet))].sort((a,b) => a-b)) {
+  for (const feet of [...new Set(offers.map(r => r.feet).filter(Boolean))].sort((a,b) => a-b)) {
     length.add(new Option(feet + ' ft', feet));
   }
-  registry.hidden = filters.hidden = false;
+  filters.hidden = false;
 
   function draw() {
     const rows = compareOffers(offers, {
@@ -99,7 +89,7 @@ function renderMaterials(suppliers) {
     }
     count.textContent = rows.length + (rows.length === 1 ? ' result' : ' results') +
       (length.value === 'best' ? ' · Best rate per product' : '') +
-      (parcel.checked ? ' · Excludes oversize and freight' : '');
+      (parcel.checked ? ' · Parcel only' : '');
     body.replaceChildren();
     if (!rows.length) return message(body, 5, 'No matches. Try another size or length, or clear the parcel filter.');
     for (const r of rows) {
@@ -110,7 +100,8 @@ function renderMaterials(suppliers) {
       cell(row, r.size, 'wide profile');
       const price = cell(row, r.rate == null ? 'Quote' : money.format(r.rate), 'number rate');
       const unit = r.pieces > 1 ? r.pieces + ' × ' : '';
-      detail(price, (r.price == null ? '' : money.format(r.price) + ' / ') + unit + r.feet + ' ft');
+      detail(price, r.item.unitOnly ? 'Per foot' :
+        (r.price == null ? '' : money.format(r.price) + ' / ') + unit + r.feet + ' ft');
       const weight = cell(row, r.weight.toFixed(2), 'number');
       const shipping = link(r.shipping, r.source.shipping_url);
       shipping.title = r.source.shipping;

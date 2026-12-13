@@ -96,5 +96,57 @@
       {"inches": [0.5, 0.5, 0.0625], "description": "6063-T52 · Extruded", "url": "https://www.speedymetals.com/pc-2514-8345-12-x-12-x-116-angle-6063-t52-aluminum-extruded.aspx", "prices": {"4": 4.84, "6": 6.05}},
       {"inches": [1, 1, 0.0625], "description": "6063-T52 · Extruded", "url": "https://www.speedymetals.com/pc-2515-8345-1-x-1-x-116-angle-6063-t52-aluminum-extruded.aspx", "prices": {"4": 7.80, "6": 9.75}}
     ]
+  },
+  {
+    "name": "Airparts Inc.",
+    "url": "https://www.airpartsinc.com/184_1-1-2_X_1-1-2_X_1-8_6061T6_ALUMINUM_ANGLE.htm",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.airpartsinc.com/c/aboutus/",
+    "shipping": "Sold by the foot. Request cuts up to 7 ft for UPS. The seller recommends 4 ft or shorter.",
+    "products": [
+      {"inches":[1.5,1.5,0.125],"description":"6061-T6 · Cut to length","per_ft":4.65,"lengths_ft":[1,4,6,7]}
+    ]
+  },
+  {
+    "name": "BuyMetal",
+    "url": "https://store.buymetal.com/aluminum-angle-6063-t52-0-5-0-5-0-062.html",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://store.buymetal.com/privacy-and-terms",
+    "shipping": "Minimum order $400. UPS or FedEx for short stock. Freight on 8 ft and longer for this profile.",
+    "freight_from_ft": 8,
+    "products": [
+      {"inches":[0.5,0.5,0.062],"description":"6063-T52 · $400 order minimum","prices":{"1":17.48,"2":18.01,"3":18.48,"4":18.87,"8":139.69,"12":209.52,"16":253.98,"1.5":17.68}}
+    ]
+  },
+  {
+    "name": "Lowe’s",
+    "url": "https://www.lowes.com/pd/Steelworks-1-2-in-W-x-1-2-in-H-x-8-ft-L-Mill-Finished-Aluminum-Solid-Angle/3058167",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.lowes.com/l/help/shipping-delivery",
+    "shipping": "Local delivery shown for Steelworks 11365. Select a store to check the price and delivery options.",
+    "products": [
+      {"inches":[0.5,0.5,0.0625],"description":"Steelworks 11365 · Mill finish","prices":{"8":9.98},"fulfillment":"Local"}
+    ]
+  },
+  {
+    "name": "Spence Hardware",
+    "url": "https://shop.spencehardware.com/products/aluminum-angle-1-16-x-3-4-x-3-4-x-72-in",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://shop.spencehardware.com/products/aluminum-angle-1-16-x-3-4-x-3-4-x-72-in",
+    "shipping": "Pickup in Moscow, Idaho. This store does not offer shipping.",
+    "products": [
+      {"inches":[0.75,0.75,0.0625],"description":"Mill finish · Moscow, ID","prices":{"6":16.99},"fulfillment":"Pickup"}
+    ]
+  },
+  {
+    "name": "The Yard",
+    "url": "https://www.yardwichita.com/aluminum/angle",
+    "last_checked": "2026-12-13",
+    "shipping_url": "https://www.yardwichita.com/aluminum/angle",
+    "shipping": "Prices are per linear foot. Confirm stock lengths and shipping with the Wichita store.",
+    "products": [
+      {"inches":[0.75,0.75,0.063],"description":"Wichita, KS · A-A0000001","per_ft":0.73,"unitOnly":true,"fulfillment":"Confirm"},
+      {"inches":[1,1,0.063],"description":"Wichita, KS · A-A0000003","per_ft":1.09,"unitOnly":true,"fulfillment":"Confirm"}
+    ]
   }
 ]

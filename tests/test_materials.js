@@ -19,13 +19,22 @@ for (const source of sources) {
       assert(!item.per_ft && !item.lengths_ft);
       assert(Object.keys(item.prices).length);
       assert(Object.values(item.prices).every(x => x === null || (Number.isFinite(x) && x > 0)));
+    } else if (item.unitOnly) {
+      assert(item.per_ft > 0 && !item.lengths_ft && item.fulfillment);
     } else {
       assert(item.per_ft > 0 && item.lengths_ft.length && !item.pieces);
     }
   }
 }
 const live = materialOffers(sources);
-assert(live.length && live.every(r => Number.isFinite(r.feet) && r.feet > 0));
+assert(live.length && live.every(r => r.item.unitOnly ? r.feet === null && r.price === null :
+  Number.isFinite(r.feet) && r.feet > 0));
+const yard = live.find(r => r.name === 'The Yard');
+assert.equal(yard.rate, 0.73);
+assert.equal(compareOffers([yard], {length:'6'}).length, 0);
+assert(!compareOffers(live, {length:'all', parcel:true}).some(r => r.item.fulfillment));
+assert.equal(live.find(r => r.name === 'Orange Aluminum' && r.feet === 6 &&
+  r.size === '¼ × ¼ × 1/16').rate, 3.76 / 6);
 assert.equal(ouncesPerFoot([0.5, 0.5, 0.0625]), 1.096875);
 assert.equal(angleSize([0.5, 0.375, 0.0625]), '½ × ⅜ × 1/16');
 

@@ -1,15 +1,45 @@
 .subtabs[role=tablist] { border:0; gap:10px; }
 #materials-panel h2 { font-size:20px; margin:0; letter-spacing:-.025em; }
 #materials-panel p, #material-count { font-size:13px; color:var(--muted); margin:6px 0 10px; }
-#material-sources { margin:0 0 14px; font-size:14px; }
-#material-sources summary { cursor:pointer; color:var(--link); font-weight:600; width:fit-content; padding:4px 0; }
-#material-sources ul { list-style:none; padding:0; margin:8px 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); column-gap:24px; }
-#material-sources li { border-top:1px solid var(--line); padding:12px 0; font-size:13px; }
-#material-sources li a:first-child, #materials-table td:first-child a { font-weight:600; }
+.material-heading { display:flex; gap:5px 26px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
+.material-heading [role=tablist] { margin:0; gap:20px; }
+.material-heading [role=tab] { padding-block:6px; }
+#supplier-filters:not([hidden]) { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 10px; }
+#supplier-filters input { flex:1 1 220px; min-width:0; }
+#supplier-filters button { font-size:14px; padding-inline:14px; }
+#supplier-filters button:hover { background:var(--hover); }
+#supplier-count { font-size:13px; margin:10px 0; }
+#suppliers-table { font-size:14px; }
+#suppliers-table th { background:var(--hover); padding-block:9px; }
+#suppliers-table .supplier-name { width:23%; }
+#suppliers-table .supplier-cities { width:24%; }
+#suppliers-table .supplier-service { width:16%; }
+#suppliers-table .supplier-cities a { display:block; font-size:13px; }
+#suppliers-table summary { color:var(--link); cursor:pointer; width:fit-content; }
+#suppliers-table strong { display:block; font-size:13px; font-weight:600; }
+#suppliers-table .supplier-notes details { font-size:13px; margin-top:3px; }
+#suppliers-table .supplier-name a, #materials-table td:first-child a { font-weight:600; }
+@media(max-width:740px) {
+  #supplier-filters:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); font-size:14px; }
+  #supplier-filters input { grid-column:1 / -1; }
+  #supplier-filters select { min-width:0; }
+  #suppliers-table, #suppliers-table tbody { display:block; }
+  #suppliers-table thead { position:absolute; clip-path:inset(50%); height:1px; width:1px; overflow:hidden; }
+  #suppliers-table tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 8px; padding:14px; }
+  #suppliers-table tr+tr { border-top:1px solid var(--line); }
+  #suppliers-table tr td { border:0; padding:0; width:auto; overflow-wrap:anywhere; }
+  #suppliers-table .supplier-service { grid-area:1/2; text-align:right; max-width:100px; font-size:13px; }
+  #suppliers-table .supplier-name { font-size:16px; }
+  #suppliers-table .supplier-cities, #suppliers-table .supplier-notes, #suppliers-table .empty { grid-column:1 / -1; }
+  #suppliers-table .supplier-cities a { display:inline-block; margin-left:6px; }
+  #suppliers-table .supplier-cities details { display:inline-block; }
+  #suppliers-table .supplier-cities { color:var(--muted); font-size:13px; }
+  #suppliers-table .supplier-notes { margin-top:3px; }
+  #suppliers-table summary { padding:3px 0; }
+}
 #materials-panel small { display:block; font-size:12px; font-weight:400; color:var(--muted); margin-top:2px; }
-#material-sources small { margin:2px 0 5px; }
 #material-filters:not([hidden]) { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-#material-filters select { border:1px solid var(--line); border-radius:6px; min-height:40px; padding:5px 8px; font:inherit; color:var(--ink); background:var(--bg); }
+#supplier-filters input, #supplier-filters select, #material-filters select { border:1px solid var(--line); border-radius:6px; min-height:40px; padding:5px 8px; font:inherit; color:var(--ink); background:var(--bg); }
 #material-filters label { display:flex; align-items:center; cursor:pointer; min-height:40px; }
 #material-filters input { width:17px; height:17px; accent-color:var(--link); margin:0 6px 0 0; }
 #materials-table .profile { color:var(--ink); font-size:14px; white-space:nowrap; }
