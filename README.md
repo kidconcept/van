@@ -6,7 +6,9 @@ A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect
 
 [Open the private finder](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html) with Ruth Connect. Vehicle decisions now sync across devices. Use [vehicle trackers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#trackers) for vehicle searches, [prices](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#materials) for metals and [suppliers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#suppliers) for the directory.
 
-For each browser that holds older decisions, open [the read-only archive](https://kidconcept.github.io/van/), choose **Export saved changes**, then choose **Import saved changes** in the live finder. Review matches before applying. Conflicts and deletions need explicit selection. Files stay local and only selected updates are sent to Ruth. Keep the export to reconcile any unmatched keys.
+The [original finder](https://kidconcept.github.io/van/) remains a read-only archive. Open [Copy van decisions](https://kidconcept.github.io/van/copy.html) in the same browser and paste the result into a private Ruth chat for migration. No file picker is needed. The page never uploads or clears the decisions.
+
+For an assisted import, compare the version 1 JSON with a current Ruth MCP snapshot using `node scripts/plan-decisions.js /path/to/decisions.json /path/to/snapshot.json`. Keep inputs and output outside Git. Resolve conflicting or unmatched entries, send only the required edits using current revisions and new request IDs, then read the rows back through Ruth.
 
 ## Storage
 

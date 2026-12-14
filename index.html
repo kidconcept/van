@@ -59,16 +59,12 @@
     th button{font:inherit;color:inherit;padding:0;border:0;background:transparent;cursor:pointer;text-align:left;white-space:nowrap;}
     th button:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
     @media(max-width:480px){main{padding:18px 12px 36px;}th,td{padding:11px 10px;}}
-    #transfer{margin:-7px 0 16px;font-size:14px}
-    #transfer p{margin:7px 0;overflow-wrap:anywhere}
+    #finder-header{margin:-7px 0 16px;font-size:14px}
+    #finder-header p{margin:7px 0;overflow-wrap:anywhere}
     .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
     .tools>*{min-height:40px;display:inline-flex;align-items:center}
-    #transfer button,#open-live{background:var(--bg);color:var(--link);font:inherit;cursor:pointer;padding:9px 12px;border:1px solid var(--line);border-radius:9px}
-    #transfer #open-live,#transfer #apply-local{background:#155b9e;color:white;text-decoration:none;font-weight:600}
-    #transfer summary{cursor:pointer;color:var(--link);padding:10px 0;width:fit-content}
-    #transfer input[type=file]{max-width:100%}
-    #review-local label{display:block;border-top:1px solid var(--line);padding:10px 0}
-    #review-local input{width:19px;height:19px;vertical-align:middle}
+    #finder-header button,#open-live{background:var(--bg);color:var(--link);font:inherit;cursor:pointer;padding:9px 12px;border:1px solid var(--line);border-radius:9px}
+    #finder-header #open-live{background:#155b9e;color:white;text-decoration:none;font-weight:600}
     #sync-message:empty{display:none}
     #sync-message{font-weight:600}
     body:not([data-ruth]) #vans-table tr>:last-child{display:none}
@@ -77,26 +73,18 @@
 <body>
 <main>
   <h1>Transit Connect Finder</h1>
-  <div id="transfer">
+  <div id="finder-header">
     <div id="archive" hidden>
       <div class="tools">
         <a id="open-live" href="https://ruth-connect.danny337168.chatgpt.site/vans/finder.html" rel="noreferrer">Open live vans ↗</a>
-        <button type="button" id="export-local">Export saved changes</button>
       </div>
       <p><strong>Read-only archive · Dec 14, 2026</strong></p>
-      <p>To move pins, trash and saved totals, export here in the browser you used. Open live vans and select <strong>Import saved changes</strong>. Your browser keeps the originals.</p>
     </div>
     <div id="workspace" hidden>
       <div class="tools">
         <a href="/">Ruth Connect</a>
         <button type="button" id="refresh">Refresh</button>
       </div>
-      <details>
-        <summary>Import saved changes</summary>
-        <p>Use <a href="https://kidconcept.github.io/van/" target="_blank" rel="noreferrer">Export saved changes</a> in the original browser. Choose the JSON file and review the matches below.</p>
-        <input type="file" accept=".json,application/json" aria-label="Saved van decisions" id="import-local" disabled>
-        <div id="review-local"></div>
-      </details>
     </div>
     <p id="sync-message" role="status"></p>
   </div>
@@ -537,6 +525,6 @@
     }
   }
 </script>
-<script src="finder.js"></script>
+<script src="finder.js?v=direct-edits"></script>
 </body>
 </html>

@@ -206,6 +206,6 @@ async function getRemote(){
   const data=await res.json();
   return {db:validateDB(JSON.parse(decode64(data.content))),sha:data.sha};
 }
-if(typeof module!=='undefined')module.exports={groups,groupKey,moveGroup,qualifies,readLocalDispositions,saveLocalAction,LOCAL_ACTIONS_KEY,
+if(typeof module!=='undefined')module.exports={FOLDERS,pinnedFieldValue,groups,groupKey,moveGroup,qualifies,readLocalDispositions,saveLocalAction,LOCAL_ACTIONS_KEY,
   PINNED_DETAILS_KEY,readPinnedDetails,pinnedDetailsFor,savePinnedDetail,driveDistance,directionsURL,sortVanGroups,outTheDoorPrice};
 

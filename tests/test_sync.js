@@ -4,8 +4,9 @@ const path=require('node:path');
 const vm=require('node:vm');
 const {materialOffers}=require('../trackers/materials.js');
 const code=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
-const {localPlan,metalCatalog,vehicleGroup}=vm.runInNewContext(code('vans.js')+'\n'+code('sync.js')+
-  '\n;({localPlan,metalCatalog,vehicleGroup})',{URL});
+const {localPlan}=require('../scripts/plan-decisions.js');
+const {metalCatalog,vehicleGroup}=vm.runInNewContext(code('vans.js')+'\n'+code('sync.js')+
+  '\n;({metalCatalog,vehicleGroup})',{URL});
 const v={id:'test',revision:1,status:'review',legacy_keys:['key','alias'],
   listings:[{url:'https://example.com'}],location:'City',mileage:10,price:55,title:'Van'};
 const file={version:1,dispositions:{key:'pinned',alias:'pinned',missing:'trash'},
