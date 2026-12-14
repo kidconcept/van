@@ -1,5 +1,7 @@
 # Trackers
 
+Before a search call `research_van_trackers` through Ruth. Follow the live workflow for eligibility, duplicate review, user decisions and verified writes. The notes below document the original source interfaces. Use current `list_van_trackers` records for active URLs and coverage.
+
 At migration, 61 vehicle sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. Read the current registry with Ruth MCP `list_van_trackers`. [Archived registry](sources.csv). Metal suppliers have their own directory and never run with vehicle trackers. The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; historical unverified outcomes are blank (Unknown). Earlier indexed-search runs are not proof of live inventory coverage. Craigslist is covered by seven overlapping 1,000-mile searches; individual regional trackers are retired. Facebook Marketplace, OfferUp, Nextdoor, Oodle and MachineryTrader were retired at the user’s request; do not run or re-add them unless asked. Keep previously saved listing observations from retired trackers.
 
 ## Native search workflow
@@ -18,7 +20,7 @@ Before saving, compare each incoming listing against **all statuses** in `list_v
 1. Start with the same normalized city/state and model year. Flag candidates within 500 miles and $500 (or 5% of asking price). Identical odometers are especially strong evidence; differences in prices may be dealer fees, marketplace markups or price changes.
 2. Check VINs where published (including listing URLs). Equal VINs establish identity; different VINs rule out a merge. Compare trim, body/fuel type, seller, stock number, photos and mileage when available. Nearby city names can be the same dealer location; verify corroborating details. Do not merge solely on similar mileage/price if identity is ambiguous, and do not treat an auction bid as a fixed asking price.
 3. Keep the six original fields plus optional `vin` for each source URL. Copy a VIN when readily available (including the URL); leave null otherwise, without spending time on additional lookups. For confirmed duplicates, extend the vehicle’s `listings` and `legacy_keys` arrays through MCP. Keep the primary URL first. Use `merge_vans` if both groups already exist. Never round or overwrite observations just to force a match. Preserve existing aliases when a price or listing URL changes; avoid overlapping groups.
-4. Preserve disposition: Trash takes precedence over Pinned, then Review. Do not reintroduce a trashed vehicle into Review under a different source or price, unless a documented window/fuel audit corrects the original disposition (move all aliases together). If an observation matches an existing reviewed group, import it with the existing group disposition.
+4. Keep the existing user disposition on matches. Flag suspected screening errors for review. A routine run must never reverse a pin, trash decision or deletion.
 5. Report any ambiguous candidates separately instead of merging them. Verify the displayed group count and retained URLs with Ruth after saving.
 
 ## Check outcomes
