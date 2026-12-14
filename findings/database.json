@@ -1780,7 +1780,7 @@
       "title": "2013 Ford Transit Connect XLT",
       "url": "https://www.iseecars.com/cars-for-sale?#id=1PTZLKjzFa8AbnCIomgUxkQ%3D%3D",
       "year": 2013,
-      "mileage": 45282,
+      "mileage": 45340,
       "location": "Phoenix, AZ",
       "price": 12999,
       "vin": "NM0LS7BN4DT136013"
@@ -2396,6 +2396,15 @@
       "location": "Phoenix, AZ",
       "price": 12999,
       "vin": "NM0LS7BN4DT136013"
+    },
+    {
+      "title": "2013 Ford Transit Connect Minivan",
+      "url": "https://www.mylittlesalesman.com/2013-ford-transit-connect-xlt-with-rear-door-glass-mini-cargo-van-14801399",
+      "year": 2013,
+      "mileage": 39147,
+      "location": "South Beloit, IL",
+      "price": null,
+      "vin": "NM0LS7BN7DT136166"
     }
   ],
   "duplicate_groups": [
@@ -2833,13 +2842,15 @@
         "https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389",
         "https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30",
         "https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170",
-        "https://fleetbid.co/lot/2013-ford-transit-connect-a526b35d-324b-4e07-ba52-9b135e595b3b"
+        "https://fleetbid.co/lot/2013-ford-transit-connect-a526b35d-324b-4e07-ba52-9b135e595b3b",
+        "https://www.mylittlesalesman.com/2013-ford-transit-connect-xlt-with-rear-door-glass-mini-cargo-van-14801399"
       ],
       "keys": [
         "[\"https://www.commercialtrucktrader.com/listing/2013-FORD-TRANSIT+CONNECT-5043312802#sid=708389\"]",
         "[\"https://www.jjkane.com/items/1660735/?qid=5f8c1991b83752735d39277460395f30\"]",
         "[\"https://www.proxibid.com/Cars-Vehicles/Cars/South-Beloit-IL-2013-Ford-Transit-Connect-1660735/lotInformation/104161170\"]",
-        "[\"https://fleetbid.co/lot/2013-ford-transit-connect-a526b35d-324b-4e07-ba52-9b135e595b3b\"]"
+        "[\"https://fleetbid.co/lot/2013-ford-transit-connect-a526b35d-324b-4e07-ba52-9b135e595b3b\"]",
+        "[\"https://www.mylittlesalesman.com/2013-ford-transit-connect-xlt-with-rear-door-glass-mini-cargo-van-14801399\"]"
       ]
     },
     {
