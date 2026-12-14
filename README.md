@@ -4,7 +4,7 @@ A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect
 
 ## Live finder
 
-Ruth serves the [agent workflows](AGENTS.md#live-van-workspace) to the desktop and mobile connectors. Use `research_van` for a vehicle, `research_van_trackers` for vehicle searches and `research_materials` for metals. Routine edits use the existing record tools.
+Ruth includes [research guidelines](AGENTS.md#live-van-workspace) in the first page of `list_vans`, `list_van_trackers`, `list_metal_suppliers` and `list_metal_findings` on desktop and mobile. Routine edits use the existing record tools.
 
 [Open the private finder](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html) with Ruth Connect. Vehicle decisions now sync across devices. Use [vehicle trackers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#trackers) for vehicle searches, [prices](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#materials) for metals and [suppliers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#suppliers) for the directory.
 

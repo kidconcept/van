@@ -1,6 +1,6 @@
 # Trackers
 
-Before a search call `research_van_trackers` through Ruth. Follow the live workflow for eligibility, duplicate review, user decisions and verified writes. The notes below document the original source interfaces. Use current `list_van_trackers` records for active URLs and coverage.
+Before a search read `guidance` on the first page of `list_van_trackers` through Ruth. Follow the live workflow for eligibility, duplicate review, user decisions and verified writes. The notes below document the original source interfaces. Use current `list_van_trackers` records for active URLs and coverage.
 
 At migration, 61 vehicle sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. Read the current registry with Ruth MCP `list_van_trackers`. [Archived registry](sources.csv). Metal suppliers have their own directory and never run with vehicle trackers. The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; historical unverified outcomes are blank (Unknown). Earlier indexed-search runs are not proof of live inventory coverage. Craigslist is covered by seven overlapping 1,000-mile searches; individual regional trackers are retired. Facebook Marketplace, OfferUp, Nextdoor, Oodle and MachineryTrader were retired at the user’s request; do not run or re-add them unless asked. Keep previously saved listing observations from retired trackers.
 
