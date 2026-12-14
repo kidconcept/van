@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>Transit Connect Finder</title>
   <link rel="stylesheet" href="trackers/status.css">
   <link rel="stylesheet" href="trackers/materials.css?v=progress">
@@ -58,11 +59,47 @@
     th button{font:inherit;color:inherit;padding:0;border:0;background:transparent;cursor:pointer;text-align:left;white-space:nowrap;}
     th button:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
     @media(max-width:480px){main{padding:18px 12px 36px;}th,td{padding:11px 10px;}}
+    #transfer{margin:-7px 0 16px;font-size:14px}
+    #transfer p{margin:7px 0;overflow-wrap:anywhere}
+    .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .tools>*{min-height:40px;display:inline-flex;align-items:center}
+    #transfer button,#open-live{background:var(--bg);color:var(--link);font:inherit;cursor:pointer;padding:9px 12px;border:1px solid var(--line);border-radius:9px}
+    #transfer #open-live,#transfer #apply-local{background:#155b9e;color:white;text-decoration:none;font-weight:600}
+    #transfer summary{cursor:pointer;color:var(--link);padding:10px 0;width:fit-content}
+    #transfer input[type=file]{max-width:100%}
+    #review-local label{display:block;border-top:1px solid var(--line);padding:10px 0}
+    #review-local input{width:19px;height:19px;vertical-align:middle}
+    #sync-message:empty{display:none}
+    #sync-message{font-weight:600}
+    body:not([data-ruth]) #vans-table tr>:last-child{display:none}
   </style>
 </head>
 <body>
 <main>
   <h1>Transit Connect Finder</h1>
+  <div id="transfer">
+    <div id="archive" hidden>
+      <div class="tools">
+        <a id="open-live" href="https://ruth-connect.danny337168.chatgpt.site/vans/finder.html" rel="noreferrer">Open live vans ↗</a>
+        <button type="button" id="export-local">Export saved changes</button>
+      </div>
+      <p><strong>Read-only archive · Dec 14, 2026</strong></p>
+      <p>To move pins, trash and saved totals, export here in the browser you used. Open live vans and select <strong>Import saved changes</strong>. Your browser keeps the originals.</p>
+    </div>
+    <div id="workspace" hidden>
+      <div class="tools">
+        <a href="/">Ruth Connect</a>
+        <button type="button" id="refresh">Refresh</button>
+      </div>
+      <details>
+        <summary>Import saved changes</summary>
+        <p>Use <a href="https://kidconcept.github.io/van/" target="_blank" rel="noreferrer">Export saved changes</a> in the original browser. Choose the JSON file and review the matches below.</p>
+        <input type="file" accept=".json,application/json" aria-label="Saved van decisions" id="import-local" disabled>
+        <div id="review-local"></div>
+      </details>
+    </div>
+    <p id="sync-message" role="status"></p>
+  </div>
   <div role="tablist" aria-label="Views">
     <button id="vans-tab" role="tab" type="button" aria-selected="true" aria-controls="vans">Vans</button>
     <button id="trackers-tab" role="tab" type="button" aria-selected="false" aria-controls="trackers" tabindex="-1">Trackers</button>
@@ -160,6 +197,7 @@
   </section>
 </main>
 <script src="vans.js?v=pinned-purchase-costs-3"></script>
+<script src="sync.js"></script>
 <script src="trackers/status.js"></script>
 <script src="trackers/materials.js?v=fractions"></script>
 <script src="trackers/suppliers.js?v=progress2"></script>
@@ -270,14 +308,10 @@
     if(empty)empty.colSpan=vanColumnCount();
   }
   function persistPinnedField(group,field,value){
+    if(!liveMode)return;
     try{
-      const current=readLocalDispositions(localStorage);
-      const pinned=groups(database,'pinned',current).find(g=>g.key===group.key);
-      if(!pinned)throw Error('This van is no longer pinned.');
-      pinnedDetails=savePinnedDetail(localStorage,pinned,field,value,readPinnedDetails(localStorage));
-      status.textContent='Saved on this device.';
-    }catch(e){status.textContent=e.message;}
-    renderVans();
+      saveToRuth([{...group,patch:{final_price:pinnedFieldValue(field,value)}}]);
+    }catch(e){status.textContent=e.message;renderVans();}
   }
   function finalPriceEditor(group){
     const container=document.createElement('div');
@@ -287,6 +321,7 @@
     const input=document.createElement('input');input.type='number';input.min='0';input.step='0.01';
     input.inputMode='decimal';input.placeholder='—';
     input.setAttribute('aria-label',(cost.estimated?'Estimated ':'Saved ')+'out-the-door price in USD for '+group.row.title+' in '+locationText(group.row.location));
+    input.readOnly=!liveMode;
     input.value=cost.amount??'';
     let description;
     const detail=document.createElement('small');detail.className='otd-detail';
@@ -348,7 +383,8 @@
   }
   function renderVans() {
     const body=document.querySelector('#vans-table tbody');
-    const vans=sortVanGroups(groups(database,folder,dispositions),vanSort,vanAscending,pinnedDetails,distanceEstimates,dealerFeeRecords);
+    const view=liveMode?vehicles.filter(v=>!v.merged_into&&v.status===folder&&v.mileage<50000).map(vehicleGroup):groups(database,folder,dispositions);
+    const vans=sortVanGroups(view,vanSort,vanAscending,pinnedDetails,distanceEstimates,dealerFeeRecords);
     updatePinnedColumns();
     updateVanSortHeaders();
     body.replaceChildren();
@@ -378,6 +414,7 @@
         cell(row,distanceCell(group),'number');
       }
       const actions=document.createElement('div');actions.className='actions';
+      if(!liveMode)continue;
       if(folder==='review')actions.append(actionButton('Pin','pin',group),actionButton('Trash','trash',group));
       else if(folder==='pinned')actions.append(actionButton('Unpin','unpin',group),actionButton('Trash','trash',group));
       else actions.append(actionButton('Delete','delete',group));
@@ -385,17 +422,11 @@
     }
   }
   function perform(action,group){
-    if(action==='delete'&&!confirm('Permanently remove this van and its duplicate listings from this browser?'))return;
-    try{
-      const currentDispositions=readLocalDispositions(localStorage);
-      const current=groups(database,group.folder,currentDispositions).find(g=>g.key===group.key);
-      if(!current){dispositions=currentDispositions;throw Error('This van has changed. Review the refreshed list.');}
-      dispositions=saveLocalAction(localStorage,current,action,currentDispositions);
-      status.textContent='Saved on this device.';
-    }catch(e){status.textContent=e.message;}
-    renderVans();
+    if(!liveMode||saving)return;
+    if(action==='delete'&&!confirm('Remove this group from Trash? Its source listings will stay archived in Ruth.'))return;
+    saveToRuth([{...group,patch:{status:LOCAL_TARGETS[action]}}]);
   }
-  window.addEventListener('storage',event=>{
+  if(!document.body.hasAttribute('data-ruth'))  window.addEventListener('storage',event=>{
     if(![LOCAL_ACTIONS_KEY,PINNED_DETAILS_KEY,null].includes(event.key))return;
     try{dispositions=readLocalDispositions(localStorage);pinnedDetails=readPinnedDetails(localStorage);if(loaded)renderVans();}
     catch(e){status.textContent=e.message;}
@@ -505,10 +536,7 @@
       message(document.querySelector(table+' tbody'),columns,'Unable to load data. Refresh the page to try again.');
     }
   }
-  loadVans();
-  load('trackers/sources.csv','csv',renderTrackers,'#trackers-table',3);
-  const priceData=load('trackers/materials.json','json',renderMaterials,'#materials-table',5);
-  load('trackers/suppliers.json','json',async rows => renderSuppliers(rows,await priceData),'#suppliers-table',5);
 </script>
+<script src="finder.js"></script>
 </body>
 </html>

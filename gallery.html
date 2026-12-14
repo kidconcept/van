@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Van photo gallery — Transit Connect Finder</title>
 <style>
@@ -45,6 +46,7 @@ dialog::backdrop{background:#000c}dialog img{display:block;width:100%;height:aut
 <a id="original-image" target="_blank" rel="noopener noreferrer">Open original image</a>
 </dialog>
 </main>
+<script src="sync.js"></script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
@@ -98,14 +100,18 @@ filter.addEventListener('change',render);
 (async()=>{
   try{
     const key=new URLSearchParams(location.search).get('key');
-    const response=await fetch('config/vehicle-galleries.json',{cache:'no-cache'});
-    if(!response.ok)throw Error('Unable to load gallery.');
-    const data=await response.json();
-    record=Object.hasOwn(data.records,key)?data.records[key]:null;
+    if(document.body.hasAttribute('data-ruth')){
+      record=await vanApi({action:'gallery',id:key});
+    }else{
+      const response=await fetch('config/vehicle-galleries.json',{cache:'no-cache'});
+      if(!response.ok)throw Error('Unable to load gallery.');
+      const data=await response.json();
+      record=Object.hasOwn(data.records,key)?{...data.records[key],checked_on:data.checked_on}:null;
+    }
     if(!record)throw Error('No gallery found for this vehicle.');
     byId('heading').textContent=record.title;
     document.title=record.title+' — Photo gallery';
-    byId('meta').textContent='VIN '+record.vin+' · Photos checked '+data.checked_on;
+    byId('meta').textContent='VIN '+record.vin+' · Photos checked '+record.checked_on;
     for(const [i,source] of record.sources.entries()){
       const option=document.createElement('option');option.value=String(i);option.textContent=source.label+' ('+source.images.length+')';filter.append(option);
     }

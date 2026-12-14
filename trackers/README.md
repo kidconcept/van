@@ -1,6 +1,6 @@
 # Trackers
 
-61 sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. [Source registry](sources.csv). The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; historical unverified outcomes are blank (Unknown). Earlier indexed-search runs are not proof of live inventory coverage. Craigslist is covered by seven overlapping 1,000-mile searches; individual regional trackers are retired. Facebook Marketplace, OfferUp, Nextdoor, Oodle and MachineryTrader were retired at the user’s request; do not run or re-add them unless asked. Keep previously saved listing observations from retired trackers.
+At migration, 61 vehicle sources across private marketplaces, dealers, commercial vehicles, auctions and aggregators. Read the current registry with Ruth MCP `list_van_trackers`. [Archived registry](sources.csv). Metal suppliers have their own directory and never run with vehicle trackers. The `homepage` column stores a native source search or inventory entry point. No external search engine is used as a tracker. Existing `last_checked` dates are preserved; historical unverified outcomes are blank (Unknown). Earlier indexed-search runs are not proof of live inventory coverage. Craigslist is covered by seven overlapping 1,000-mile searches; individual regional trackers are retired. Facebook Marketplace, OfferUp, Nextdoor, Oodle and MachineryTrader were retired at the user’s request; do not run or re-add them unless asked. Keep previously saved listing observations from retired trackers.
 
 ## Native search workflow
 
@@ -11,15 +11,15 @@
 
 ## Duplicate review (required for every search run)
 
-**Mandatory final batch audit:** Match known VINs across every folder and every source, using the optional `vin` field or VINs embedded in URLs; do not require extra VIN lookup. Missing prices and changed URL/price/location values do not make a VIN-matched record unique. Check that the same VIN does not resolve to multiple displayed groups. Extend existing reviewed groups with every newly identified URL and original exact key, even when it already matches an exact group; this keeps it grouped if its price changes later. Run this audit on the entire latest database before every batch commit, preserving Trash/Pinned status, and report newly discovered distinct vehicles separately from alternate source links. Apply the batching rules in [AGENTS.md](../AGENTS.md).
+**Mandatory final batch audit:** Match known VINs across every folder and every source, using the optional `vin` field or VINs embedded in URLs; do not require extra VIN lookup. Missing prices and changed URL/price/location values do not make a VIN-matched record unique. Check that the same VIN does not resolve to multiple displayed groups. Extend existing reviewed groups with every newly identified URL and original exact key, even when it already matches an exact group; this keeps it grouped if its price changes later. Run this audit on the entire latest database for each MCP batch, preserving Trash/Pinned status, and report newly discovered distinct vehicles separately from alternate source links. Apply the live workspace rules in [AGENTS.md](../AGENTS.md).
 
-Before committing new findings, compare each incoming listing against **all three folders** in the latest `findings/database.json`, including other listings found during the same run.
+Before saving, compare each incoming listing against **all statuses** in `list_vans` with `includeArchived: true`, including other listings found during the same run.
 
 1. Start with the same normalized city/state and model year. Flag candidates within 500 miles and $500 (or 5% of asking price). Identical odometers are especially strong evidence; differences in prices may be dealer fees, marketplace markups or price changes.
 2. Check VINs where published (including listing URLs). Equal VINs establish identity; different VINs rule out a merge. Compare trim, body/fuel type, seller, stock number, photos and mileage when available. Nearby city names can be the same dealer location; verify corroborating details. Do not merge solely on similar mileage/price if identity is ambiguous, and do not treat an auction bid as a fixed asking price.
-3. Keep the six original fields plus optional `vin` for each source URL. Copy a VIN when readily available (including the URL); leave null otherwise, without spending time on additional lookups. For confirmed/high-confidence duplicates, add or extend a single `duplicate_groups` entry in the database: `key` is the stable existing primary group key, `urls` lists the primary URL first and all other source URLs, and `keys` contains the original exact keys (use `key_string(row)` from `scripts/merge_findings.py`). Exact matches already group automatically. Never round or overwrite observations just to force a match. Preserve existing aliases when a price or listing URL changes; avoid overlapping groups.
+3. Keep the six original fields plus optional `vin` for each source URL. Copy a VIN when readily available (including the URL); leave null otherwise, without spending time on additional lookups. For confirmed duplicates, extend the vehicle’s `listings` and `legacy_keys` arrays through MCP. Keep the primary URL first. Use `merge_vans` if both groups already exist. Never round or overwrite observations just to force a match. Preserve existing aliases when a price or listing URL changes; avoid overlapping groups.
 4. Preserve disposition: Trash takes precedence over Pinned, then Review. Do not reintroduce a trashed vehicle into Review under a different source or price, unless a documented window/fuel audit corrects the original disposition (move all aliases together). If an observation matches an existing reviewed group, import it with the existing group disposition.
-5. Report any ambiguous candidates separately instead of merging them. Run the findings tests and confirm the number of displayed groups and retained URLs before committing.
+5. Report any ambiguous candidates separately instead of merging them. Verify the displayed group count and retained URLs with Ruth after saving.
 
 ## Check outcomes
 
@@ -29,14 +29,7 @@ The registry records only the latest attempt using three fields:
 - `last_check_status`: `complete` if live native inventory was fully inspected with the configured criteria, including pagination and market coverage; `failed` if inventory coverage or meaningful screening could not be established. Individual inaccessible detail pages, missing optional VINs or unusable individual links do not by themselves make a fully screened inventory failed; record these separately and exclude observations that cannot be imported reliably. Zero qualifying results is still complete. Blank means Unknown.
 - `last_check_reason`: brief explanation, including any blockers or zero matches.
 
-Examples:
-
-```sh
-python scripts/mark_tracker_checked.py ksl --status complete --reason "Native inventory fully inspected; zero matches"
-python scripts/mark_tracker_checked.py truecar --status failed --reason "Human verification required; inventory inaccessible"
-```
-
-Both outcomes replace all three fields. The default timestamp is now in UTC; `--checked-at` accepts an ISO timestamp with a timezone, or a historical date. Commit the updated registry to share outcomes across devices. Record each of the seven Craigslist radius trackers independently by its stable ID.
+Use Ruth MCP `record_van_check` with the source ID, current `expectedRevision`, a unique `requestId` and all three fields in `patch`. Supply a UTC timestamp with timezone. Read the outcome back with `list_van_trackers` filtered by ID. Record each of the seven Craigslist radius trackers independently.
 
 **Scope:** Native URLs and manual instructions are not automated adapters. KSL and CarsForSale filter URLs were generated through live controls; other parameterized dealer links require validation when opened. Other sites use their own model inventory/search entry points and may require manual filters or login. Some entry points could not be accessed during the audit, as noted per source. Do not infer zero inventory from an error or external search result. Existing prior discovery statuses and check dates are historical.
 
