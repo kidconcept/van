@@ -843,7 +843,7 @@
       "year": 2013,
       "mileage": 46544,
       "location": "Kansas City, MO",
-      "price": 12995,
+      "price": 12781,
       "vin": "NM0KS9CN7DT151059"
     },
     {
@@ -1349,6 +1349,87 @@
       "location": "Kansas City, MO",
       "price": 12781,
       "vin": "NM0KS9CN7DT151059"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-NM0LS7DN4CT121961",
+      "year": 2012,
+      "mileage": 41360,
+      "location": "Fraser, MI",
+      "price": 12995,
+      "vin": "NM0LS7DN4CT121961"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT Premium",
+      "url": "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-Premium-NM0KS9CN1CT108867",
+      "year": 2012,
+      "mileage": 42212,
+      "location": "Jacksonville, FL",
+      "price": null,
+      "vin": "NM0KS9CN1CT108867"
+    },
+    {
+      "title": "2012 Ford Transit Connect XL",
+      "url": "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XL-NM0LS6AN9CT114471",
+      "year": 2012,
+      "mileage": 42604,
+      "location": "Cohasset, MA",
+      "price": null,
+      "vin": "NM0LS6AN9CT114471"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT",
+      "url": "https://vehisales.com/vehicle/2010-Ford-Transit-Connect-XLT-NM0LS7DNXAT024096",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2013 Ford Transit Connect XL",
+      "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS6AN6DT153245",
+      "year": 2013,
+      "mileage": 48991,
+      "location": "Whitman, MA",
+      "price": null,
+      "vin": "NM0LS6AN6DT153245"
+    },
+    {
+      "title": "2010 Ford Transit Connect XLT Cargo Van No Side/Rear Door Glass",
+      "url": "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DNXAT024096/2010-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-tucson-az",
+      "year": 2010,
+      "mileage": 42906,
+      "location": "Tucson, AZ",
+      "price": null,
+      "vin": "NM0LS7DNXAT024096"
+    },
+    {
+      "title": "2013 Ford Transit Connect XL Van (sale pending)",
+      "url": "https://carzum.com/customer/buy/vehicle-info/2013-ford-transit-connect-van-nm0ls6an6dt153245",
+      "year": 2013,
+      "mileage": 48991,
+      "location": "Whitman, MA",
+      "price": 10470,
+      "vin": "NM0LS6AN6DT153245"
+    },
+    {
+      "title": "2012 Ford Transit Connect XLT",
+      "url": "https://www.motorcityautoauction.net/details/used-2012-ford-transit-connect/133699358",
+      "year": 2012,
+      "mileage": 41360,
+      "location": "Fraser, MI",
+      "price": 12900,
+      "vin": "NM0LS7DN4CT121961"
+    },
+    {
+      "title": "2012 Ford Transit Connect XL",
+      "url": "https://www.cohassetautosales.com/details/used-2012-ford-transit-connect/133811537",
+      "year": 2012,
+      "mileage": 42604,
+      "location": "Cohasset, MA",
+      "price": 11490,
+      "vin": "NM0LS6AN9CT114471"
     }
   ],
   "pinned": [],
@@ -1735,7 +1816,7 @@
       "title": "2013 Ford Transit Connect XLT",
       "url": "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XLT-NM0LS7BN4DT136013",
       "year": 2013,
-      "mileage": 45282,
+      "mileage": 45340,
       "location": "Phoenix, AZ",
       "price": 12999,
       "vin": "NM0LS7BN4DT136013"
@@ -2288,6 +2369,33 @@
       "location": "San Antonio, TX",
       "price": 10995,
       "vin": "NM0LS6BN5AT019739"
+    },
+    {
+      "title": "2012 Ford Transit Connect XL",
+      "url": "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XL-NM0LS7ANXCT103484",
+      "year": 2012,
+      "mileage": 42384,
+      "location": "Los Angeles, CA",
+      "price": 12923,
+      "vin": "NM0LS7ANXCT103484"
+    },
+    {
+      "title": "2012 Ford Transit Connect XL",
+      "url": "https://allfleet1.com/inventory/196821795844703-2012-ford-transit-connect-xl/",
+      "year": 2012,
+      "mileage": 42384,
+      "location": "Los Angeles, CA",
+      "price": 12923,
+      "vin": "NM0LS7ANXCT103484"
+    },
+    {
+      "title": "2013 Ford Transit Connect XLT",
+      "url": "https://prestigeautoremarketing.com/vdp/24030343/Used-2013-Ford-Transit-Connect-XLT-for-sale-in-Phoenix-AZ-85032",
+      "year": 2013,
+      "mileage": 45340,
+      "location": "Phoenix, AZ",
+      "price": 12999,
+      "vin": "NM0LS7BN4DT136013"
     }
   ],
   "duplicate_groups": [
@@ -2313,7 +2421,9 @@
         "https://www.cargurus.com/details/464441466",
         "https://www.carsforsale.com/vehicle/details/133699358",
         "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7DN4CT121961/?radius=6000",
-        "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DN4CT121961&year_max=2013&year_min=2010"
+        "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DN4CT121961&year_max=2013&year_min=2010",
+        "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-NM0LS7DN4CT121961",
+        "https://www.motorcityautoauction.net/details/used-2012-ford-transit-connect/133699358"
       ],
       "keys": [
         "[\"fraser, mi\",2012,41360,12900]",
@@ -2535,7 +2645,8 @@
         "https://www.kbb.com/cars-for-sale/vehicle/784177586?allListingType=all&endYear=2013&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
         "https://www.iseecars.com/cars-for-sale?#id=1PTZLKjzFa8AbnCIomgUxkQ%3D%3D",
         "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XLT-NM0LS7BN4DT136013",
-        "https://www.autotrader.com/cars-for-sale/vehicle/784177586?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing"
+        "https://www.autotrader.com/cars-for-sale/vehicle/784177586?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010&clickType=listing",
+        "https://prestigeautoremarketing.com/vdp/24030343/Used-2013-Ford-Transit-Connect-XLT-for-sale-in-Phoenix-AZ-85032"
       ],
       "keys": [
         "[\"phoenix, az\",2013,45282,12999]",
@@ -2551,7 +2662,9 @@
         "https://www.jdpower.com/inventory/2012/ford/transit-connect/los-angeles-ca/nm0ls7anxct103484?dealercode=8025834",
         "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS7ANXCT103484/?radius=6000",
         "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7ANXCT103484&year_max=2013&year_min=2010",
-        "https://www.autotrader.com/cars-for-sale/vehicle/797338354?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010"
+        "https://www.autotrader.com/cars-for-sale/vehicle/797338354?endYear=2013&listingType=USED&makeCode=FORD&maxMileage=49999&modelCode=TRANSCONN&searchRadius=0&startYear=2010",
+        "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XL-NM0LS7ANXCT103484",
+        "https://allfleet1.com/inventory/196821795844703-2012-ford-transit-connect-xl/"
       ],
       "keys": [
         "[\"los angeles, ca\",2012,42384,12667]",
@@ -2604,12 +2717,16 @@
     {
       "key": "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN6DT153245/2013-ford-transit-connect-xl-van-whitman-ma\"]",
       "urls": [
+        "https://carzum.com/customer/buy/vehicle-info/2013-ford-transit-connect-van-nm0ls6an6dt153245",
         "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN6DT153245/2013-ford-transit-connect-xl-van-whitman-ma",
-        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6AN6DT153245/?radius=6000"
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6AN6DT153245/?radius=6000",
+        "https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS6AN6DT153245"
       ],
       "keys": [
         "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN6DT153245/2013-ford-transit-connect-xl-van-whitman-ma\"]",
-        "[\"https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6AN6DT153245/?radius=6000\"]"
+        "[\"https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS6AN6DT153245/?radius=6000\"]",
+        "[\"https://vehisales.com/vehicle/2013-Ford-Transit-Connect-XL-NM0LS6AN6DT153245\"]",
+        "[\"whitman, ma\",2013,48991,10470]"
       ]
     },
     {
@@ -2638,12 +2755,15 @@
         "https://www.carsforsale.com/vehicle/details/133811537",
         "https://www.carfax.com/vehicle/NM0LS6AN9CT114471",
         "https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6AN9CT114471/?radius=6000",
-        "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN9CT114471&year_max=2013&year_min=2010"
+        "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN9CT114471&year_max=2013&year_min=2010",
+        "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XL-NM0LS6AN9CT114471",
+        "https://www.cohassetautosales.com/details/used-2012-ford-transit-connect/133811537"
       ],
       "keys": [
         "[\"cohasset, ma\",2012,42604,11490]",
         "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN9CT114471/2012-ford-transit-connect-cohasset-ma\"]",
-        "[\"https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6AN9CT114471/?radius=6000\"]"
+        "[\"https://www.edmunds.com/ford/transit-connect/2012/vin/NM0LS6AN9CT114471/?radius=6000\"]",
+        "[\"https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XL-NM0LS6AN9CT114471\"]"
       ]
     },
     {
@@ -2851,7 +2971,9 @@
         "https://www.carfax.com/vehicle/NM0LS7DNXAT024096",
         "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DNXAT024096&year_max=2013&year_min=2010",
         "https://www.carstory.com/inventory/ford-transit-connect-2010-NM0LS7DNXAT024096?range=2001&zip=11377",
-        "https://www.jdpower.com/inventory/2010/ford/transit-connect/tucson-az/nm0ls7dnxat024096?dealercode=484061"
+        "https://www.jdpower.com/inventory/2010/ford/transit-connect/tucson-az/nm0ls7dnxat024096?dealercode=484061",
+        "https://vehisales.com/vehicle/2010-Ford-Transit-Connect-XLT-NM0LS7DNXAT024096",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DNXAT024096/2010-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-tucson-az"
       ],
       "keys": [
         "[\"https://www.jimclicknissan.com/used-Tucson-2010-Ford-Transit+Connect-XLT-NM0LS7DNXAT024096\"]",
@@ -2863,18 +2985,54 @@
         "[\"https://www.carfax.com/vehicle/NM0LS7DNXAT024096\"]",
         "[\"https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DNXAT024096&year_max=2013&year_min=2010\"]",
         "[\"https://www.carstory.com/inventory/ford-transit-connect-2010-NM0LS7DNXAT024096?range=2001&zip=11377\"]",
-        "[\"https://www.jdpower.com/inventory/2010/ford/transit-connect/tucson-az/nm0ls7dnxat024096?dealercode=484061\"]"
+        "[\"https://www.jdpower.com/inventory/2010/ford/transit-connect/tucson-az/nm0ls7dnxat024096?dealercode=484061\"]",
+        "[\"https://vehisales.com/vehicle/2010-Ford-Transit-Connect-XLT-NM0LS7DNXAT024096\"]",
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7DNXAT024096/2010-ford-transit-connect-xlt-cargo-van-no-side-rear-door-glass-tucson-az\"]"
       ]
     },
     {
       "key": "[\"https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867\"]",
       "urls": [
         "https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867",
-        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN1CT108867/2012-ford-transit-connect-xlt-wagon-premium-jacksonville-fl"
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN1CT108867/2012-ford-transit-connect-xlt-wagon-premium-jacksonville-fl",
+        "https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-Premium-NM0KS9CN1CT108867"
       ],
       "keys": [
         "[\"https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867\"]",
-        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN1CT108867/2012-ford-transit-connect-xlt-wagon-premium-jacksonville-fl\"]"
+        "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0KS9CN1CT108867/2012-ford-transit-connect-xlt-wagon-premium-jacksonville-fl\"]",
+        "[\"https://vehisales.com/vehicle/2012-Ford-Transit-Connect-XLT-Premium-NM0KS9CN1CT108867\"]"
+      ]
+    },
+    {
+      "key": "[\"milwaukee, wi\",2012,34498,11495]",
+      "urls": [
+        "https://www.carsforsale.com/vehicle/details/133610189",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7ANXCT091403/2012-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-milwaukee-wi"
+      ],
+      "keys": [
+        "[\"milwaukee, wi\",2012,34498,11495]"
+      ]
+    },
+    {
+      "key": "[\"alsip, il\",2013,32928,13300]",
+      "urls": [
+        "https://www.carsforsale.com/vehicle/details/112500769",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7AN3DT135758/2013-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-alsip-il",
+        "https://www.edmunds.com/ford/transit-connect/2013/vin/NM0LS7AN3DT135758/?radius=6000"
+      ],
+      "keys": [
+        "[\"alsip, il\",2013,32928,13300]"
+      ]
+    },
+    {
+      "key": "[\"alsip, il\",2011,47663,11100]",
+      "urls": [
+        "https://www.carsforsale.com/vehicle/details/112500814",
+        "https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS7AN9BT066300/2011-ford-transit-connect-xl-cargo-van-no-side-rear-door-glass-alsip-il",
+        "https://www.edmunds.com/ford/transit-connect/2011/vin/NM0LS7AN9BT066300/?radius=6000"
+      ],
+      "keys": [
+        "[\"alsip, il\",2011,47663,11100]"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-13",
+  "checked_on": "2026-12-14",
   "records": {
     "[\"sacramento, ca\",2013,20949,18116]": {
       "asking_price": 18116,
@@ -87,7 +87,13 @@
       "seller": "Motor City Auto Auction",
       "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS7DN4CT121961&year_max=2013&year_min=2010",
       "checked_on": "2026-12-12",
-      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known. Motor City lists $12,900 and warns that document or processing fees may apply. VehiSales shows $12,995. The existing fee-inclusive AutoList figure is a planning subtotal, pending a written quote.",
+      "related_sources": [
+        {
+          "label": "Dealer listing, December 14",
+          "url": "https://www.motorcityautoauction.net/details/used-2012-ford-transit-connect/133699358"
+        }
+      ]
     },
     "[\"cohasset, ma\",2012,42604,11490]": {
       "asking_price": 11490,
@@ -96,7 +102,13 @@
       "seller": "Cohasset Auto Sales",
       "source": "https://www.autolist.com/listings#city=Queens&latitude=40.7465&limit=20&longitude=-73.909&make_models[Ford][]=Transit%20Connect&makes[]=Ford&mileage=50000&models[]=Transit%20Connect&page=1&radius=any&state=NY&vin=NM0LS6AN9CT114471&year_max=2013&year_min=2010",
       "checked_on": "2026-12-12",
-      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known."
+      "note": "AutoList result for this vehicle explicitly labels this advertised amount as including dealer fees. The separate dealer-fee amount is not necessarily known. The dealer lists $11,490, matching the prior AutoList fee-inclusive subtotal. VehiSales gives no price.",
+      "related_sources": [
+        {
+          "label": "Dealer listing, December 14",
+          "url": "https://www.cohassetautosales.com/details/used-2012-ford-transit-connect/133811537"
+        }
+      ]
     },
     "[\"kansas city, mo\",2013,46544,12995]": {
       "asking_price": 12781,
@@ -104,8 +116,8 @@
       "fee": 399,
       "seller": "Gladstone Auto Sales",
       "source": "https://gladstoneautosales.com/vehicle-details/used-2013-ford-transit-connect-xlt-premium-nm0ks9cn7dt151059-in-kansas-city-mo/",
-      "checked_on": "2026-12-13",
-      "note": "Stock 11-26-08. The exact dealer page lists $12,781 plus a $399 documentation fee for a $13,180 subtotal. Edmunds now lists $12,781. CARFAX shows $12,980. Use the dealer breakdown once.",
+      "checked_on": "2026-12-14",
+      "note": "Stock 11-26-08. Gladstone confirms $12,781 plus a $399 documentation fee for a $13,180 subtotal. Edmunds and VehiSales show $12,781. CARFAX shows $12,980.",
       "related_sources": [
         {
           "label": "AutoList",
@@ -183,6 +195,31 @@
           "url": "https://www.kbb.com/dealers/winchester-ky/town--country-auto-sales/46753553/"
         }
       ]
+    },
+    "[\"https://www.autostoday.com/cars-for-sale/used-cars/listing/NM0LS6AN6DT153245/2013-ford-transit-connect-xl-van-whitman-ma\"]": {
+      "asking_price": 10470,
+      "kind": "included",
+      "subtotal": 10470,
+      "seller": "Carzüm",
+      "source": "https://carzum.com/customer/buy/vehicle-info/2013-ford-transit-connect-van-nm0ls6an6dt153245",
+      "checked_on": "2026-12-14",
+      "note": "Sale pending with another buyer. The $10,470 advertised price includes the $475 dealer documentation fee. Tax, title, registration and optional products are extra."
+    },
+    "[\"phoenix, az\",2013,45282,12999]": {
+      "asking_price": 12999,
+      "kind": "undisclosed",
+      "seller": "Prestige Auto Remarketing",
+      "source": "https://prestigeautoremarketing.com/vdp/24030343/Used-2013-Ford-Transit-Connect-XLT-for-sale-in-Phoenix-AZ-85032",
+      "checked_on": "2026-12-14",
+      "note": "Dealer lists 45,340 miles and $12,999 with no itemized documentation fee. The fee-inclusive AutoTrader card shows $13,498. Confirm the subtotal before purchase."
+    },
+    "[\"los angeles, ca\",2012,42384,12667]": {
+      "asking_price": 12667,
+      "kind": "undisclosed",
+      "seller": "All Fleet",
+      "source": "https://allfleet1.com/inventory/196821795844703-2012-ford-transit-connect-xl/",
+      "checked_on": "2026-12-14",
+      "note": "The dealer shows $12,923 including fees but the disclaimer excludes applicable fees. Marketplace prices differ. Confirm a written subtotal before treating fees as included."
     }
   },
   "unpriced": {
@@ -192,7 +229,7 @@
       "fee": 599,
       "seller": "Jim Click Nissan",
       "source": "https://www.jimclicknissan.com/used-Tucson-2010-Ford-Transit+Connect-XLT-NM0LS7DNXAT024096",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "note": "Stock N405067A. No advertised price. The listing states a $599 documentation fee is additional. Recheck when the dealer quotes a price."
     },
     "[\"https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867\"]": {
@@ -200,7 +237,7 @@
       "kind": "undisclosed",
       "seller": "Arlington Auto Sales",
       "source": "https://arlingtonautosales.com/for-sale/used-ford-transit-connect-xlt-premium-jacksonville-fl/2012-ford-transit-connect-xlt-premium-nm0ks9cn1ct108867",
-      "checked_on": "2026-12-13",
+      "checked_on": "2026-12-14",
       "note": "Jacksonville stock 108867. Call for price. No dealer fee amount stated on the vehicle page. Recheck when priced."
     }
   }
