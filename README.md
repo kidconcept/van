@@ -33,7 +33,9 @@ The [original Git snapshot](https://github.com/kidconcept/van/tree/b368ab6456b0a
 
 ## Materials
 
-**Materials → Fabric** (`#materials/fabric`) shows the same live findings as cards or table rows. Select a photo or title to open the retailer directly. The default filter shows prices below $10 per yard and omits prints labeled taupe. **All fabrics** includes the other comparisons. Stars stay in this browser, keyed by finding ID so colorways on a shared product page can be saved individually.
+**Materials → Fabric** (`#materials/fabric`) shows the same live findings as cards or table rows. Select a photo or title to open the retailer directly. The default filter shows prices below $10 per yard and omits prints labeled taupe. **All fabrics** includes the other comparisons. Stars save to Ruth on each individual finding, including colorways on a shared product page. Refresh on another device to see the latest changes.
+
+The signed-in gallery reads older stars from this site's browser storage once when opened. It imports a star only when the matching fabric has no cloud decision. Explicitly removing a star takes precedence over older copies. Stars on a different domain are inaccessible. New saves require confirmation from Ruth.
 
 Keep fabric photos as HTTPS retailer links in `product.specs.image_url`. Record the print in `pattern`, width in `width`, published abrasion results in `double_rubs`, and any required code in `coupon`. Keep the one-yard price before tax and shipping in `product.price` for `quantity: 1`, `unit: "yd"`. Suppliers stay in **Trackers → Materials**.
 

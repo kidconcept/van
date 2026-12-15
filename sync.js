@@ -30,5 +30,6 @@ async function vanApi(data){
   }
   if(data.action==='gallery')return (await read('vehicles')).find(v=>v.id===data.id)?.research?.gallery;
   if(data.action==='save')return window.vanSession.workspace('vehicles',data.changes);
+  if(data.action==='favorite')return window.vanSession.workspace('findings',[data.change]);
   throw Error('Unknown finder action.');
 }

@@ -60,6 +60,7 @@ function renderCatalog(data){
   renderFoam(foam);
   renderSuppliers(data.suppliers);
   const category=el('material-category');
+  let drawFabric;
   category.hidden=false;
   el('metal-heading').hidden=true;
   for(const key of categories)if(key!=='metals')category.add(new Option(displayLabel(key),key));
@@ -74,20 +75,24 @@ function renderCatalog(data){
     el('fabric-view').hidden=!fabric;
     el('other-note').hidden=fabric;
     el('other-list').hidden=fabric;
+    if(fabric && drawFabric)return drawFabric();
     const rows=data.findings.filter(f=>f.category===key).map(f=>{
       const p=f.product;
-      return {id:f.id,supplier:map.get(f.supplier_id),p,rate:p.price==null?Infinity:p.price/p.quantity};
+      return {finding:f,supplier:map.get(f.supplier_id),p,rate:p.price==null?Infinity:p.price/p.quantity};
     }).sort((a,b)=>a.p.unit.localeCompare(b.p.unit)||a.rate-b.rate);
-    if(fabric)return renderFabric(rows,drawTable);
+    if(fabric){
+      drawFabric=renderFabric(rows,drawTable);
+      return drawFabric();
+    }
     drawTable(rows);
   }
   function drawTable(rows,star){
     const body=el('other-table').tBodies[0];
     body.replaceChildren();
     if(!rows.length)return message(body,3,'No findings yet.');
-    for(const {id,supplier,p,rate} of rows){
+    for(const {finding,supplier,p,rate} of rows){
       const row=body.insertRow(),vendor=cell(row,link(supplier.name+' · '+p.description,p.url));
-      if(star)vendor.prepend(star(id,p.description));
+      if(star)vendor.prepend(star(finding));
       const details=document.createElement('small');
       details.textContent=Object.entries(p.specs??{}).filter(([key])=>!key.endsWith('_url')).map(([key,v])=>displayLabel(key)+' '+v).join(' · ');
       vendor.append(details);
