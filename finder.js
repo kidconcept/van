@@ -70,19 +70,29 @@ function renderCatalog(data){
     const custom=key!=='metals'&&key!=='foam';
     el('other-prices').hidden=!custom;
     if(!custom)return;
+    const fabric=key==='fabric';
+    el('fabric-view').hidden=!fabric;
+    el('other-note').hidden=fabric;
+    el('other-list').hidden=fabric;
     const rows=data.findings.filter(f=>f.category===key).map(f=>{
       const p=f.product;
-      return {supplier:map.get(f.supplier_id),p,rate:p.price==null?Infinity:p.price/p.quantity};
+      return {id:f.id,supplier:map.get(f.supplier_id),p,rate:p.price==null?Infinity:p.price/p.quantity};
     }).sort((a,b)=>a.p.unit.localeCompare(b.p.unit)||a.rate-b.rate);
+    if(fabric)return renderFabric(rows,drawTable);
+    drawTable(rows);
+  }
+  function drawTable(rows,star){
     const body=el('other-table').tBodies[0];
     body.replaceChildren();
     if(!rows.length)return message(body,3,'No findings yet.');
-    for(const {supplier,p,rate} of rows){
+    for(const {id,supplier,p,rate} of rows){
       const row=body.insertRow(),vendor=cell(row,link(supplier.name+' · '+p.description,p.url));
+      if(star)vendor.prepend(star(id,p.description));
       const details=document.createElement('small');
-      details.textContent=Object.entries(p.specs??{}).filter(([key])=>key!=='image_url').map(([key,v])=>displayLabel(key)+' '+v).join(' · ');
+      details.textContent=Object.entries(p.specs??{}).filter(([key])=>!key.endsWith('_url')).map(([key,v])=>displayLabel(key)+' '+v).join(' · ');
       vendor.append(details);
-      if(p.specs?.image_url)vendor.append(link('Photo',p.specs.image_url),' · ');
+      for(const [key,url] of Object.entries(p.specs??{}))if(key.endsWith('_url'))
+        vendor.append(link(key==='image_url'?'Photo':displayLabel(key.slice(0,-4)),url),' · ');
       vendor.append(sourceLink(supplier.id));
       cell(row,Number.isFinite(rate)?priceFmt.format(rate)+'/'+p.unit:'Quote','number');
       cell(row,(p.price==null?'—':priceFmt.format(p.price))+' / '+p.quantity+' '+p.unit,'number');

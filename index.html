@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Transit Connect Finder</title>
   <link rel="stylesheet" href="trackers/status.css">
-  <link rel="stylesheet" href="trackers/materials.css?v=materials1">
+  <link rel="stylesheet" href="trackers/materials.css?v=fabric1">
   <style>
     :root {color-scheme:light dark; --bg:#fff; --ink:#18181b; --muted:#71717a; --line:#e4e4e7; --hover:#f4f4f5; --link:#1762ad;}
     @media(prefers-color-scheme:dark){:root{--bg:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#3f3f46;--hover:#27272a;--link:#93c5fd;}}
@@ -192,8 +192,25 @@
           </div>
         </div>
         <div id="other-prices" hidden>
-          <p>Single-item prices in USD before shipping and tax.</p>
-          <div class="table-wrap">
+          <div id="fabric-view" hidden>
+            <div id="fabric-filters">
+              <input type="search" id="fabric-query" placeholder="Birds, ferns, supplier…" aria-label="Search fabrics">
+              <select id="fabric-filter" aria-label="Filter fabrics">
+                <option value="budget">Under $10/yd · no taupe</option>
+                <option value="rated">Under $10 · no taupe · 30k+ rubs</option>
+                <option value="favorites">★ Favorites</option>
+                <option value="all">All fabrics</option>
+              </select>
+              <select id="fabric-layout" aria-label="Fabric view">
+                <option value="cards">Cards</option>
+                <option value="table">Table</option>
+              </select>
+            </div>
+            <p><span id="fabric-count" role="status"></span> · Before shipping and tax. <span id="fabric-note">Favorites stay in this browser.</span></p>
+            <ul id="fabric-cards" aria-label="Fabric findings"></ul>
+          </div>
+          <p id="other-note">Single-item prices in USD before shipping and tax.</p>
+          <div class="table-wrap" id="other-list">
             <table id="other-table"><thead><tr><th>Supplier &amp; product</th><th>Unit price</th><th>Total</th></tr></thead>
             <tbody></tbody></table>
           </div>
@@ -204,6 +221,7 @@
 <script src="sync.js?v=pages3"></script>
 <script src="trackers/status.js"></script>
 <script src="trackers/foam.js"></script>
+<script src="trackers/fabric.js?v=1"></script>
 <script src="trackers/materials.js?v=materials1"></script>
 <script src="trackers/suppliers.js?v=sources2"></script>
 <script>
@@ -557,6 +575,6 @@
     }
   }
 </script>
-<script src="finder.js?v=pages3"></script>
+<script src="finder.js?v=pages3-fabric1"></script>
 </body>
 </html>

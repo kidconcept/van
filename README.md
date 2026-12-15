@@ -33,6 +33,10 @@ The [original Git snapshot](https://github.com/kidconcept/van/tree/b368ab6456b0a
 
 ## Materials
 
+**Materials → Fabric** (`#materials/fabric`) shows the same live findings as cards or table rows. Select a photo or title to open the retailer directly. The default filter shows prices below $10 per yard and omits prints labeled taupe. **All fabrics** includes the other comparisons. Stars stay in this browser, keyed by finding ID so colorways on a shared product page can be saved individually.
+
+Keep fabric photos as HTTPS retailer links in `product.specs.image_url`. Record the print in `pattern`, width in `width`, published abrasion results in `double_rubs`, and any required code in `coupon`. Keep the one-yard price before tax and shipping in `product.price` for `quantity: 1`, `unit: "yd"`. Suppliers stay in **Trackers → Materials**.
+
 The **Materials** selector uses the categories on the shared sources. **Source details** opens the linked record. Keep the product link for direct verification. For foam, record thickness and sheet dimensions in inches, nominal 25% ILD and density in lb/ft³. Compare single-sheet totals in USD divided by area in square feet. For a new category such as fabric, add it through `upsert_material_source` and use `upsert_material_finding` with `category`, `supplier_id`, `position` and a product containing `description`, `url`, `unit`, `quantity`, `price` and optional `specs`. The finder compares like units automatically.
 
 Each supplier has a single row. Open [Sources](https://kidconcept.github.io/van/#suppliers) to filter by pricing progress, delivery and business location. Choose a material column to sort by progress. Choose **Without price** to see every supplier that still needs a rate. **Best $/ft** shows the lowest observed rate per product after filters. Choose **All lengths** to see each individual offer. **Parcel only** excludes oversize and freight lengths. Shipping classes assume a small order and actual delivery costs depend on order size and destination.
