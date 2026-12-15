@@ -4,9 +4,9 @@ A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect
 
 ## Live finder
 
-Ruth includes [research guidelines](AGENTS.md#live-van-workspace) in the first page of `list_vans`, `list_van_trackers`, `list_metal_suppliers` and `list_metal_findings` on desktop and mobile. Routine edits use the existing record tools.
+Ruth includes [research guidelines](AGENTS.md#live-van-workspace) in the first page of `list_vans`, `list_van_trackers`, `list_material_sources` and `list_material_findings` on desktop and mobile. Routine edits use the existing record tools.
 
-[Open the private finder](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html) with Ruth Connect. Vehicle decisions now sync across devices. Use [vehicle trackers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#trackers) for vehicle searches, [prices](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#materials) for metals and [suppliers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#suppliers) for the directory.
+[Open the private finder](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html) with Ruth Connect. Vehicle decisions now sync across devices. Use [vehicle trackers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#trackers) for vehicle searches, [prices](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#materials) for metals, [foam sheets](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#foam) for cushions and [sources](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#suppliers) for the directory.
 
 The [original finder](https://kidconcept.github.io/van/) remains a read-only archive. Open [Copy van decisions](https://kidconcept.github.io/van/copy.html) in the same browser and paste the result into a private Ruth chat for migration. No file picker is needed. The page never uploads or clears the decisions.
 
@@ -20,8 +20,8 @@ Ruth MCP is the current source. [Agent instructions](AGENTS.md) cover reads, wri
 |---|---|
 | `van.vehicles` | One vehicle per group, including status, price, miles, source listings and research |
 | `van.trackers` | Vehicle source searches, latest check and pending research |
-| `van.materials.metals.suppliers` | Supplier directory, storefront and pricing progress |
-| `van.materials.metals.findings` | Products and length offers linked by supplier ID |
+| `van.materials` | Supplier directory, storefront and pricing progress |
+| `van.findings` | Products, categories and unit offers linked by supplier ID |
 
 Pinned vans have two additional sortable columns: **Out-the-door price** and **Distance to Santa Cruz**. The estimated total uses seller-specific fee-inclusive listing prices or disclosed additional dealer fees from `research.fees`. Otherwise it adds a clearly labeled seller-specific or statutory-cap estimate if supported, or a $85 California / $500 out-of-state dealer-fee planning allowance. A statutory documentary fee limit is not a confirmed dealer charge or a cap on other charges. Conflicting fee disclosures are labeled. It includes Santa Cruz city sales/use tax (9.75% as of December 2026), estimated California VLF (0.65% of asking price) and a $250 allowance for other registration, title, weight and local fees. The actual registered address, seller charges and DMV invoice can differ. Auction bids, auction buy-now offers without verified buyer fees, and missing prices have no automatic estimate. An entered confirmed total is saved to `van.vehicles.final_price`. Clear it to restore the estimate. Source asking prices are unchanged. Brief VIN-specific purchase research, when available, appears under the **Report** disclosure in a pinned van’s title cell from `research.report`. The distance column links to Google Maps driving directions and uses approximate one-way city-to-city route miles from `research.route`; actual routes and seller addresses can differ. New locations without an estimate still link to driving directions.
 
@@ -33,9 +33,11 @@ The [original Git snapshot](https://github.com/kidconcept/van/tree/b368ab6456b0a
 
 ## Materials
 
-The metal directory is a separate list of US suppliers and selected aluminum angle offers. Open [US suppliers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#suppliers) to filter by pricing progress, delivery and business location. Sort by **Progress** to group similar checks. Choose **Without price** to see every supplier that still needs a rate. **Best $/ft** shows the lowest observed rate per product after filters. Choose **All lengths** to see each individual offer. **Parcel only** excludes oversize and freight lengths. Shipping classes assume a small order and actual delivery costs depend on order size and destination.
+The **Findings** selector uses the categories on the shared sources. **Source details** opens the linked record. Keep the product link for direct verification. For foam, record thickness and sheet dimensions in inches, nominal 25% ILD and density in lb/ft³. Compare single-sheet totals in USD divided by area in square feet. For a new category such as fabric, add it through `upsert_material_source` and use `upsert_material_finding` with `category`, `supplier_id`, `position` and a product containing `description`, `url`, `unit`, `quantity`, `price` and optional `specs`. The finder compares like units automatically.
 
-Store pricing progress for each supplier in `van.materials.metals.suppliers`. Use `pricing_status`, `pricing_checked` (YYYY-MM-DD, omitted until the first attempt) and a short `pricing_note` describing any unresolved step. Keep `last_checked` for the directory listing. Update prices and progress together, linking by supplier UUID.
+Each supplier has a single row. Open [Sources](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#suppliers) to filter by pricing progress, delivery and business location. Choose a material column to sort by progress. Choose **Without price** to see every supplier that still needs a rate. **Best $/ft** shows the lowest observed rate per product after filters. Choose **All lengths** to see each individual offer. **Parcel only** excludes oversize and freight lengths. Shipping classes assume a small order and actual delivery costs depend on order size and destination.
+
+Store pricing progress in `van.materials.categories.<category>`. Use `pricing_status`, `pricing_checked` (YYYY-MM-DD, omitted until the first attempt) and a short `pricing_note` describing any unresolved step. Keep `last_checked` for the directory listing. Update prices and progress together, linking by supplier UUID.
 
 | Progress | Stored value | When to use it |
 | --- | --- | --- |

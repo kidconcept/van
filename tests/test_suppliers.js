@@ -70,3 +70,10 @@ assert.equal(barLength(89.625 / 12), '89.625 in');
 assert.equal(barLength(6), '6 ft');
 console.log(suppliers.length, 'suppliers,', states.length, 'states,', select({delivery:'Ships'}).length,
   'offer shipping,', new Set(rates.map(r => r.name)).size, 'priced suppliers,', rates.length, 'price entries');
+
+const multi=[{name:'Example',locations:[],categories:{metals:{pricing_status:'pending'},foam:{pricing_status:'priced'},plywood:{pricing_status:'catalog'}}}];
+assert.equal(findSuppliers(multi,{category:'foam',progress:'priced'}).length,1);
+assert.equal(findSuppliers(multi,{category:'metals',progress:'priced'}).length,0);
+assert.equal(findSuppliers(multi,{query:'plywood'}).length,1);
+assert.equal(findSuppliers(multi,{category:'fabric'}).length,0);
+assert.equal(findSuppliers(multi,{}).length,1);

@@ -9,11 +9,12 @@ function vehicleGroup(v) {
 function metalCatalog(data) {
   const products=new Map();
   for(const item of [...data.findings].sort((a,b)=>a.position-b.position)){
+    if((item.category??"metals")!=="metals")continue;
     if(!products.has(item.supplier_id)) products.set(item.supplier_id,[]);
     products.get(item.supplier_id).push(item.product);
   }
   return data.suppliers.filter(s=>products.has(s.id)).map(s=>({
-    url:s.url,shipping_url:s.shipping_url??s.url,shipping:s.delivery??'',last_checked:s.last_checked,
+    id:s.id,url:s.categories?.metals?.url??s.url,shipping_url:s.shipping_url??s.url,shipping:s.delivery??'',last_checked:s.last_checked,
     ...s.storefront,name:s.name,products:products.get(s.id)
   }));
 }

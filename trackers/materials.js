@@ -70,7 +70,7 @@ function renderMaterials(suppliers) {
   function detail(parent, text, cls = '') {
     const small = document.createElement('small');
     small.className = cls;
-    small.textContent = text;
+    small.append(text);
     parent.append(small);
   }
   const bySize = [...offers].sort((x, y) => {
@@ -102,6 +102,7 @@ function renderMaterials(suppliers) {
       const vendor = cell(row, link(r.name, r.item.url || r.source.url));
       detail(vendor, r.size, 'compact profile');
       detail(vendor, r.item.description);
+      if (r.source.id) detail(vendor, sourceLink(r.source.id));
       cell(row, r.size, 'wide profile');
       const price = cell(row, r.rate == null ? 'Quote' : money.format(r.rate), 'number rate');
       const unit = r.pieces > 1 ? r.pieces + ' × ' : '';

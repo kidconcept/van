@@ -41,6 +41,62 @@ async function saveToRuth(edits){
   }
 }
 
+function sourceLink(id){
+  const a=document.createElement('a');
+  a.href='#suppliers/id/'+id;
+  a.textContent='Source details';
+  return a;
+}
+
+function displayLabel(key){
+  return key.charAt(0).toUpperCase()+key.slice(1).replaceAll(/[-_]/g,' ');
+}
+
+function renderCatalog(data){
+  const map=new Map(data.suppliers.map(s=>[s.id,s]));
+  const categories=[...new Set(data.suppliers.flatMap(s=>Object.keys(s.categories??{metals:s})))].sort();
+  const metals=metalCatalog(data),foam=foamCatalog(data);
+  renderMaterials(metals);
+  renderFoam(foam);
+  renderSuppliers(data.suppliers,metals,foam);
+  const category=el('material-category');
+  category.hidden=false;
+  el('archive-metal-heading').hidden=true;
+  for(const key of categories)if(key!=='metals')category.add(new Option(displayLabel(key),key));
+  function draw(){
+    const key=category.value;
+    el('metal-prices').hidden=key!=='metals';
+    el('foam-prices').hidden=key!=='foam';
+    const custom=key!=='metals'&&key!=='foam';
+    el('other-prices').hidden=!custom;
+    if(!custom)return;
+    const rows=data.findings.filter(f=>f.category===key).map(f=>{
+      const p=f.product;
+      return {supplier:map.get(f.supplier_id),p,rate:p.price==null?Infinity:p.price/p.quantity};
+    }).sort((a,b)=>a.p.unit.localeCompare(b.p.unit)||a.rate-b.rate);
+    const body=el('other-table').tBodies[0];
+    body.replaceChildren();
+    if(!rows.length)return message(body,3,'No findings yet.');
+    for(const {supplier,p,rate} of rows){
+      const row=body.insertRow(),vendor=cell(row,link(supplier.name+' · '+p.description,p.url));
+      const details=document.createElement('small');
+      details.textContent=Object.entries(p.specs??{}).map(([key,v])=>displayLabel(key)+' '+v).join(' · ');
+      vendor.append(details,sourceLink(supplier.id));
+      cell(row,Number.isFinite(rate)?priceFmt.format(rate)+'/'+p.unit:'Quote','number');
+      cell(row,(p.price==null?'—':priceFmt.format(p.price))+' / '+p.quantity+' '+p.unit,'number');
+    }
+  }
+  function route(){
+    const key=location.hash==='#foam'?'foam':location.hash.startsWith('#materials/')?location.hash.slice(11):
+      location.hash==='#materials'?'metals':null;
+    if(key)category.value=categories.includes(key)?key:'metals';
+    draw();
+  }
+  category.addEventListener('change',()=>{draw();history.replaceState(null,'','#'+priceHash());});
+  window.addEventListener('hashchange',route);
+  route();
+}
+
 async function startFinder(){
   if(!liveMode){
     el('archive').hidden=false;
@@ -59,9 +115,7 @@ async function startFinder(){
     vehicles=data.vehicles;
     projectRows();
     renderTrackers(data.trackers);
-    const sources=metalCatalog(data);
-    renderMaterials(sources);
-    renderSuppliers(data.suppliers,sources);
+    renderCatalog(data);
     syncMessage.textContent='';
   }catch{
     syncMessage.textContent='Could not load all the data. Check Ruth Connect, then refresh.';

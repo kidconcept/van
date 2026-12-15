@@ -10,8 +10,9 @@ For research, read the `guidance` field on the first page of the relevant Ruth l
 |---|---|
 | Investigate one van or seller | `list_vans`, `get_van`, `update_van` |
 | Run the van trackers | `list_van_trackers`, `list_vans`, `get_van`, `import_van_listings`, `merge_vans`, `record_van_check` |
-| Compare metal prices or research suppliers | `list_metal_suppliers`, `list_metal_findings`, `upsert_metal_finding`, `update_metal_supplier` |
+| Compare material prices or research sources | `list_material_sources`, `list_material_findings`, `upsert_material_finding`, `upsert_material_source` |
 
+- For any material, check the entire source directory for a matching company first. Reuse its ID, add the category under `categories` and link findings by `supplier_id` and category. Use `metals` for aluminum angle and `foam` for sheets. New categories use the same tools with a product URL, description, total price, quantity, unit and optional specs. No new tables are needed. Read back prices before marking that category priced.
 - “Run the van trackers” covers vehicles only. Get current filters and source information from each live tracker. The [native search reference](trackers/README.md) covers individual sites. Keep archived links as historical evidence.
 - Preserve manual pins, trash and deletions. Investigate discrepancies and report them. Ordinary lookups and simple status edits do not require a research run.
 - For edits, read the complete matching record, use the latest revision and a fresh request ID, then read it back. Use `import_van_rows` only for explicit migrations.

@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Transit Connect Finder</title>
   <link rel="stylesheet" href="trackers/status.css">
-  <link rel="stylesheet" href="trackers/materials.css?v=progress">
+  <link rel="stylesheet" href="trackers/materials.css?v=materials1">
   <style>
     :root {color-scheme:light dark; --bg:#fff; --ink:#18181b; --muted:#71717a; --line:#e4e4e7; --hover:#f4f4f5; --link:#1762ad;}
     @media(prefers-color-scheme:dark){:root{--bg:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#3f3f46;--hover:#27272a;--link:#93c5fd;}}
@@ -120,16 +120,17 @@
     </div>
     <section id="materials-panel" role="tabpanel" aria-labelledby="materials-tab" hidden>
       <div class="material-heading">
-        <h2>Aluminum angle</h2>
-        <div role="tablist" aria-label="Aluminum angle">
-          <button type="button" role="tab" id="prices-tab" aria-selected="true" aria-controls="material-prices">Prices</button>
-          <button type="button" role="tab" id="suppliers-tab" aria-selected="false" aria-controls="supplier-directory" tabindex="-1">US suppliers <span id="source-count"></span></button>
+        <h2 id="archive-metal-heading">Aluminum angle</h2>
+        <div role="tablist" aria-label="Materials">
+          <button type="button" role="tab" id="prices-tab" aria-selected="true" aria-controls="material-prices">Findings</button>
+          <button type="button" role="tab" id="suppliers-tab" aria-selected="false" aria-controls="supplier-directory" tabindex="-1">Sources <span id="source-count"></span></button>
         </div>
       </div>
       <section id="supplier-directory" role="tabpanel" aria-labelledby="suppliers-tab" hidden>
         <p id="supplier-summary"></p>
         <form id="supplier-filters" hidden>
-          <input type="search" name="query" aria-label="Search suppliers, cities, or product notes" placeholder="Supplier, city, alloy or size">
+          <input type="search" name="query" aria-label="Search suppliers, cities, or product notes" placeholder="Supplier, city or material">
+          <select name="category" aria-label="Filter sources by material" hidden><option value="">All materials</option></select>
           <select name="progress" aria-label="Pricing progress"><option value="">All progress</option></select>
           <select name="region" aria-label="Supplier region"><option value="">All regions</option></select>
           <select name="state" aria-label="Supplier state"><option value="">All states</option></select>
@@ -146,7 +147,7 @@
         </form>
         <div id="supplier-count" role="status"></div>
         <div class="table-wrap">
-          <table id="suppliers-table" aria-label="US aluminum angle suppliers">
+          <table id="suppliers-table" aria-label="Material sources">
             <thead><tr><th>Supplier</th>
               <th scope="col" aria-sort="none"><button type="button" id="progress-sort">Progress <span aria-hidden="true">↕</span></button></th>
               <th>Locations</th><th>Delivery</th><th>Stock and ordering notes</th></tr></thead>
@@ -155,6 +156,8 @@
         </div>
       </section>
       <section id="material-prices" role="tabpanel" aria-labelledby="prices-tab">
+        <select id="material-category" aria-label="Compare material" hidden><option value="metals">Metals</option></select>
+        <div id="metal-prices">
         <p>Sizes in inches (leg × leg × wall). Prices exclude shipping and tax. Store prices vary by location.</p>
         <div id="material-filters" hidden>
           <select id="material-size" aria-label="Dimensions in inches">
@@ -180,16 +183,52 @@
           </table>
         </div>
         <p>Weight estimates use nominal dimensions and an aluminum density of 0.0975 lb/in³. Corner radii and manufacturing tolerances can change actual weight.</p>
+        </div>
+        <div id="foam-prices" hidden>
+          <p>Single sheets in USD before shipping and tax.</p>
+          <div id="foam-filters" hidden>
+            <select id="foam-grade" aria-label="Thickness and firmness"><option value="">All grades</option></select>
+            <select id="foam-size" aria-label="Sheet width and length in inches"><option value="">All sizes</option></select>
+            <select id="foam-density" aria-label="Foam density"><option value="">All densities</option></select>
+            <select id="foam-view" aria-label="Sheet comparison"><option value="best">Best $/ft² per product</option><option value="all">All sheets</option></select>
+          </div>
+          <div id="foam-count" role="status"></div>
+          <div class="table-wrap">
+            <table id="foam-table" aria-label="Foam sheets">
+              <thead><tr>
+                <th scope="col"><button type="button" data-foam-sort="name">Supplier<span class="compact"> &amp; size</span> <span aria-hidden="true">↕</span></button></th>
+                <th scope="col" class="wide">Width × length</th>
+                <th scope="col" class="wide number"><button type="button" data-foam-sort="density">lb/ft³ <span aria-hidden="true">↕</span></button></th>
+                <th scope="col" class="number" aria-sort="ascending"><button type="button" data-foam-sort="rate">$/ft² <span aria-hidden="true">↑</span></button></th>
+                <th scope="col" class="number"><button type="button" data-foam-sort="price">Sheet <span aria-hidden="true">↕</span></button></th>
+                <th scope="col" class="wide">Shipping</th>
+              </tr></thead>
+              <tbody><tr><td class="empty" colspan="6">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="other-prices" hidden>
+          <p>Single-item prices in USD before shipping and tax.</p>
+          <div class="table-wrap">
+            <table id="other-table"><thead><tr><th>Supplier &amp; product</th><th>Unit price</th><th>Total</th></tr></thead>
+            <tbody></tbody></table>
+          </div>
+        </div>
       </section>
     </section>
   </section>
 </main>
 <script src="vans.js?v=pinned-purchase-costs-3"></script>
-<script src="sync.js"></script>
+<script src="sync.js?v=materials1"></script>
 <script src="trackers/status.js"></script>
-<script src="trackers/materials.js?v=fractions"></script>
-<script src="trackers/suppliers.js?v=progress2"></script>
+<script src="trackers/foam.js"></script>
+<script src="trackers/materials.js?v=materials1"></script>
+<script src="trackers/suppliers.js?v=materials1"></script>
 <script>
+  function priceHash() {
+    const key = document.getElementById('material-category').value;
+    return key==='metals' ? 'materials' : key==='foam' ? 'foam' : 'materials/'+key;
+  }
   function selectTab(tab, updateUrl=true) {
     for (const item of tab.parentElement.children) {
       const selected = item === tab;
@@ -200,7 +239,7 @@
     if (updateUrl) {
       const view = !document.getElementById('vans').hidden ? 'vans' :
         document.getElementById('materials-panel').hidden ? 'trackers' :
-        document.getElementById('supplier-directory').hidden ? 'materials' : supplierHash();
+        document.getElementById('supplier-directory').hidden ? priceHash() : supplierHash();
       history.replaceState(null, '', '#' + view);
     }
   }
@@ -216,8 +255,8 @@
     });
   });
   function openView() {
-    const suppliers = /^#suppliers(\/[A-Z]{2})?$/.test(location.hash);
-    const materials = suppliers || location.hash === '#materials';
+    const suppliers = /^#suppliers(\/[A-Z]{2}|\/id\/[a-f0-9-]{36})?$/.test(location.hash);
+    const materials = suppliers || location.hash === '#foam' || /^#materials(\/[a-z][a-z0-9_-]*)?$/.test(location.hash);
     const trackers = materials || location.hash === '#trackers';
     selectTab(document.getElementById(trackers ? 'trackers-tab' : 'vans-tab'), false);
     selectTab(document.getElementById(materials ? 'materials-tab' : 'vehicle-sources-tab'), false);
@@ -525,6 +564,6 @@
     }
   }
 </script>
-<script src="finder.js?v=direct-edits"></script>
+<script src="finder.js?v=materials1"></script>
 </body>
 </html>

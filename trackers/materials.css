@@ -1,6 +1,6 @@
 .subtabs[role=tablist] { border:0; gap:10px; }
 #materials-panel h2 { font-size:20px; margin:0; letter-spacing:-.025em; }
-#materials-panel p, #material-count { font-size:13px; color:var(--muted); margin:6px 0 10px; }
+#materials-panel p, :is(#material-count,#foam-count) { font-size:13px; color:var(--muted); margin:6px 0 10px; }
 .material-heading { display:flex; gap:5px 26px; flex-wrap:wrap; align-items:center; margin-bottom:10px; }
 .material-heading [role=tablist] { margin:0; gap:20px; }
 .material-heading [role=tab] { padding-block:6px; }
@@ -31,7 +31,7 @@
 #suppliers-table summary { color:var(--link); cursor:pointer; width:fit-content; }
 #suppliers-table strong { display:block; font-size:13px; font-weight:600; }
 #suppliers-table .supplier-notes details { font-size:13px; margin-top:3px; }
-#suppliers-table .supplier-name a, #materials-table td:first-child a { font-weight:600; }
+#suppliers-table .supplier-name a, :is(#materials-table,#foam-table) td:first-child a { font-weight:600; }
 @media(max-width:740px) {
   #supplier-filters:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); font-size:14px; }
   #supplier-filters input { grid-column:1 / -1; }
@@ -53,29 +53,53 @@
   #suppliers-table summary { padding:3px 0; }
 }
 #materials-panel small { display:block; font-size:12px; font-weight:400; color:var(--muted); margin-top:2px; }
-#material-filters:not([hidden]) { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-#supplier-filters input, #supplier-filters select, #material-filters select { border:1px solid var(--line); border-radius:6px; min-height:40px; padding:5px 8px; font:inherit; color:var(--ink); background:var(--bg); }
-#material-filters label { display:flex; align-items:center; cursor:pointer; min-height:40px; }
-#material-filters input { width:17px; height:17px; accent-color:var(--link); margin:0 6px 0 0; }
-#materials-table .profile { color:var(--ink); font-size:14px; white-space:nowrap; }
-#materials-table .rate { font-weight:650; }
-#materials-table .compact { display:none; }
-#materials-table th button { min-height:28px; }
-#materials-table th { background:var(--hover); padding-block:6px; }
-#materials-table th[aria-sort=ascending], #materials-table th[aria-sort=descending] { color:var(--ink); }
+:is(#material-filters,#foam-filters):not([hidden]) { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+#supplier-filters input, #supplier-filters select, :is(#material-filters,#foam-filters) select { border:1px solid var(--line); border-radius:6px; min-height:40px; padding:5px 8px; font:inherit; color:var(--ink); background:var(--bg); }
+:is(#material-filters,#foam-filters) label { display:flex; align-items:center; cursor:pointer; min-height:40px; }
+:is(#material-filters,#foam-filters) input { width:17px; height:17px; accent-color:var(--link); margin:0 6px 0 0; }
+:is(#materials-table,#foam-table) .profile { color:var(--ink); font-size:14px; white-space:nowrap; }
+:is(#materials-table,#foam-table) .rate { font-weight:650; }
+:is(#materials-table,#foam-table) .compact { display:none; }
+:is(#materials-table,#foam-table) th button { min-height:28px; }
+:is(#materials-table,#foam-table) th { background:var(--hover); padding-block:6px; }
+:is(#materials-table,#foam-table) th[aria-sort=ascending], :is(#materials-table,#foam-table) th[aria-sort=descending] { color:var(--ink); }
 @media(max-width:740px) {
-  #materials-table .wide { display:none; }
-  #materials-table td .compact { display:block; }
-  #materials-table th .compact { display:inline; }
-  #materials-table td.number a { font-size:12px; margin-top:2px; }
-  #materials-table td:first-child { overflow-wrap:anywhere; }
-  #materials-table td, #materials-table th { padding-inline:8px; }
-  #material-filters:not([hidden]) { gap:4px 8px; font-size:14px; }
-  #material-filters select { padding-inline:4px; }
+  :is(#materials-table,#foam-table) .wide { display:none; }
+  :is(#materials-table,#foam-table) td .compact { display:block; }
+  :is(#materials-table,#foam-table) th .compact { display:inline; }
+  :is(#materials-table,#foam-table) td.number a { font-size:12px; margin-top:2px; }
+  :is(#materials-table,#foam-table) td:first-child { overflow-wrap:anywhere; }
+  :is(#materials-table,#foam-table) td, :is(#materials-table,#foam-table) th { padding-inline:8px; }
+  :is(#material-filters,#foam-filters):not([hidden]) { gap:4px 8px; font-size:14px; }
+  :is(#material-filters,#foam-filters) select { padding-inline:4px; }
 }
 @media(max-width:420px) {
-  #materials-table { font-size:14px; }
-  #materials-table td, #materials-table th { padding-inline:6px; }
-  #materials-table small, #materials-table th { font-size:11.5px; }
-  #material-filters select { flex:auto; }
+  :is(#materials-table,#foam-table) { font-size:14px; }
+  :is(#materials-table,#foam-table) td, :is(#materials-table,#foam-table) th { padding-inline:6px; }
+  :is(#materials-table,#foam-table) small, :is(#materials-table,#foam-table) th { font-size:11.5px; }
+  :is(#material-filters,#foam-filters) select { flex:auto; }
+}
+
+#foam-table small { font-size:0.86rem; }
+#foam-table th, #foam-count { font-size:0.875rem; }
+#foam-filters select { min-width:0; }
+@media(max-width:740px) {
+  #foam-table td:first-child { overflow-wrap:anywhere; }
+  #foam-table .compact.profile { white-space:normal; }
+  #foam-table td, #foam-table th { padding-inline:6px; }
+  #foam-table small { font-size:0.8rem; }
+  #foam-filters select { flex:auto; }
+}
+
+#material-category { font:inherit; font-weight:600; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:8px 12px; min-height:42px; margin:2px 0 8px; }
+#suppliers-table .supplier-progress b { display:none; }
+#suppliers-table th button { white-space:nowrap; }
+#other-table small { overflow-wrap:anywhere; }
+@media(max-width:740px) {
+  #suppliers-table .supplier-progress { grid-area:auto; grid-column:1/-1; text-align:left; }
+  #suppliers-table .supplier-progress b { display:inline; font-weight:500; }
+  #suppliers-table .supplier-progress small { display:inline; margin-left:6px; }
+  #suppliers-table .no-check { display:none; }
+  #suppliers-table .supplier-service { grid-area:1/2; }
+  #suppliers-table .supplier-cities { grid-column:1/-1; }
 }

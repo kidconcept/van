@@ -7,7 +7,7 @@ source = Path(__file__).resolve().parent.parent
 target = Path(sys.argv[1]).resolve() / 'public' / 'vans'
 (target / 'trackers').mkdir(parents=True, exist_ok=True)
 for asset in ['vans.js', 'sync.js', 'finder.js', 'trackers/status.js', 'trackers/status.css',
-              'trackers/materials.js', 'trackers/materials.css', 'trackers/suppliers.js']:
+              'trackers/foam.js', 'trackers/materials.js', 'trackers/materials.css', 'trackers/suppliers.js']:
     shutil.copyfile(source / asset, target / asset)
 for name in ['index.html', 'gallery.html']:
     html = (source / name).read_text().replace('<body>', '<body data-ruth>')

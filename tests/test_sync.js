@@ -27,7 +27,8 @@ assert.equal(localPlan(file,[{...v,merged_into:'a'}]).changes.length,0);
 assert.equal(vehicleGroup(saved).folder,'pinned');
 assert.throws(()=>localPlan({version:2},[v]));
 const catalog=metalCatalog({suppliers:[{id:'x',name:'Test',storefront:{shipping:'Parcel'}}],
-  findings:[{supplier_id:'x',position:0,product:{inches:[1,1,0.125],prices:{6:12}}}]});
+  findings:[{category:'foam',supplier_id:'x',position:1,product:{}},{category:'metals',supplier_id:'x',position:0,product:{inches:[1,1,0.125],prices:{6:12}}}]});
+assert.equal(materialOffers(catalog).length,1);
 assert.equal(materialOffers(catalog)[0].rate,2);
 assert.equal(catalog[0].shipping,'Parcel');
 console.log('Van decisions, duplicate aliases and catalog joins passed');
