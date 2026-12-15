@@ -6,9 +6,9 @@ A US vehicle search project focused strictly on 2010–2013 Ford Transit Connect
 
 Ruth includes [research guidelines](AGENTS.md#live-van-workspace) in the first page of `list_vans`, `list_van_trackers`, `list_material_sources` and `list_material_findings` on desktop and mobile. Routine edits use the existing record tools.
 
-[Open the private finder](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html) with Ruth Connect. Vehicle decisions now sync across devices. Use [vehicle trackers](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#trackers) for vehicle searches, [prices](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#materials) for metals, [foam sheets](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#foam) for cushions and [sources](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#suppliers) for the directory.
+[Open the finder](https://kidconcept.github.io/van/). The **Vans** and **Materials** tabs show findings. **Trackers** lists [vehicle searches](https://kidconcept.github.io/van/#trackers) and [material suppliers](https://kidconcept.github.io/van/#suppliers).
 
-The [original finder](https://kidconcept.github.io/van/) remains a read-only archive. Open [Copy van decisions](https://kidconcept.github.io/van/copy.html) in the same browser and paste the result into a private Ruth chat for migration. No file picker is needed. The page never uploads or clears the decisions.
+Local mode uses the December 14 data and stores decisions only in this browser. [Copy van decisions](https://kidconcept.github.io/van/copy.html) exports a backup without changing any records.
 
 For an assisted import, compare the version 1 JSON with a current Ruth MCP snapshot using `node scripts/plan-decisions.js /path/to/decisions.json /path/to/snapshot.json`. Keep inputs and output outside Git. Resolve conflicting or unmatched entries, send only the required edits using current revisions and new request IDs, then read the rows back through Ruth.
 
@@ -27,15 +27,15 @@ Pinned vans have two additional sortable columns: **Out-the-door price** and **D
 
 ## Publishing UI changes
 
-The GitHub Pages copy reads archived files and can export local decisions. The private build uses the same UI with the same-origin Ruth Connect API. Run `python3 scripts/package-private.py /path/to/ruth-connect` after UI edits, then test and publish the private site. The packager copies code and styles only. Test with `python3 -m unittest discover -s tests` and run each JS file under tests with Node.
+GitHub Pages serves the finder directly from this repository. Run `python3 -m unittest discover -s tests` and each JavaScript test under `tests/` with Node. Verify the Pages deployment and the finder after updating main.
 
 The [original Git snapshot](https://github.com/kidconcept/van/tree/b368ab6456b0a34dd3bd37165bbecbd6dad5cb1f) and prior commits remain available for audit. To reproduce the original conversion from these frozen inputs, run `python3 scripts/migration-snapshot.py b368ab6456b0a34dd3bd37165bbecbd6dad5cb1f` from this directory. The output is a migration document. Keep it out of Git. Original CSV and JSON maintenance scripts apply to the historical format only.
 
 ## Materials
 
-The **Findings** selector uses the categories on the shared sources. **Source details** opens the linked record. Keep the product link for direct verification. For foam, record thickness and sheet dimensions in inches, nominal 25% ILD and density in lb/ft³. Compare single-sheet totals in USD divided by area in square feet. For a new category such as fabric, add it through `upsert_material_source` and use `upsert_material_finding` with `category`, `supplier_id`, `position` and a product containing `description`, `url`, `unit`, `quantity`, `price` and optional `specs`. The finder compares like units automatically.
+The **Materials** selector uses the categories on the shared sources. **Source details** opens the linked record. Keep the product link for direct verification. For foam, record thickness and sheet dimensions in inches, nominal 25% ILD and density in lb/ft³. Compare single-sheet totals in USD divided by area in square feet. For a new category such as fabric, add it through `upsert_material_source` and use `upsert_material_finding` with `category`, `supplier_id`, `position` and a product containing `description`, `url`, `unit`, `quantity`, `price` and optional `specs`. The finder compares like units automatically.
 
-Each supplier has a single row. Open [Sources](https://ruth-connect.danny337168.chatgpt.site/vans/finder.html#suppliers) to filter by pricing progress, delivery and business location. Choose a material column to sort by progress. Choose **Without price** to see every supplier that still needs a rate. **Best $/ft** shows the lowest observed rate per product after filters. Choose **All lengths** to see each individual offer. **Parcel only** excludes oversize and freight lengths. Shipping classes assume a small order and actual delivery costs depend on order size and destination.
+Each supplier has a single row. Open [Sources](https://kidconcept.github.io/van/#suppliers) to filter by pricing progress, delivery and business location. Choose a material column to sort by progress. Choose **Without price** to see every supplier that still needs a rate. **Best $/ft** shows the lowest observed rate per product after filters. Choose **All lengths** to see each individual offer. **Parcel only** excludes oversize and freight lengths. Shipping classes assume a small order and actual delivery costs depend on order size and destination.
 
 Store pricing progress in `van.materials.categories.<category>`. Use `pricing_status`, `pricing_checked` (YYYY-MM-DD, omitted until the first attempt) and a short `pricing_note` describing any unresolved step. Keep `last_checked` for the directory listing. Update prices and progress together, linking by supplier UUID.
 

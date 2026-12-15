@@ -63,28 +63,17 @@
     #finder-header p{margin:7px 0;overflow-wrap:anywhere}
     .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
     .tools>*{min-height:40px;display:inline-flex;align-items:center}
-    #finder-header button,#open-live{background:var(--bg);color:var(--link);font:inherit;cursor:pointer;padding:9px 12px;border:1px solid var(--line);border-radius:9px}
-    #finder-header #open-live{background:#155b9e;color:white;text-decoration:none;font-weight:600}
+    #finder-header button{background:var(--bg);color:var(--link);font:inherit;cursor:pointer;padding:9px 12px;border:1px solid var(--line);border-radius:9px}
     #sync-message:empty{display:none}
     #sync-message{font-weight:600}
-    body:not([data-ruth]) #vans-table tr>:last-child{display:none}
   </style>
 </head>
 <body>
 <main>
   <h1>Transit Connect Finder</h1>
   <div id="finder-header">
-    <div id="archive" hidden>
-      <div class="tools">
-        <a id="open-live" href="https://ruth-connect.danny337168.chatgpt.site/vans/finder.html" rel="noreferrer">Open live vans ↗</a>
-      </div>
-      <p><strong>Read-only archive · Dec 14, 2026</strong></p>
-    </div>
-    <div id="workspace" hidden>
-      <div class="tools">
-        <a href="/">Ruth Connect</a>
-        <button type="button" id="refresh">Refresh</button>
-      </div>
+    <div class="tools">
+      <button type="button" id="refresh">Refresh</button>
     </div>
     <p id="sync-message" role="status"></p>
   </div>
@@ -150,7 +139,7 @@
       </section>
   </section>
   <section id="materials-panel" role="tabpanel" aria-labelledby="materials-tab" hidden>
-    <h2 id="archive-metal-heading">Aluminum angle</h2>
+    <h2 id="metal-heading">Aluminum angle</h2>
         <select id="material-category" aria-label="Compare material" hidden><option value="metals">Metals</option></select>
         <div id="metal-prices">
         <p>Sizes in inches (leg × leg × wall). Prices exclude shipping and tax. Store prices vary by location.</p>
@@ -212,7 +201,7 @@
   </section>
 </main>
 <script src="vans.js?v=pinned-purchase-costs-3"></script>
-<script src="sync.js?v=materials1"></script>
+<script src="sync.js?v=pages3"></script>
 <script src="trackers/status.js"></script>
 <script src="trackers/foam.js"></script>
 <script src="trackers/materials.js?v=materials1"></script>
@@ -327,8 +316,13 @@
     if(empty)empty.colSpan=vanColumnCount();
   }
   function persistPinnedField(group,field,value){
-    if(!liveMode)return;
     try{
+      if(!liveMode){
+        pinnedDetails=savePinnedDetail(localStorage,group,field,value);
+        status.textContent='Saved on this device.';
+        renderVans();
+        return;
+      }
       saveToRuth([{...group,patch:{final_price:pinnedFieldValue(field,value)}}]);
     }catch(e){status.textContent=e.message;renderVans();}
   }
@@ -340,7 +334,6 @@
     const input=document.createElement('input');input.type='number';input.min='0';input.step='0.01';
     input.inputMode='decimal';input.placeholder='—';
     input.setAttribute('aria-label',(cost.estimated?'Estimated ':'Saved ')+'out-the-door price in USD for '+group.row.title+' in '+locationText(group.row.location));
-    input.readOnly=!liveMode;
     input.value=cost.amount??'';
     let description;
     const detail=document.createElement('small');detail.className='otd-detail';
@@ -433,7 +426,6 @@
         cell(row,distanceCell(group),'number');
       }
       const actions=document.createElement('div');actions.className='actions';
-      if(!liveMode)continue;
       if(folder==='review')actions.append(actionButton('Pin','pin',group),actionButton('Trash','trash',group));
       else if(folder==='pinned')actions.append(actionButton('Unpin','unpin',group),actionButton('Trash','trash',group));
       else actions.append(actionButton('Delete','delete',group));
@@ -441,11 +433,20 @@
     }
   }
   function perform(action,group){
-    if(!liveMode||saving)return;
+    if(saving)return;
+    if(!liveMode){
+      if(action==='delete'&&!confirm('Remove this group from Trash on this device?'))return;
+      try{
+        dispositions=saveLocalAction(localStorage,group,action);
+        status.textContent='Saved on this device.';
+        renderVans();
+      }catch(e){status.textContent=e.message;}
+      return;
+    }
     if(action==='delete'&&!confirm('Remove this group from Trash? Its source listings will stay archived in Ruth.'))return;
     saveToRuth([{...group,patch:{status:LOCAL_TARGETS[action]}}]);
   }
-  if(!document.body.hasAttribute('data-ruth'))  window.addEventListener('storage',event=>{
+  if(!Boolean(window.vanSession))  window.addEventListener('storage',event=>{
     if(![LOCAL_ACTIONS_KEY,PINNED_DETAILS_KEY,null].includes(event.key))return;
     try{dispositions=readLocalDispositions(localStorage);pinnedDetails=readPinnedDetails(localStorage);if(loaded)renderVans();}
     catch(e){status.textContent=e.message;}
@@ -556,6 +557,6 @@
     }
   }
 </script>
-<script src="finder.js?v=sources2"></script>
+<script src="finder.js?v=pages3"></script>
 </body>
 </html>

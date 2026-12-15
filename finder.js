@@ -1,5 +1,5 @@
 'use strict';
-const liveMode=document.body.hasAttribute('data-ruth');
+const liveMode=Boolean(window.vanSession);
 const el=id=>document.getElementById(id);
 let vehicles=[], saving=false;
 const syncMessage=el('sync-message');
@@ -61,7 +61,7 @@ function renderCatalog(data){
   renderSuppliers(data.suppliers);
   const category=el('material-category');
   category.hidden=false;
-  el('archive-metal-heading').hidden=true;
+  el('metal-heading').hidden=true;
   for(const key of categories)if(key!=='metals')category.add(new Option(displayLabel(key),key));
   function draw(){
     const key=category.value;
@@ -100,17 +100,15 @@ function renderCatalog(data){
 }
 
 async function startFinder(){
+  el('refresh').onclick=()=>{if(!saving)location.reload();};
   if(!liveMode){
-    el('archive').hidden=false;
-    el('open-live').onclick=e=>{e.currentTarget.hash=location.hash;};
+    syncMessage.textContent='Local data · Dec 14, 2026 · Changes stay on this device.';
     loadVans();
     load('trackers/sources.csv','csv',renderTrackers,'#trackers-table',3);
     load('trackers/materials.json','json',renderMaterials,'#materials-table',5);
     load('trackers/suppliers.json','json',renderSuppliers,'#suppliers-table',5);
     return;
   }
-  el('workspace').hidden=false;
-  el('refresh').onclick=()=>{if(!saving)location.reload();};
   syncMessage.textContent='Loading from Ruth…';
   try{
     const data=await vanApi({action:'load'});
@@ -120,7 +118,7 @@ async function startFinder(){
     renderCatalog(data);
     syncMessage.textContent='';
   }catch{
-    syncMessage.textContent='Could not load all the data. Check Ruth Connect, then refresh.';
+    syncMessage.textContent='Could not load all the data. Refresh to retry.';
     document.querySelectorAll('td.empty').forEach(td=>{if(td.textContent.startsWith('Loading'))td.textContent='Unable to load.';});
   }
 }

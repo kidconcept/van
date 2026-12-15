@@ -1,5 +1,5 @@
 'use strict';
-// The archive and private site share display helpers. Only the private build makes MCP calls.
+// View models for authenticated Supabase data.
 function vehicleGroup(v) {
   const {title,year,mileage,price,location,vin}=v;
   return {key:v.id,keys:v.legacy_keys,folder:v.status,revision:v.revision,
@@ -19,10 +19,16 @@ function metalCatalog(data) {
   }));
 }
 
+// A session must be explicitly established before reading private records.
 async function vanApi(data){
-  const res=await fetch('/api/vans',{method:'POST',credentials:'same-origin',cache:'no-store',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-  if(!res.ok)throw Error(res.status===409?'Change rejected. Reload to check the latest version.':
-    res.status===400?'Check the selected values and try again.':'Check your Ruth connection, then reload.');
-  return res.json();
+  if(!window.vanSession)throw Error('Sign in to load private data.');
+  const read=section=>window.vanSession.workspace(section,null);
+  if(data.action==='load'){
+    const [vehicles,trackers,suppliers,findings]=await Promise.all(
+      ['vehicles','trackers','suppliers','findings'].map(read));
+    return {vehicles,trackers,suppliers,findings};
+  }
+  if(data.action==='gallery')return (await read('vehicles')).find(v=>v.id===data.id)?.research?.gallery;
+  if(data.action==='save')return window.vanSession.workspace('vehicles',data.changes);
+  throw Error('Unknown finder action.');
 }

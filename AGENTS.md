@@ -16,11 +16,11 @@ For research, read the `guidance` field on the first page of the relevant Ruth l
 - “Run the van trackers” covers vehicles only. Get current filters and source information from each live tracker. The [native search reference](trackers/README.md) covers individual sites. Keep archived links as historical evidence.
 - Preserve manual pins, trash and deletions. Investigate discrepancies and report them. Ordinary lookups and simple status edits do not require a research run.
 - For edits, read the complete matching record, use the latest revision and a fresh request ID, then read it back. Use `import_van_rows` only for explicit migrations.
-- If a tool seems missing, refresh the catalog. On Ruth Connect call `refresh_tools` for startup instructions, then with the exact tool name for its schema. Use `call_ruth` for an uncached action. If the server is unavailable, report the pending work without saving through another path.
+- If a tool seems missing, refresh the catalog. On the MCP bridge call `refresh_tools` for startup instructions, then with the exact tool name for its schema. Use `call_ruth` for an uncached action. If the server is unavailable, report the pending work without saving through another path.
 
 ## Code and documentation changes
 
-- Batch related source changes into one commit. Run the Python and JavaScript tests. The private site uses the [packaged UI](README.md#publishing-ui-changes). Publishing to Pages only updates the archive.
+- Batch related source changes into one commit. Run the Python and JavaScript tests. The finder runs on GitHub Pages at https://kidconcept.github.io/van/.
 - Before committing to `main`, refresh the latest repository state and reconcile concurrent changes without discarding other agents' findings or tracker statuses. Prefer one atomic commit containing the entire batch.
 - Check the [GitHub Pages deployment history](https://github.com/kidconcept/van/actions). Avoid pushing another batch while a Pages deployment is queued or running; continue working locally while it finishes. Once the final batch is committed, verify the latest deployment completes and the live site reflects the changes. Do not create extra commits merely to retrigger deployment.
 - Report the latest completed tracker outcomes and any remaining uncommitted work accurately. If deployment is delayed, distinguish committed changes from changes verified on the live site.

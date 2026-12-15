@@ -46,7 +46,7 @@ dialog::backdrop{background:#000c}dialog img{display:block;width:100%;height:aut
 <a id="original-image" target="_blank" rel="noopener noreferrer">Open original image</a>
 </dialog>
 </main>
-<script src="sync.js"></script>
+<script src="sync.js?v=pages3"></script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
@@ -100,7 +100,7 @@ filter.addEventListener('change',render);
 (async()=>{
   try{
     const key=new URLSearchParams(location.search).get('key');
-    if(document.body.hasAttribute('data-ruth')){
+    if(Boolean(window.vanSession)){
       record=await vanApi({action:'gallery',id:key});
     }else{
       const response=await fetch('config/vehicle-galleries.json',{cache:'no-cache'});
