@@ -59,7 +59,7 @@ function findSuppliers(suppliers, {state, region, delivery, progress, category, 
   return matches;
 }
 
-function renderSuppliers(input, priceSources = [], sheets = []) {
+function renderSuppliers(input) {
   const suppliers=input.map(s=>({...s,categories:s.categories || {metals:s}}));
   const keys=[...new Set(suppliers.flatMap(s=>Object.keys(s.categories)))].sort((a,b)=>
     (a==='metals'?-1:b==='metals'?1:a.localeCompare(b)));
@@ -69,14 +69,6 @@ function renderSuppliers(input, priceSources = [], sheets = []) {
   const count=document.getElementById('supplier-count');
   const table=document.getElementById('suppliers-table'),body=table.tBodies[0];
   const header=table.tHead.rows[0];
-  const prices=new Map([...priceSources,...sheets].map(s=>[s.name,s]));
-  const best=new Map();
-  for(const [key,offers] of [['metals',materialOffers(priceSources)],['foam',foamOffers(sheets)]]){
-    for(const offer of offers){
-      const id=key+'/'+offer.name;
-      if(offer.rate!=null && offer.rate<(best.get(id)?.rate??Infinity)) best.set(id,offer);
-    }
-  }
   let order=0,sorted='',focusId='';
   const sorts=new Map();
   const label=k=>k.charAt(0).toUpperCase()+k.slice(1).replaceAll(/[-_]/g,' ');
@@ -96,7 +88,7 @@ function renderSuppliers(input, priceSources = [], sheets = []) {
   for(const [key,title] of Object.entries(pricingLabels))progress.add(new Option(title,key));
   const pricedTotal=suppliers.filter(s=>Object.values(s.categories).some(c=>c.pricing_status==='priced')).length;
   document.getElementById('supplier-summary').textContent=pricedTotal+' of '+suppliers.length+
-    ' sources have prices. Each material has its own check status. Rates exclude shipping and tax.';
+    ' sources have prices. Each material has its own check status.';
   for (const name of Object.keys(supplierRegions)) region.add(new Option(name, name));
 
   function setStates() {
@@ -177,28 +169,10 @@ function renderSuppliers(input, priceSources = [], sheets = []) {
         s.delivery === 'Confirm' ? 'Confirm delivery' : s.delivery;
       cell(row, s.shipping_url ? link(service, s.shipping_url) : service, 'supplier-service');
       const notes = cell(row, s.notes, 'supplier-notes');
-      let offer;
       for(const [key,check] of Object.entries(s.categories)){
         if(category.value && category.value!==key)continue;
-        if(check.pricing_note){
-          const note=document.createElement('div');
-          note.className='pricing-note';
-          note.textContent=label(key)+' · '+check.pricing_note;
-          notes.append(note);
-        }
-        const current=best.get(key+'/'+s.name);
-        if(current){
-          offer=current;
-          const rate=document.createElement('strong');
-          const text='From $'+offer.rate.toFixed(2)+(key==='foam'?'/ft² · ':'/ft · ')+offer.size+' in'+
-            (key==='foam'||offer.item.unitOnly?'':' · '+(offer.pieces>1?offer.pieces+' × ':'')+barLength(offer.feet));
-          rate.append(link(text,offer.url||offer.item.url||offer.source.url));
-          notes.prepend(rate);
-        }
         if(check.url && check.url!==s.url)notes.append(link(label(key)+' catalog',check.url));
       }
-      const source = prices.get(s.name);
-      if (source?.shipping) detail(notes, offer ? 'Order details' : 'Request a quote', source.shipping);
     }
   }
 

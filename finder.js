@@ -54,11 +54,11 @@ function displayLabel(key){
 
 function renderCatalog(data){
   const map=new Map(data.suppliers.map(s=>[s.id,s]));
-  const categories=[...new Set(data.suppliers.flatMap(s=>Object.keys(s.categories??{metals:s})))].sort();
+  const categories=[...new Set(['metals',...data.findings.map(f=>f.category || 'metals'),...data.suppliers.flatMap(s=>Object.keys(s.categories??{}))])].sort();
   const metals=metalCatalog(data),foam=foamCatalog(data);
   renderMaterials(metals);
   renderFoam(foam);
-  renderSuppliers(data.suppliers,metals,foam);
+  renderSuppliers(data.suppliers);
   const category=el('material-category');
   category.hidden=false;
   el('archive-metal-heading').hidden=true;
@@ -80,8 +80,10 @@ function renderCatalog(data){
     for(const {supplier,p,rate} of rows){
       const row=body.insertRow(),vendor=cell(row,link(supplier.name+' · '+p.description,p.url));
       const details=document.createElement('small');
-      details.textContent=Object.entries(p.specs??{}).map(([key,v])=>displayLabel(key)+' '+v).join(' · ');
-      vendor.append(details,sourceLink(supplier.id));
+      details.textContent=Object.entries(p.specs??{}).filter(([key])=>key!=='image_url').map(([key,v])=>displayLabel(key)+' '+v).join(' · ');
+      vendor.append(details);
+      if(p.specs?.image_url)vendor.append(link('Photo',p.specs.image_url),' · ');
+      vendor.append(sourceLink(supplier.id));
       cell(row,Number.isFinite(rate)?priceFmt.format(rate)+'/'+p.unit:'Quote','number');
       cell(row,(p.price==null?'—':priceFmt.format(p.price))+' / '+p.quantity+' '+p.unit,'number');
     }
@@ -103,8 +105,8 @@ async function startFinder(){
     el('open-live').onclick=e=>{e.currentTarget.hash=location.hash;};
     loadVans();
     load('trackers/sources.csv','csv',renderTrackers,'#trackers-table',3);
-    const prices=load('trackers/materials.json','json',renderMaterials,'#materials-table',5);
-    load('trackers/suppliers.json','json',async rows=>renderSuppliers(rows,await prices),'#suppliers-table',5);
+    load('trackers/materials.json','json',renderMaterials,'#materials-table',5);
+    load('trackers/suppliers.json','json',renderSuppliers,'#suppliers-table',5);
     return;
   }
   el('workspace').hidden=false;

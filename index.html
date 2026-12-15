@@ -90,6 +90,7 @@
   </div>
   <div role="tablist" aria-label="Views">
     <button id="vans-tab" role="tab" type="button" aria-selected="true" aria-controls="vans">Vans</button>
+    <button id="materials-tab" role="tab" type="button" aria-selected="false" aria-controls="materials-panel" tabindex="-1">Materials</button>
     <button id="trackers-tab" role="tab" type="button" aria-selected="false" aria-controls="trackers" tabindex="-1">Trackers</button>
   </div>
   <section id="vans" role="tabpanel" aria-labelledby="vans-tab">
@@ -110,7 +111,7 @@
   <section id="trackers" role="tabpanel" aria-labelledby="trackers-tab" hidden>
     <div class="subtabs" role="tablist" aria-label="Tracker types">
       <button id="vehicle-sources-tab" role="tab" type="button" aria-selected="true" aria-controls="vehicle-sources">Vehicles</button>
-      <button id="materials-tab" role="tab" type="button" aria-selected="false" aria-controls="materials-panel" tabindex="-1">Materials</button>
+      <button id="suppliers-tab" role="tab" type="button" aria-selected="false" aria-controls="supplier-directory" tabindex="-1">Materials <span id="source-count"></span></button>
     </div>
     <div class="table-wrap" id="vehicle-sources" role="tabpanel" aria-labelledby="vehicle-sources-tab">
       <table id="trackers-table">
@@ -118,14 +119,6 @@
         <tbody><tr><td colspan="3" class="empty">Loading…</td></tr></tbody>
       </table>
     </div>
-    <section id="materials-panel" role="tabpanel" aria-labelledby="materials-tab" hidden>
-      <div class="material-heading">
-        <h2 id="archive-metal-heading">Aluminum angle</h2>
-        <div role="tablist" aria-label="Materials">
-          <button type="button" role="tab" id="prices-tab" aria-selected="true" aria-controls="material-prices">Findings</button>
-          <button type="button" role="tab" id="suppliers-tab" aria-selected="false" aria-controls="supplier-directory" tabindex="-1">Sources <span id="source-count"></span></button>
-        </div>
-      </div>
       <section id="supplier-directory" role="tabpanel" aria-labelledby="suppliers-tab" hidden>
         <p id="supplier-summary"></p>
         <form id="supplier-filters" hidden>
@@ -150,12 +143,14 @@
           <table id="suppliers-table" aria-label="Material sources">
             <thead><tr><th>Supplier</th>
               <th scope="col" aria-sort="none"><button type="button" id="progress-sort">Progress <span aria-hidden="true">↕</span></button></th>
-              <th>Locations</th><th>Delivery</th><th>Stock and ordering notes</th></tr></thead>
+              <th>Locations</th><th>Delivery</th><th>Source notes</th></tr></thead>
             <tbody><tr><td class="empty" colspan="5">Loading…</td></tr></tbody>
           </table>
         </div>
       </section>
-      <section id="material-prices" role="tabpanel" aria-labelledby="prices-tab">
+  </section>
+  <section id="materials-panel" role="tabpanel" aria-labelledby="materials-tab" hidden>
+    <h2 id="archive-metal-heading">Aluminum angle</h2>
         <select id="material-category" aria-label="Compare material" hidden><option value="metals">Metals</option></select>
         <div id="metal-prices">
         <p>Sizes in inches (leg × leg × wall). Prices exclude shipping and tax. Store prices vary by location.</p>
@@ -214,8 +209,6 @@
             <tbody></tbody></table>
           </div>
         </div>
-      </section>
-    </section>
   </section>
 </main>
 <script src="vans.js?v=pinned-purchase-costs-3"></script>
@@ -223,7 +216,7 @@
 <script src="trackers/status.js"></script>
 <script src="trackers/foam.js"></script>
 <script src="trackers/materials.js?v=materials1"></script>
-<script src="trackers/suppliers.js?v=materials1"></script>
+<script src="trackers/suppliers.js?v=sources2"></script>
 <script>
   function priceHash() {
     const key = document.getElementById('material-category').value;
@@ -238,8 +231,8 @@
     }
     if (updateUrl) {
       const view = !document.getElementById('vans').hidden ? 'vans' :
-        document.getElementById('materials-panel').hidden ? 'trackers' :
-        document.getElementById('supplier-directory').hidden ? priceHash() : supplierHash();
+        !document.getElementById('materials-panel').hidden ? priceHash() :
+        document.getElementById('supplier-directory').hidden ? 'trackers' : supplierHash();
       history.replaceState(null, '', '#' + view);
     }
   }
@@ -256,11 +249,10 @@
   });
   function openView() {
     const suppliers = /^#suppliers(\/[A-Z]{2}|\/id\/[a-f0-9-]{36})?$/.test(location.hash);
-    const materials = suppliers || location.hash === '#foam' || /^#materials(\/[a-z][a-z0-9_-]*)?$/.test(location.hash);
-    const trackers = materials || location.hash === '#trackers';
-    selectTab(document.getElementById(trackers ? 'trackers-tab' : 'vans-tab'), false);
-    selectTab(document.getElementById(materials ? 'materials-tab' : 'vehicle-sources-tab'), false);
-    selectTab(document.getElementById(suppliers ? 'suppliers-tab' : 'prices-tab'), false);
+    const materials = location.hash === '#foam' || /^#materials(\/[a-z][a-z0-9_-]*)?$/.test(location.hash);
+    const trackers = suppliers || location.hash === '#trackers';
+    selectTab(document.getElementById(trackers ? 'trackers-tab' : materials ? 'materials-tab' : 'vans-tab'), false);
+    selectTab(document.getElementById(suppliers ? 'suppliers-tab' : 'vehicle-sources-tab'), false);
   }
   openView();
   window.addEventListener('hashchange', openView);
@@ -564,6 +556,6 @@
     }
   }
 </script>
-<script src="finder.js?v=materials1"></script>
+<script src="finder.js?v=sources2"></script>
 </body>
 </html>
